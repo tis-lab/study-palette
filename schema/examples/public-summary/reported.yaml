@@ -1,0 +1,19 @@
+# Synthetic illustration, not a published database result.
+release: synthetic-public-example
+min_count: 10
+count_mode: OBFUSCATED
+count_status: REPORTED
+filter:
+- palette:summary/t2d-present
+terms:
+  MONDO:0005148:
+    label: Type 2 diabetes mellitus
+    vocabulary: MONDO
+    parents: []
+studies:
+- research_study: palette:study_one
+  name: Example Study One
+  count_status: LISTED
+summary: {}
+suppressed_study_count: 1
+participant_count: 120

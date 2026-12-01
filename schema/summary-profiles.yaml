@@ -9,6 +9,16 @@ prefixes:
 default_prefix: palette
 imports:
 - summary-disclosure
+enums:
+  PublicTotalStatusEnum:
+    description: Publication status of a public total; LISTED applies only to study entries.
+    permissible_values:
+      REPORTED:
+        description: A released, obfuscated participant count is supplied.
+      BELOW_MIN_COUNT:
+        description: No count is released because of the threshold.
+      WITHHELD:
+        description: No count is released under the disclosure policy.
 classes:
   PublicStudyEntry:
     is_a: DisclosureStudyEntry
@@ -47,6 +57,36 @@ classes:
         equals_string: OBFUSCATED
       studies:
         maximum_cardinality: 0
+      count_status:
+        required: true
+        range: PublicTotalStatusEnum
+    slots:
+    - count_status
+    rules:
+    - preconditions:
+        slot_conditions:
+          count_status:
+            equals_string: REPORTED
+      postconditions:
+        slot_conditions:
+          participant_count:
+            required: true
+    - preconditions:
+        slot_conditions:
+          count_status:
+            equals_string: BELOW_MIN_COUNT
+      postconditions:
+        slot_conditions:
+          participant_count:
+            value_presence: ABSENT
+    - preconditions:
+        slot_conditions:
+          count_status:
+            equals_string: WITHHELD
+      postconditions:
+        slot_conditions:
+          participant_count:
+            value_presence: ABSENT
   PublicDemographySummary:
     is_a: DisclosureDemographySummary
     slot_usage:
@@ -59,6 +99,36 @@ classes:
         equals_string: OBFUSCATED
       studies:
         maximum_cardinality: 0
+      count_status:
+        required: true
+        range: PublicTotalStatusEnum
+    slots:
+    - count_status
+    rules:
+    - preconditions:
+        slot_conditions:
+          count_status:
+            equals_string: REPORTED
+      postconditions:
+        slot_conditions:
+          participant_count:
+            required: true
+    - preconditions:
+        slot_conditions:
+          count_status:
+            equals_string: BELOW_MIN_COUNT
+      postconditions:
+        slot_conditions:
+          participant_count:
+            value_presence: ABSENT
+    - preconditions:
+        slot_conditions:
+          count_status:
+            equals_string: WITHHELD
+      postconditions:
+        slot_conditions:
+          participant_count:
+            value_presence: ABSENT
   PublicConditionSummary:
     is_a: DisclosureConditionSummary
     slot_usage:
@@ -71,6 +141,36 @@ classes:
         equals_string: OBFUSCATED
       studies:
         maximum_cardinality: 0
+      count_status:
+        required: true
+        range: PublicTotalStatusEnum
+    slots:
+    - count_status
+    rules:
+    - preconditions:
+        slot_conditions:
+          count_status:
+            equals_string: REPORTED
+      postconditions:
+        slot_conditions:
+          participant_count:
+            required: true
+    - preconditions:
+        slot_conditions:
+          count_status:
+            equals_string: BELOW_MIN_COUNT
+      postconditions:
+        slot_conditions:
+          participant_count:
+            value_presence: ABSENT
+    - preconditions:
+        slot_conditions:
+          count_status:
+            equals_string: WITHHELD
+      postconditions:
+        slot_conditions:
+          participant_count:
+            value_presence: ABSENT
   PublicProcedureSummary:
     is_a: DisclosureProcedureSummary
     slot_usage:
@@ -83,6 +183,36 @@ classes:
         equals_string: OBFUSCATED
       studies:
         maximum_cardinality: 0
+      count_status:
+        required: true
+        range: PublicTotalStatusEnum
+    slots:
+    - count_status
+    rules:
+    - preconditions:
+        slot_conditions:
+          count_status:
+            equals_string: REPORTED
+      postconditions:
+        slot_conditions:
+          participant_count:
+            required: true
+    - preconditions:
+        slot_conditions:
+          count_status:
+            equals_string: BELOW_MIN_COUNT
+      postconditions:
+        slot_conditions:
+          participant_count:
+            value_presence: ABSENT
+    - preconditions:
+        slot_conditions:
+          count_status:
+            equals_string: WITHHELD
+      postconditions:
+        slot_conditions:
+          participant_count:
+            value_presence: ABSENT
   PublicDrugExposureSummary:
     is_a: DisclosureDrugExposureSummary
     slot_usage:
@@ -95,6 +225,36 @@ classes:
         equals_string: OBFUSCATED
       studies:
         maximum_cardinality: 0
+      count_status:
+        required: true
+        range: PublicTotalStatusEnum
+    slots:
+    - count_status
+    rules:
+    - preconditions:
+        slot_conditions:
+          count_status:
+            equals_string: REPORTED
+      postconditions:
+        slot_conditions:
+          participant_count:
+            required: true
+    - preconditions:
+        slot_conditions:
+          count_status:
+            equals_string: BELOW_MIN_COUNT
+      postconditions:
+        slot_conditions:
+          participant_count:
+            value_presence: ABSENT
+    - preconditions:
+        slot_conditions:
+          count_status:
+            equals_string: WITHHELD
+      postconditions:
+        slot_conditions:
+          participant_count:
+            value_presence: ABSENT
   PublicMeasurementObservationSummary:
     is_a: DisclosureMeasurementObservationSummary
     slot_usage:
@@ -107,6 +267,36 @@ classes:
         equals_string: OBFUSCATED
       studies:
         maximum_cardinality: 0
+      count_status:
+        required: true
+        range: PublicTotalStatusEnum
+    slots:
+    - count_status
+    rules:
+    - preconditions:
+        slot_conditions:
+          count_status:
+            equals_string: REPORTED
+      postconditions:
+        slot_conditions:
+          participant_count:
+            required: true
+    - preconditions:
+        slot_conditions:
+          count_status:
+            equals_string: BELOW_MIN_COUNT
+      postconditions:
+        slot_conditions:
+          participant_count:
+            value_presence: ABSENT
+    - preconditions:
+        slot_conditions:
+          count_status:
+            equals_string: WITHHELD
+      postconditions:
+        slot_conditions:
+          participant_count:
+            value_presence: ABSENT
   PublicSummaryFacets:
     is_a: DisclosureSummaryFacets
     slot_usage:
@@ -134,6 +324,36 @@ classes:
       count_mode:
         required: true
         equals_string: OBFUSCATED
+      count_status:
+        required: true
+        range: PublicTotalStatusEnum
+    slots:
+    - count_status
+    rules:
+    - preconditions:
+        slot_conditions:
+          count_status:
+            equals_string: REPORTED
+      postconditions:
+        slot_conditions:
+          participant_count:
+            required: true
+    - preconditions:
+        slot_conditions:
+          count_status:
+            equals_string: BELOW_MIN_COUNT
+      postconditions:
+        slot_conditions:
+          participant_count:
+            value_presence: ABSENT
+    - preconditions:
+        slot_conditions:
+          count_status:
+            equals_string: WITHHELD
+      postconditions:
+        slot_conditions:
+          participant_count:
+            value_presence: ABSENT
   SignedInParticipantSummary:
     is_a: DisclosureParticipantSummary
     slot_usage:

@@ -6,17 +6,20 @@ import sys
 from pathlib import Path
 
 import pytest
+import yaml
 from jsonschema import Draft202012Validator
 from linkml.generators.jsonschemagen import JsonSchemaGenerator
+
+from schema.validate_public_summary import validate_public_summary
 
 SCHEMA_DIR = Path(__file__).resolve().parent.parent
 PUBLIC = {
     'release': 'synthetic', 'min_count': 11, 'count_mode': 'OBFUSCATED',
-    'participant_count': 1200, 'suppressed_study_count': 2,
+    'count_status': 'REPORTED', 'participant_count': 1200, 'suppressed_study_count': 2,
     'studies': [{'research_study': 'palette:study_one', 'name': 'Example Study One', 'count_status': 'LISTED'}],
     'summary': {'conditions': [{
         'id': 'palette:condition/t2d', 'condition_concept': 'MONDO:0005148',
-        'participant_count': 300, 'count_mode': 'OBFUSCATED',
+        'participant_count': 300, 'count_mode': 'OBFUSCATED', 'count_status': 'REPORTED',
     }]},
 }
 FACETS = {
@@ -56,7 +59,7 @@ def test_required_disclosure_metadata(validators, missing):
 @pytest.mark.parametrize('violation', ['exact', 'missing', 'record-count', 'contribution', 'nested-exact'])
 def test_every_public_facet_restricts_disclosure(validators, slot, violation):
     data = copy.deepcopy(PUBLIC)
-    node = dict(id='palette:facet', count_mode='OBFUSCATED', **FACETS[slot])
+    node = dict(id='palette:facet', count_mode='OBFUSCATED', count_status='WITHHELD', **FACETS[slot])
     data['summary'] = {slot: [node]}
     assert validators['PublicSummaryResponse'].is_valid(data)
     if violation == 'exact':
@@ -86,6 +89,8 @@ def test_public_rejects_forbidden_fields(validators, violation):
 
 def breakdown():
     data = copy.deepcopy(PUBLIC)
+    data.pop('count_status')
+    data['summary']['conditions'][0].pop('count_status')
     entry = {'research_study': 'palette:study_one', 'count_status': 'REPORTED',
              'count_mode': 'OBFUSCATED', 'participant_count': 300, 'consent_group': 'palette:study_one/c1'}
     data['studies'] = [entry]
@@ -131,3 +136,85 @@ def test_generator_is_reproducible():
     before = path.read_text()
     subprocess.run([sys.executable, str(SCHEMA_DIR / 'generate_summary_profiles.py')], check=True)  # noqa: S603
     assert path.read_text() == before
+
+
+@pytest.mark.parametrize('location', ['root', *FACETS])
+@pytest.mark.parametrize('status', ['REPORTED', 'BELOW_MIN_COUNT', 'WITHHELD'])
+def test_public_total_status_rules(validators, location, status):
+    data = copy.deepcopy(PUBLIC)
+    node = data
+    if location != 'root':
+        node = dict(id='palette:facet', count_mode='OBFUSCATED', **FACETS[location])
+        data['summary'] = {location: [node]}
+    node['count_status'] = status
+    node.pop('participant_count', None)
+    if status == 'REPORTED':
+        node['participant_count'] = 100
+    validator = validators['PublicSummaryResponse']
+    assert validator.is_valid(data)
+    if status == 'REPORTED':
+        del node['participant_count']
+    else:
+        node['participant_count'] = 0
+    assert not validator.is_valid(data)
+
+
+@pytest.mark.parametrize('location', ['root', *FACETS])
+@pytest.mark.parametrize('status', [None, 'LISTED', 'UNKNOWN'])
+def test_public_totals_require_valid_status(validators, location, status):
+    data = copy.deepcopy(PUBLIC)
+    node = data
+    if location != 'root':
+        node = dict(id='palette:facet', count_mode='OBFUSCATED', **FACETS[location])
+        data['summary'] = {location: [node]}
+    node.pop('count_status', None)
+    if status is not None:
+        node['count_status'] = status
+    assert not validators['PublicSummaryResponse'].is_valid(data)
+
+
+def test_public_nested_value_status(validators):
+    data = copy.deepcopy(PUBLIC)
+    node = dict(id='palette:nested', condition_concept='MONDO:0005148',
+                count_mode='OBFUSCATED', count_status='WITHHELD')
+    data['summary']['conditions'][0]['values'] = [node]
+    assert validators['PublicSummaryResponse'].is_valid(data)
+    node['participant_count'] = 10
+    assert not validators['PublicSummaryResponse'].is_valid(data)
+
+
+@pytest.mark.parametrize('path', sorted((SCHEMA_DIR / 'examples' / 'public-summary').glob('*.yaml')))
+def test_public_database_examples(validators, path):
+    data = yaml.safe_load(path.read_text())
+    assert list(validators['PublicSummaryResponse'].iter_errors(data)) == []
+    validate_public_summary(data, validators['PublicSummaryResponse'])
+
+
+@pytest.mark.parametrize('value', [None, -1])
+def test_reported_total_rejects_null_or_negative_count(validators, value):
+    data = copy.deepcopy(PUBLIC)
+    data['participant_count'] = value
+    with pytest.raises(ValueError):
+        validate_public_summary(data, validators['PublicSummaryResponse'])
+
+
+@pytest.mark.parametrize('location', ['root', *FACETS])
+def test_public_null_count_rejected_at_every_level(validators, location):
+    data = copy.deepcopy(PUBLIC)
+    node = data
+    if location != 'root':
+        node = dict(id='palette:facet', count_mode='OBFUSCATED', count_status='REPORTED', **FACETS[location])
+        data['summary'] = {location: [node]}
+    node['participant_count'] = None
+    with pytest.raises(ValueError):
+        validate_public_summary(data, validators['PublicSummaryResponse'])
+
+
+def test_nested_null_reported_count_rejected(validators):
+    data = copy.deepcopy(PUBLIC)
+    data['summary']['conditions'][0]['values'] = [{
+        'id': 'palette:nested', 'condition_concept': 'MONDO:0005148',
+        'count_status': 'REPORTED', 'count_mode': 'OBFUSCATED', 'participant_count': None,
+    }]
+    with pytest.raises(ValueError):
+        validate_public_summary(data, validators['PublicSummaryResponse'])
