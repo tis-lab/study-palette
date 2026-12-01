@@ -65,9 +65,9 @@ classes:
 
   TotalsRule:
     description: >-
-      How a released total is formed. A total is never a sum of contributions, and clients use a
-      released total where present, never adding OBFUSCATED counts. Fixed, not a setting: a total is
-      EXACT only when every contributing consent group is in the caller's exact scope.
+      How a released total is formed. A total is never a sum of contributions. Fixed, not a
+      setting: a total is EXACT only when every contributing consent group is in the caller's
+      exact scope.
     slots:
       - method
       - include_below_min_count_studies
@@ -593,7 +593,7 @@ slots:
     required: true
     inlined: true
   record_count_scope:
-    description: Where record_count may appear. Profiles below the exact tier forbid it outright.
+    description: Where record_count may appear.
     range: RecordCountScopeEnum
     required: true
   releases:
@@ -766,6 +766,10 @@ slots:
       never show individual points.
     range: ChartsEnum
   below_min_count_listing:
+    description: >-
+      Whether per-group figures list consent groups below min_count. Absent: a per-group count
+      below min_count is left out, and studies left off the root study list are counted in
+      suppressed_study_count.
     range: BelowMinCountListingEnum
   provisioning:
     range: ProvisioningEnum
@@ -923,23 +927,16 @@ enums:
       api_counting:
         description: Event rows, entitlements and eligibility, for counts on arbitrary criteria.
   ProfileEnum:
-    description: The generated profiles in schema/summary-profiles.yaml.
+    description: >-
+      The response profiles generated in schema/summary-profiles.yaml. What each releases is
+      declared there, in its releases annotation, and not repeated here.
     permissible_values:
       none:
         description: The stage returns no counts.
       TotalsSummaryResponse:
-        description: OBFUSCATED totals; studies listed without counts.
       BreakdownSummaryResponse:
-        description: OBFUSCATED counts per study and consent group, each with a count_status.
       ExactTotalsSummaryResponse:
-        description: >-
-          EXACT counts within exact scope, per study and in total; outside it, studies listed
-          without counts and one OBFUSCATED figure, never combined with the exact one. The same as
-          Totals outside scope. The service verifies scope.
       ExactBreakdownSummaryResponse:
-        description: >-
-          EXACT counts within exact scope; OBFUSCATED counts per study and consent group outside
-          it, the same as Breakdown. Stage 5 only. Structural only; the service verifies scope.
   OperatorEnum:
     permissible_values:
       all:

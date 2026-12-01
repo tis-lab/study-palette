@@ -2,11 +2,12 @@
 id: https://w3id.org/tis-lab/study-palette/summary-profiles
 name: study_palette_summary_profiles
 description: 'Draft disclosure profiles. summary.yaml describes the data with exact counts; these add how each count
-  is released and restrict it to what one tier may see. Each response profile declares, in its releases annotation,
+  is released and restrict it to what one profile may contain. Each response profile declares, in its releases annotation,
   the figures the service computes for the response and every summary: their scope (ReleaseScopeEnum), split (ReleaseSplitEnum),
   count_mode and slot. Studies in each scope named in lists_studies have no per-group figure: those whose own count
   is at or above min_count are listed with count_status LISTED, and the rest are counted in suppressed_study_count.
-  Authorization, noise and complementary suppression require service enforcement.'
+  Which profile a caller gets, and how counts are protected, is decided by policy/disclosure-policy.yaml and enforced
+  by the service.'
 license: MIT
 prefixes:
   linkml: https://w3id.org/linkml/
@@ -16,14 +17,13 @@ imports:
 - summary
 slots:
   min_count:
-    description: 'The disclosure policy''s threshold: the smallest obfuscated count reported. Smaller counts are
-      left out.'
+    description: The counting.min_count of the disclosure policy the response was shaped under.
     range: integer
     required: true
     minimum_value: 1
   suppressed_study_count:
-    description: Number of matching studies omitted from the root study list because their counts are below min_count.
-      This is not a participant count.
+    description: How many matching studies are left off the root study list because their counts are below min_count.
+      Not a participant count.
     range: integer
     minimum_value: 0
   count_mode:
@@ -33,7 +33,7 @@ slots:
     description: Whether a count is reported or intentionally omitted.
     range: CountStatusEnum
   outside_scope:
-    description: Participants in consent groups outside the caller's exact scope, counted apart from the exact figure.
+    description: The figure for consent groups outside the caller's exact scope.
     range: OutsideScopeCount
     inlined: true
   consent_group_count:
@@ -44,9 +44,9 @@ enums:
   CountModeEnum:
     permissible_values:
       EXACT:
-        description: Exact count; release requires authorization for its full scope.
+        description: The exact count.
       OBFUSCATED:
-        description: Count transformed by an approved disclosure method; the algorithm is not defined here.
+        description: Obfuscated as the disclosure policy's counting.noise says.
   CountStatusEnum:
     permissible_values:
       REPORTED:
@@ -54,33 +54,31 @@ enums:
       LISTED:
         description: Study listed without a count.
       BELOW_MIN_COUNT:
-        description: Count omitted because it is below the reporting threshold.
+        description: 'Not reported: below min_count.'
       WITHHELD:
-        description: Count withheld by disclosure policy.
+        description: 'Not reported: withheld under the disclosure policy''s counting.suppression.'
   ReleaseScopeEnum:
     description: Which consent groups a released figure covers.
     permissible_values:
       ALL:
-        description: Every consent group counted, for a tier with no exact scope.
+        description: Every consent group counted.
       INSIDE_EXACT_SCOPE:
-        description: The groups the caller is entitled to and eligible for exact counts in. The service verifies
-          scope first.
+        description: The caller's exact scope, as the disclosure policy defines it. The service verifies it before
+          releasing any exact count.
       OUTSIDE_EXACT_SCOPE:
-        description: 'Every other group. Left out entirely for a relaxed query (relaxed_queries_outside_scope: EXCLUDED).'
+        description: Every consent group counted outside the caller's exact scope.
   ReleaseSplitEnum:
     description: Whether a figure is one count across its scope or one per consent group.
     permissible_values:
       COMBINED:
-        description: 'One figure: the distinct participants across every group in scope, counted once, never a sum
-          of per-group figures.'
+        description: One figure across every group in scope, formed as the disclosure policy's counting.totals says.
       PER_CONSENT_GROUP:
-        description: One figure per group in scope, each with a count_status; every group is listed, including those
-          whose count is not reported.
+        description: One figure per consent group in scope, each with a count_status. Groups below min_count appear
+          only where the stage's below_min_count_listing lists them.
 classes:
   OutsideScopeCount:
-    description: The figure for consent groups outside the caller's exact scope, beside an exact figure for the
-      groups inside it. It is computed and suppressed on its own and never combined with the exact figure, so a
-      response with exact counts can still say something about the other groups without adding the two together.
+    description: The combined figure for consent groups outside the caller's exact scope. It is computed and suppressed
+      on its own, and never added to the exact figure for the groups inside.
     slots:
     - participant_count
     - count_mode
@@ -120,7 +118,7 @@ classes:
   DisclosedStudySummary:
     is_a: StudySummary
     description: 'A study entry as released: count_status says whether its count is reported, and count_mode how
-      a reported count was produced. An omitted count is not zero.'
+      a reported count was produced.'
     slots:
     - count_mode
     - count_status
@@ -148,7 +146,7 @@ classes:
   DisclosedContribution:
     is_a: StudyContribution
     description: 'A study contribution as released: count_status says whether its count is reported, and count_mode
-      how a reported count was produced. An omitted count is not zero.'
+      how a reported count was produced.'
     slots:
     - count_mode
     - count_status
@@ -158,8 +156,7 @@ classes:
     rules: *id005
   DisclosedParticipantSummary:
     is_a: ParticipantSummary
-    description: A ParticipantSummary as released. A total states its count_mode; a summary left out was suppressed,
-      which is not zero.
+    description: A ParticipantSummary as released. A total states its count_mode.
     slots:
     - count_mode
     - outside_scope
@@ -180,8 +177,7 @@ classes:
             required: true
   DisclosedDemographySummary:
     is_a: DemographySummary
-    description: A DemographySummary as released. A total states its count_mode; a summary left out was suppressed,
-      which is not zero.
+    description: A DemographySummary as released. A total states its count_mode.
     slots:
     - count_mode
     - outside_scope
@@ -194,8 +190,7 @@ classes:
     - *id006
   DisclosedConditionSummary:
     is_a: ConditionSummary
-    description: A ConditionSummary as released. A total states its count_mode; a summary left out was suppressed,
-      which is not zero.
+    description: A ConditionSummary as released. A total states its count_mode.
     slots:
     - count_mode
     - outside_scope
@@ -208,8 +203,7 @@ classes:
     - *id006
   DisclosedProcedureSummary:
     is_a: ProcedureSummary
-    description: A ProcedureSummary as released. A total states its count_mode; a summary left out was suppressed,
-      which is not zero.
+    description: A ProcedureSummary as released. A total states its count_mode.
     slots:
     - count_mode
     - outside_scope
@@ -222,8 +216,7 @@ classes:
     - *id006
   DisclosedDrugExposureSummary:
     is_a: DrugExposureSummary
-    description: A DrugExposureSummary as released. A total states its count_mode; a summary left out was suppressed,
-      which is not zero.
+    description: A DrugExposureSummary as released. A total states its count_mode.
     slots:
     - count_mode
     - outside_scope
@@ -236,8 +229,7 @@ classes:
     - *id006
   DisclosedMeasurementObservationSummary:
     is_a: MeasurementObservationSummary
-    description: A MeasurementObservationSummary as released. A total states its count_mode; a summary left out
-      was suppressed, which is not zero.
+    description: A MeasurementObservationSummary as released. A total states its count_mode.
     slots:
     - count_mode
     - outside_scope
@@ -266,8 +258,8 @@ classes:
   DisclosedSummaryResponse:
     is_a: SummaryResponse
     description: A SummaryResponse shaped under the disclosure policy. Where a released participant_count is present
-      on the response or a facet, clients use it; they never sum counts whose count_mode is OBFUSCATED. Omitted
-      or suppressed contributions are not zero. Every profile extends this class.
+      on the response or a facet, clients use it; they never sum counts whose count_mode is OBFUSCATED. A count,
+      contribution or summary left out is not zero. Every profile extends this class.
     slots:
     - min_count
     - suppressed_study_count
@@ -568,9 +560,6 @@ classes:
         range: ExactTotalsMeasurementObservationSummary
   ExactTotalsSummaryResponse:
     is_a: DisclosedSummaryResponse
-    description: For stages 2 to 4. Exact counts within the caller's exact scope, per study and in total; outside
-      it, studies are listed without counts and only one obfuscated figure is given, as Totals gives. The service
-      must verify scope before releasing any exact count.
     slot_usage:
       studies:
         range: ExactStudyEntry
@@ -601,9 +590,6 @@ classes:
         - OUTSIDE_EXACT_SCOPE
   ExactBreakdownSummaryResponse:
     is_a: DisclosedSummaryResponse
-    description: 'For stage 5, on a materialized cohort. Exact counts within the caller''s exact scope and obfuscated
-      per-study counts outside it, as Breakdown gives. Structural contract only: the service must verify scope before
-      releasing any exact count.'
     slot_usage:
       records:
         value_presence: ABSENT

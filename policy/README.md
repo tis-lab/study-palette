@@ -233,11 +233,12 @@ names exists in
    ```
 
    The `identity_rule` test needs BDCHM; run `synthetic/fetch-bdchm.sh` once first.
-3. If the change needs a new kind of value, such as a new pool, profile or chart mode, add it to
+3. If the change needs a new kind of value, such as a new pool or chart mode, add it to
    [`schema/policy.yaml`](../schema/policy.yaml) with a description of what it means.
-4. If the change alters what a profile may contain, update
-   [`schema/generate_summary_profiles.py`](../schema/generate_summary_profiles.py) and regenerate
-   `summary-profiles.yaml`.
+4. If the change adds a profile or alters what one releases, update
+   [`schema/generate_summary_profiles.py`](../schema/generate_summary_profiles.py), regenerate
+   `summary-profiles.yaml`, and list a new profile by name in `ProfileEnum`; its meaning lives in
+   the profile's `releases` declaration, not in the policy schema.
 
 ## Open questions
 

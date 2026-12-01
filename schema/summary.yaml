@@ -2,11 +2,10 @@ id: https://w3id.org/tis-lab/study-palette/summary
 name: study_palette_summary
 title: Study Palette summary statistics
 description: Class-first summaries of a meta-analysis study. Each concept or value appears once, with counts for
-  each contributing study. Summary IDs remain stable within a release. Filter determines who is counted; focus determines
-  which concepts are described. Age and demographics are always summarized. The overview has no filter or focus
-  and supplies the unfiltered study denominators. This schema describes the data itself, with exact counts and no
-  disclosure controls; a study with no participants matching a summary has no contribution to it. Sums of study
-  counts are study-participant counts, not a distinct-person union across studies. Race values can overlap.
+  each contributing study. Summary IDs remain stable within a release. Age and demographics are always summarized.
+  This schema describes the data itself, with exact counts and no disclosure controls; a study with no participants
+  matching a summary has no contribution to it. A participant is one BDCHM Participant, an enrollment, so sums of
+  study counts are study-participant counts, not a distinct-person union across studies. Race values can overlap.
   Repeated measurements use the most recent value; ontology rollups remain out of scope. Summary classes extend
   BDCHM, and participant-level records remain separate. What a caller may receive is defined by the disclosure
   profiles in summary-profiles.yaml, which add count modes, statuses, thresholds and suppression to these classes.
@@ -185,9 +184,8 @@ classes:
     - measurements
 slots:
   participant_count:
-    description: How many participants match. Required on study entries and contributions. On a response or a facet
-      it is the optional total of distinct participants across every study, which is not the sum of the study counts
-      when participants are enrolled in more than one study.
+    description: How many participants match. Required on study entries and contributions; optional on a response
+      or a facet, where it is the total across every study.
     range: integer
     required: false
     minimum_value: 0

@@ -366,7 +366,25 @@ def totals(view, disclosure):
     return response, notes
 
 
-def breakdown(view, disclosure):
+def per_group(entries, lists_below):
+    """
+    Keep the per-group entries a stage releases.
+
+    Entries below min_count are listed as BELOW_MIN_COUNT only where the stage's
+    below_min_count_listing lists them; otherwise they are left out, which is not zero.
+    """
+    return [e for e in entries if lists_below or e["count_status"] != BELOW]
+
+
+def root_studies(response, entries, lists_below):
+    """Set the root study list; studies left off it are counted in suppressed_study_count."""
+    shown = per_group(entries, lists_below)
+    response["studies"] = shown
+    if not lists_below:
+        response["suppressed_study_count"] = len(entries) - len(shown)
+
+
+def breakdown(view, disclosure, lists_below):
     """Shape a BreakdownSummaryResponse: obfuscated counts per study and consent group, each with a status."""
     columns = [TOTAL, *view.studies]
     cells = [(n, c) for n in (ROOT, *view.nodes) for c in columns]
@@ -383,14 +401,14 @@ def breakdown(view, disclosure):
         if (node_id, TOTAL) in value:
             out["participant_count"] = value[(node_id, TOTAL)]
         out["count_mode"] = "OBFUSCATED"
-        out["studies"] = [contribution(node_id, s) for s in view.studies]
+        out["studies"] = per_group([contribution(node_id, s) for s in view.studies], lists_below)
         if view.children[node_id]:
             out["values"] = [node(c) for c in view.children[node_id]]
         return out
 
     names = {s["research_study"]: s["name"] for s in view.source["studies"]}
     response = base_response(view, disclosure)
-    response["studies"] = [{"name": names[s], **contribution(ROOT, s)} for s in view.studies]
+    root_studies(response, [{"name": names[s], **contribution(ROOT, s)} for s in view.studies], lists_below)
     if (ROOT, TOTAL) in value:
         response["participant_count"] = value[(ROOT, TOTAL)]
     response["count_mode"] = "OBFUSCATED"
@@ -466,7 +484,7 @@ def exact_totals(view, disclosure):
     return response, notes
 
 
-def exact_breakdown(view, disclosure):
+def exact_breakdown(view, disclosure, lists_below):
     """
     Shape an ExactBreakdownSummaryResponse, for stage 5: exact within scope, obfuscated per study outside it.
 
@@ -485,14 +503,14 @@ def exact_breakdown(view, disclosure):
 
     def node(node_id):
         out = describe(view.nodes[node_id])
-        out["studies"] = [contribution(node_id, s) for s in view.studies]
+        out["studies"] = per_group([contribution(node_id, s) for s in view.studies], lists_below)
         if view.children[node_id]:
             out["values"] = [node(c) for c in view.children[node_id]]
         return out
 
     names = {s["research_study"]: s["name"] for s in view.source["studies"]}
     response = base_response(view, disclosure)
-    response["studies"] = [{"name": names[s], **contribution(ROOT, s)} for s in view.studies]
+    root_studies(response, [{"name": names[s], **contribution(ROOT, s)} for s in view.studies], lists_below)
     response["summary"] = facets(view, node)
     notes = [
         f"The caller's exact scope is {', '.join(sorted(EXAMPLE_EXACT_SCOPE))}.",
@@ -523,6 +541,23 @@ SUFFIXES = {
     "ExactTotalsSummaryResponse": "exact_totals",
     "ExactBreakdownSummaryResponse": "exact_breakdown",
 }
+
+
+# Profiles with per-group figures, whose entries below min_count follow below_min_count_listing.
+PER_GROUP = {"BreakdownSummaryResponse", "ExactBreakdownSummaryResponse"}
+
+
+def lists_below_min_count(policy, tier_name, profile):
+    """
+    Say whether the stages where a tier uses a profile list consent groups below min_count.
+
+    Every such stage must agree, since one example stands for all of them.
+    """
+    tier = next(t for t in policy["tiers"] if t["name"] == tier_name)
+    settings = {s.get("below_min_count_listing") for s in tier["stages"]
+                if s["available"] and s["profile"] == profile}
+    assert len(settings) == 1, f"{tier_name} stages using {profile} disagree on below_min_count_listing"
+    return settings.pop() == "ALL_UNREPORTED_CONSENT_GROUPS"
 
 
 def tier_profiles(policy):
@@ -574,7 +609,14 @@ def generate():
         for tier, profile in tier_profiles(policy):
             if not can_run(policy, tier, view):
                 continue
-            response, notes = SHAPERS[profile](view, disclosure)
+            if profile in PER_GROUP:
+                lists_below = lists_below_min_count(policy, tier, profile)
+                response, notes = SHAPERS[profile](view, disclosure, lists_below)
+                if not lists_below:
+                    notes.append("Per-group counts below min_count are left out: the stage sets no "
+                                 "below_min_count_listing.")
+            else:
+                response, notes = SHAPERS[profile](view, disclosure)
             for key in ("terms", "relations"):
                 if key in view.source:
                     response[key] = view.source[key]

@@ -102,6 +102,12 @@ def scopes(view):
     return {"ALL": frozenset(view.studies), "INSIDE_EXACT_SCOPE": inside, "OUTSIDE_EXACT_SCOPE": outside}
 
 
+def lists_below(path):
+    """Say whether the file's per-group figures list groups below min_count, as its stage decides."""
+    _, tier, profile = parts(path)
+    return profile not in gen.PER_GROUP or gen.lists_below_min_count(POLICY, tier, profile)
+
+
 def figure_columns(view, figure):
     """Return the columns a declared figure fills: one per study, or one across its scope."""
     groups = scopes(view)[figure["scope"]]
@@ -376,27 +382,49 @@ def test_examples_release_only_what_their_profile_declares(example):
 def test_examples_release_every_figure_their_profile_declares(example):
     """
     Each declared figure appears on the response and on every summary shown, with a status where it
-    is per group, so every consent group in scope is listed even when its count is not reported.
+    is per group. A per-group count below min_count is left out only where the stage does not list
+    such groups (below_min_count_listing).
     """
     path, response = example
-    view = view_of(path)
+    view, disclosure = view_of(path), disclosure_of(path)
     found = cells(response, path)
     nodes = {node_id for node_id, _ in found}
     for figure in declared(path)[0]:
+        per_group = figure["split"] == "PER_CONSENT_GROUP"
         for column in figure_columns(view, figure):
             missing = [n for n in nodes if not COUNT_FIELDS & found.get((n, column), {}).keys()]
+            if per_group and not lists_below(path):
+                missing = [n for n in missing if disclosure.exact((n, column)) >= MIN_COUNT]
             assert missing == [], (figure, column)
-            if figure["split"] == "PER_CONSENT_GROUP":
-                assert all("count_status" in found[(n, column)] for n in nodes), (figure, column)
+            if per_group:
+                assert all("count_status" in found[(n, column)] for n in nodes if (n, column) in found)
+
+
+def test_per_group_counts_below_min_count_follow_the_stage_listing(example):
+    """BELOW_MIN_COUNT entries appear in per-group figures exactly where the stage lists them."""
+    path, response = example
+    if profile_of(path) not in gen.PER_GROUP:
+        return
+    below = [cell for cell, entry in cells(response, path).items() if entry.get("count_status") == "BELOW_MIN_COUNT"
+             and not isinstance(cell[1], frozenset) and cell[1] != gen.TOTAL]
+    assert bool(below) == lists_below(path), path.name
 
 
 def test_studies_without_a_per_group_figure_are_listed_at_or_above_min_count(example):
-    """In each scope the profile lists, studies at or above min_count are listed; the rest are only counted."""
+    """
+    In each scope the profile lists, studies at or above min_count are listed; the rest are only
+    counted. Where a stage does not list groups below min_count, per-group studies below it are
+    left off the root list and counted too.
+    """
     path, response = example
     view, disclosure = view_of(path), disclosure_of(path)
     figures, lists = declared(path)
     listed = {s["research_study"] for s in response["studies"] if s.get("count_status") == "LISTED"}
     suppressed = 0
+    if not lists_below(path):
+        shown = {s["research_study"] for s in response["studies"]}
+        suppressed = len(set(view.studies) - shown)
+        assert all(disclosure.exact((gen.ROOT, s)) < MIN_COUNT for s in set(view.studies) - shown)
     for scope in lists:
         assert not any(f["scope"] == scope and f["split"] == "PER_CONSENT_GROUP" for f in figures), scope
         groups = scopes(view)[scope]

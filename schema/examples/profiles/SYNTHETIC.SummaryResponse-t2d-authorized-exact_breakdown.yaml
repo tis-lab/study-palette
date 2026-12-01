@@ -6,6 +6,7 @@
 # The source's participant-level records are omitted: no profile allows them.
 # The caller's exact scope is palette:study_one/c1.
 # No total is released: one spanning both scopes would combine the exact and obfuscated figures.
+# Per-group counts below min_count are left out: the stage sets no below_min_count_listing.
 release: example-release
 focus:
 - MONDO:0005148
@@ -38,6 +39,7 @@ studies:
   count_status: REPORTED
   count_mode: OBFUSCATED
   participant_count: 460
+suppressed_study_count: 0
 summary:
   participants:
   - id: palette:participant/age_at_index
@@ -153,10 +155,6 @@ summary:
         count_status: REPORTED
         count_mode: EXACT
         participant_count: 5
-      - research_study: palette:study_two
-        consent_group: palette:study_two/c1
-        count_status: BELOW_MIN_COUNT
-        count_mode: OBFUSCATED
   - id: palette:demography/race
     summarized_slot: race
     studies:
@@ -210,10 +208,6 @@ summary:
         count_status: REPORTED
         count_mode: EXACT
         participant_count: 47
-      - research_study: palette:study_two
-        consent_group: palette:study_two/c1
-        count_status: BELOW_MIN_COUNT
-        count_mode: OBFUSCATED
     - id: palette:demography/race/AMERICAN_INDIAN_OR_ALASKA_NATIVE
       summarized_slot: race
       race:
@@ -224,10 +218,6 @@ summary:
         count_status: REPORTED
         count_mode: EXACT
         participant_count: 47
-      - research_study: palette:study_two
-        consent_group: palette:study_two/c1
-        count_status: BELOW_MIN_COUNT
-        count_mode: OBFUSCATED
     - id: palette:demography/race/MIDDLE_EASTERN_OR_NORTH_AFRICAN
       summarized_slot: race
       race:
@@ -364,10 +354,6 @@ summary:
       count_status: REPORTED
       count_mode: EXACT
       participant_count: 480
-    - research_study: palette:study_two
-      consent_group: palette:study_two/c1
-      count_status: BELOW_MIN_COUNT
-      count_mode: OBFUSCATED
     values:
     - id: palette:condition/MONDO_0005068/PRESENT
       condition_concept: MONDO:0005068
@@ -378,10 +364,6 @@ summary:
         count_status: REPORTED
         count_mode: EXACT
         participant_count: 40
-      - research_study: palette:study_two
-        consent_group: palette:study_two/c1
-        count_status: BELOW_MIN_COUNT
-        count_mode: OBFUSCATED
     - id: palette:condition/MONDO_0005068/ABSENT
       condition_concept: MONDO:0005068
       condition_status: ABSENT
@@ -391,10 +373,6 @@ summary:
         count_status: REPORTED
         count_mode: EXACT
         participant_count: 440
-      - research_study: palette:study_two
-        consent_group: palette:study_two/c1
-        count_status: BELOW_MIN_COUNT
-        count_mode: OBFUSCATED
   - id: palette:condition/MONDO_0005252
     condition_concept: MONDO:0005252
     studies:
@@ -403,10 +381,6 @@ summary:
       count_status: REPORTED
       count_mode: EXACT
       participant_count: 480
-    - research_study: palette:study_two
-      consent_group: palette:study_two/c1
-      count_status: BELOW_MIN_COUNT
-      count_mode: OBFUSCATED
     values:
     - id: palette:condition/MONDO_0005252/PRESENT
       condition_concept: MONDO:0005252
@@ -417,10 +391,6 @@ summary:
         count_status: REPORTED
         count_mode: EXACT
         participant_count: 35
-      - research_study: palette:study_two
-        consent_group: palette:study_two/c1
-        count_status: BELOW_MIN_COUNT
-        count_mode: OBFUSCATED
     - id: palette:condition/MONDO_0005252/ABSENT
       condition_concept: MONDO:0005252
       condition_status: ABSENT
@@ -430,10 +400,6 @@ summary:
         count_status: REPORTED
         count_mode: EXACT
         participant_count: 445
-      - research_study: palette:study_two
-        consent_group: palette:study_two/c1
-        count_status: BELOW_MIN_COUNT
-        count_mode: OBFUSCATED
   - id: palette:condition/MONDO_0005267
     condition_concept: MONDO:0005267
     studies:

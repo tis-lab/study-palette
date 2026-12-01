@@ -1,12 +1,13 @@
 """
 Generate the disclosure profiles from the summary schema's facet classes.
 
-summary.yaml describes the data: exact counts, every study, nothing withheld. Everything the
-disclosure policy decides lives here instead: how a released count was produced (count_mode),
-why one is missing (count_status), the threshold applied (min_count), studies left off the list
+summary.yaml describes the data: exact counts, every study, nothing withheld. The fields a release
+adds live here instead: how a released count was produced (count_mode), why one is missing
+(count_status), the threshold applied (min_count), studies left off the list
 (suppressed_study_count), and the figure for consent groups outside a caller's exact scope
 (outside_scope). The Disclosed classes add that vocabulary to the summary classes; each profile
-then narrows it to what one tier may receive.
+then narrows it and declares what it releases. Which tier gets which profile, and the values the
+counting rules use, are the disclosure policy's to decide.
 
     python schema/generate_summary_profiles.py
 """
@@ -40,15 +41,14 @@ TOTAL_RULE = {"preconditions": {"slot_conditions": {"participant_count": {"value
 
 SLOTS = {
     "min_count": {
-        "description": "The disclosure policy's threshold: the smallest obfuscated count reported. Smaller counts "
-                       "are left out.",
+        "description": "The counting.min_count of the disclosure policy the response was shaped under.",
         "range": "integer",
         "required": True,
         "minimum_value": 1,
     },
     "suppressed_study_count": {
-        "description": "Number of matching studies omitted from the root study list because their counts are below "
-                       "min_count. This is not a participant count.",
+        "description": "How many matching studies are left off the root study list because their counts are below "
+                       "min_count. Not a participant count.",
         "range": "integer",
         "minimum_value": 0,
     },
@@ -62,8 +62,7 @@ SLOTS = {
         "range": "CountStatusEnum",
     },
     "outside_scope": {
-        "description": "Participants in consent groups outside the caller's exact scope, counted apart from the "
-                       "exact figure.",
+        "description": "The figure for consent groups outside the caller's exact scope.",
         "range": "OutsideScopeCount",
         "inlined": True,
     },
@@ -75,22 +74,18 @@ SLOTS = {
 }
 ENUMS = {
     "CountModeEnum": {"permissible_values": {
-        "EXACT": {"description": "Exact count; release requires authorization for its full scope."},
-        "OBFUSCATED": {"description": "Count transformed by an approved disclosure method; the algorithm is not "
-                                      "defined here."},
+        "EXACT": {"description": "The exact count."},
+        "OBFUSCATED": {"description": "Obfuscated as the disclosure policy's counting.noise says."},
     }},
     "CountStatusEnum": {"permissible_values": {
         "REPORTED": {"description": "A participant count is provided."},
         "LISTED": {"description": "Study listed without a count."},
-        "BELOW_MIN_COUNT": {"description": "Count omitted because it is below the reporting threshold."},
-        "WITHHELD": {"description": "Count withheld by disclosure policy."},
+        "BELOW_MIN_COUNT": {"description": "Not reported: below min_count."},
+        "WITHHELD": {"description": "Not reported: withheld under the disclosure policy's counting.suppression."},
     }},
 }
 
-# Per profile: what each facet summary, and the response itself, may carry. Totals and Breakdown are
-# for tiers with no exact scope. Exact Totals gives exact counts within scope and only one obfuscated
-# figure outside it, matching what Totals gives at the same stage; Exact Breakdown, at stage 5 only,
-# adds obfuscated per-study counts outside scope, matching Breakdown.
+# Per profile: what each facet summary, and the response itself, may carry; the structural side of RELEASES.
 FACETS = {
     "Totals": {
         "record_count": {"value_presence": "ABSENT"},
@@ -129,11 +124,8 @@ def figure(scope, split, mode):
 
 
 # What each profile releases: the figures the service computes, for the response and for every
-# summary, and nothing else. The service plans its queries from this, and fills in the response
-# under the policy; the profile class then checks the result. Rules the policy applies to every
-# profile are derived, not declared: min_count and noise for every OBFUSCATED figure and neither for
-# EXACT ones; and the remainder rule within each OBFUSCATED figure set (values within their summary,
-# each facet within the cohort, and per-group figures within the combined figure of the same scope).
+# summary, and nothing else. The service plans its queries from this and fills in the response under
+# the disclosure policy's counting rules; the profile class then checks the result.
 RELEASES = {
     "Totals": {
         "figures": [figure("ALL", "COMBINED", "OBFUSCATED")],
@@ -159,20 +151,20 @@ RELEASE_ENUMS = {
     "ReleaseScopeEnum": {
         "description": "Which consent groups a released figure covers.",
         "permissible_values": {
-            "ALL": {"description": "Every consent group counted, for a tier with no exact scope."},
-            "INSIDE_EXACT_SCOPE": {"description": "The groups the caller is entitled to and eligible for exact "
-                                                  "counts in. The service verifies scope first."},
-            "OUTSIDE_EXACT_SCOPE": {"description": "Every other group. Left out entirely for a relaxed query "
-                                                   "(relaxed_queries_outside_scope: EXCLUDED)."},
+            "ALL": {"description": "Every consent group counted."},
+            "INSIDE_EXACT_SCOPE": {"description": "The caller's exact scope, as the disclosure policy defines it. "
+                                                  "The service verifies it before releasing any exact count."},
+            "OUTSIDE_EXACT_SCOPE": {"description": "Every consent group counted outside the caller's exact scope."},
         },
     },
     "ReleaseSplitEnum": {
         "description": "Whether a figure is one count across its scope or one per consent group.",
         "permissible_values": {
-            "COMBINED": {"description": "One figure: the distinct participants across every group in scope, "
-                                        "counted once, never a sum of per-group figures."},
-            "PER_CONSENT_GROUP": {"description": "One figure per group in scope, each with a count_status; every "
-                                                 "group is listed, including those whose count is not reported."},
+            "COMBINED": {"description": "One figure across every group in scope, formed as the disclosure "
+                                        "policy's counting.totals says."},
+            "PER_CONSENT_GROUP": {"description": "One figure per consent group in scope, each with a count_status. "
+                                                 "Groups below min_count appear only where the stage's "
+                                                 "below_min_count_listing lists them."},
         },
     },
 }
@@ -187,22 +179,11 @@ def release_annotations(profile):
             "lists_studies": {"value": RELEASES[profile]["lists_studies"]}}
 
 
-DESCRIPTIONS = {
-    "ExactTotals": (
-        "For stages 2 to 4. Exact counts within the caller's exact scope, per study and in total; outside it, "
-        "studies are listed without counts and only one obfuscated figure is given, as Totals gives. The service "
-        "must verify scope before releasing any exact count."
-    ),
-}
-
-
 def disclosed(classes, facets):
     """Add the disclosure vocabulary to the summary classes; every profile builds on these."""
     classes["OutsideScopeCount"] = {
-        "description": ("The figure for consent groups outside the caller's exact scope, beside an exact figure for "
-                        "the groups inside it. It is computed and suppressed on its own and never combined with the "
-                        "exact figure, so a response with exact counts can still say something about the other "
-                        "groups without adding the two together."),
+        "description": ("The combined figure for consent groups outside the caller's exact scope. It is computed "
+                        "and suppressed on its own, and never added to the exact figure for the groups inside."),
         "slots": ["participant_count", "count_mode", "count_status", "consent_group_count"],
         "slot_usage": {"count_status": {"required": True}},
         "rules": [REPORTED_RULE, *OMITTED_RULES[1:]],
@@ -212,7 +193,7 @@ def disclosed(classes, facets):
         classes[name] = {
             "is_a": base,
             "description": (f"{what} as released: count_status says whether its count is reported, and "
-                            "count_mode how a reported count was produced. An omitted count is not zero."),
+                            "count_mode how a reported count was produced."),
             "slots": ["count_mode", "count_status"],
             "slot_usage": {"participant_count": {"required": False}},
             "rules": ENTRY_RULES,
@@ -222,8 +203,7 @@ def disclosed(classes, facets):
         name = "Disclosed" + base
         classes[name] = {
             "is_a": base,
-            "description": (f"A {base} as released. A total states its count_mode; a summary left out was "
-                            "suppressed, which is not zero."),
+            "description": f"A {base} as released. A total states its count_mode.",
             "slots": ["count_mode", "outside_scope"],
             "slot_usage": {"values": {"range": name}, "studies": {"range": "DisclosedContribution"}},
             "rules": [TOTAL_RULE],
@@ -234,8 +214,8 @@ def disclosed(classes, facets):
         "is_a": "SummaryResponse",
         "description": ("A SummaryResponse shaped under the disclosure policy. Where a released participant_count "
                         "is present on the response or a facet, clients use it; they never sum counts whose "
-                        "count_mode is OBFUSCATED. Omitted or suppressed contributions are not zero. Every profile "
-                        "extends this class."),
+                        "count_mode is OBFUSCATED. A count, contribution or summary left out is not zero. Every "
+                        "profile extends this class."),
         "slots": ["min_count", "suppressed_study_count", "count_mode", "outside_scope"],
         "slot_usage": {"studies": {"range": "DisclosedStudySummary"},
                        "summary": {"range": "DisclosedSummaryFacets"}},
@@ -251,11 +231,11 @@ def main():
         "id": "https://w3id.org/tis-lab/study-palette/summary-profiles",
         "name": "study_palette_summary_profiles",
         "description": ("Draft disclosure profiles. summary.yaml describes the data with exact counts; these add "
-                        "how each count is released and restrict it to what one tier may see. Each response "
+                        "how each count is released and restrict it to what one profile may contain. Each response "
                         "profile declares, in its releases annotation, the figures the service computes for the "
                         "response and every summary: their scope (ReleaseScopeEnum), split (ReleaseSplitEnum), "
-                        "count_mode and slot. " + LISTING + " Authorization, noise and complementary suppression "
-                        "require service enforcement."),
+                        "count_mode and slot. " + LISTING + " Which profile a caller gets, and how counts are "
+                        "protected, is decided by policy/disclosure-policy.yaml and enforced by the service."),
         "license": "MIT",
         "prefixes": extension["prefixes"],
         "default_prefix": "palette",
@@ -308,8 +288,6 @@ def main():
             ranges[slot] = {"range": name}
         classes[profile + "SummaryFacets"] = {"is_a": "DisclosedSummaryFacets", "slot_usage": ranges}
         response = {"is_a": "DisclosedSummaryResponse"}
-        if profile in DESCRIPTIONS:
-            response["description"] = DESCRIPTIONS[profile]
         response["slot_usage"] = {
             **RESPONSES[profile],
             "summary": {"range": profile + "SummaryFacets"},
@@ -319,9 +297,6 @@ def main():
         classes[profile + "SummaryResponse"] = response
     classes["ExactBreakdownSummaryResponse"] = {
         "is_a": "DisclosedSummaryResponse",
-        "description": ("For stage 5, on a materialized cohort. Exact counts within the caller's exact scope and "
-                        "obfuscated per-study counts outside it, as Breakdown gives. Structural contract only: the "
-                        "service must verify scope before releasing any exact count."),
         "slot_usage": {"records": {"value_presence": "ABSENT"}, "outside_scope": OUTSIDE_SCOPE},
         "annotations": release_annotations("ExactBreakdown"),
     }
