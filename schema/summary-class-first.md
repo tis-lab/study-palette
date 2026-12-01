@@ -23,3 +23,12 @@ flowchart TD
 - `terms` is keyed by CURIE. `focus`, relations, and the existing optional records block remain supported.
 - `seed` is an optional legacy search-text echo, not a filtering instruction. Main now uses `focus`; which should be used for concept identity.
 - Age remains `age_at_index`, as in the pinned BDCHM model and examples. Baseline age must not be silently substituted. Measurements retain the existing most-recent-value rule; a new selection policy is outside this shape change.
+
+## Draft public disclosure profile
+
+The rules above describe the canonical `SummaryResponse`. The separate, existing
+draft `PublicSummaryResponse` in `summary-profiles.yaml` keeps the class-first
+layout but carries released overall/facet counts and lists studies without counts.
+Do not apply the canonical sum-of-study-counts guidance to that public profile.
+See [Public database mapping and approval scope](public-summary-database-mapping.md)
+for publication statuses, compatibility, examples and page-load limitations.

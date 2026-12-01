@@ -4,6 +4,23 @@ from pathlib import Path
 import yaml
 
 
+def public_total_rules(node):
+    """Require a status and prevent counts on withheld public totals."""
+    node.setdefault("slots", []).append("count_status")
+    node["slot_usage"]["count_status"] = {"required": True, "range": "PublicTotalStatusEnum"}
+    node["rules"] = [
+        {
+            "preconditions": {"slot_conditions": {"count_status": {"equals_string": status}}},
+            "postconditions": {"slot_conditions": {"participant_count": constraint}},
+        }
+        for status, constraint in (
+            ("REPORTED", {"required": True}),
+            ("BELOW_MIN_COUNT", {"value_presence": "ABSENT"}),
+            ("WITHHELD", {"value_presence": "ABSENT"}),
+        )
+    ]
+
+
 def main():
     """Write deterministic LinkML profiles for policy review."""
     directory = Path(__file__).resolve().parent
@@ -17,6 +34,16 @@ def main():
         "prefixes": extension["prefixes"],
         "default_prefix": "palette",
         "imports": ["summary-disclosure"],
+        "enums": {
+            "PublicTotalStatusEnum": {
+                "description": "Publication status of a public total; LISTED applies only to study entries.",
+                "permissible_values": {
+                    "REPORTED": {"description": "A released, obfuscated participant count is supplied."},
+                    "BELOW_MIN_COUNT": {"description": "No count is released because of the threshold."},
+                    "WITHHELD": {"description": "No count is released under the disclosure policy."},
+                },
+            },
+        },
         "classes": {},
     }
     classes = schema["classes"]
@@ -45,6 +72,8 @@ def main():
                 "count_mode": {"required": True, "equals_string": "OBFUSCATED"},
                 "studies": {"maximum_cardinality": 0} if tier == "Public" else {"range": "EstimatedContribution"},
             }}
+            if tier == "Public":
+                public_total_rules(classes[name])
             ranges[slot] = {"range": name}
         classes[tier + "SummaryFacets"] = {"is_a": "DisclosureSummaryFacets", "slot_usage": ranges}
         name = "PublicSummaryResponse" if tier == "Public" else "SignedInBreakdownResponse"
@@ -54,6 +83,8 @@ def main():
             "records": {"value_presence": "ABSENT"},
             "count_mode": {"required": True, "equals_string": "OBFUSCATED"},
         }}
+        if tier == "Public":
+            public_total_rules(classes[name])
     classes["ApprovedSummaryResponse"] = {
         "is_a": "DisclosureSummaryResponse",
         "description": "Structural contract only. The service must verify scope before releasing any exact count.",
