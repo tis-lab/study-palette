@@ -37,8 +37,9 @@ studies:
   consent_group: palette:study_two/c1
   count_status: LISTED
 suppressed_study_count: 0
-participant_count: 480
+count_status: REPORTED
 count_mode: EXACT
+participant_count: 480
 outside_scope:
   count_status: REPORTED
   count_mode: OBFUSCATED
@@ -48,8 +49,9 @@ summary:
   participants:
   - id: palette:participant/age_at_index
     summarized_slot: age_at_index
-    participant_count: 480
+    count_status: REPORTED
     count_mode: EXACT
+    participant_count: 480
     outside_scope:
       count_status: REPORTED
       count_mode: OBFUSCATED
@@ -67,8 +69,9 @@ summary:
       bin_low: 45
       bin_high: 55
       bin_unit: a
-      participant_count: 130
+      count_status: REPORTED
       count_mode: EXACT
+      participant_count: 130
       outside_scope:
         count_status: REPORTED
         count_mode: OBFUSCATED
@@ -85,8 +88,9 @@ summary:
       bin_low: 55
       bin_high: 65
       bin_unit: a
-      participant_count: 165
+      count_status: REPORTED
       count_mode: EXACT
+      participant_count: 165
       outside_scope:
         count_status: REPORTED
         count_mode: OBFUSCATED
@@ -103,8 +107,9 @@ summary:
       bin_low: 65
       bin_high: 80
       bin_unit: a
-      participant_count: 185
+      count_status: REPORTED
       count_mode: EXACT
+      participant_count: 185
       outside_scope:
         count_status: REPORTED
         count_mode: OBFUSCATED
@@ -119,8 +124,9 @@ summary:
   demographics:
   - id: palette:demography/sex
     summarized_slot: sex
-    participant_count: 480
+    count_status: REPORTED
     count_mode: EXACT
+    participant_count: 480
     outside_scope:
       count_status: REPORTED
       count_mode: OBFUSCATED
@@ -136,8 +142,9 @@ summary:
     - id: palette:demography/sex/FEMALE
       summarized_slot: sex
       sex: FEMALE
-      participant_count: 230
+      count_status: REPORTED
       count_mode: EXACT
+      participant_count: 230
       outside_scope:
         count_status: REPORTED
         count_mode: OBFUSCATED
@@ -152,8 +159,9 @@ summary:
     - id: palette:demography/sex/MALE
       summarized_slot: sex
       sex: MALE
-      participant_count: 245
+      count_status: REPORTED
       count_mode: EXACT
+      participant_count: 245
       outside_scope:
         count_status: WITHHELD
         count_mode: OBFUSCATED
@@ -167,8 +175,9 @@ summary:
     - id: palette:demography/sex/UNKNOWN
       summarized_slot: sex
       sex: UNKNOWN
-      participant_count: 5
+      count_status: REPORTED
       count_mode: EXACT
+      participant_count: 5
       outside_scope:
         count_status: BELOW_MIN_COUNT
         count_mode: OBFUSCATED
@@ -181,8 +190,9 @@ summary:
         participant_count: 5
   - id: palette:demography/race
     summarized_slot: race
-    participant_count: 470
+    count_status: REPORTED
     count_mode: EXACT
+    participant_count: 470
     outside_scope:
       count_status: WITHHELD
       count_mode: OBFUSCATED
@@ -198,8 +208,9 @@ summary:
       summarized_slot: race
       race:
       - WHITE
-      participant_count: 235
+      count_status: REPORTED
       count_mode: EXACT
+      participant_count: 235
       outside_scope:
         count_status: REPORTED
         count_mode: OBFUSCATED
@@ -215,8 +226,9 @@ summary:
       summarized_slot: race
       race:
       - BLACK_OR_AFRICAN_AMERICAN
-      participant_count: 141
+      count_status: REPORTED
       count_mode: EXACT
+      participant_count: 141
       outside_scope:
         count_status: REPORTED
         count_mode: OBFUSCATED
@@ -232,8 +244,9 @@ summary:
       summarized_slot: race
       race:
       - ASIAN
-      participant_count: 47
+      count_status: REPORTED
       count_mode: EXACT
+      participant_count: 47
       outside_scope:
         count_status: BELOW_MIN_COUNT
         count_mode: OBFUSCATED
@@ -248,8 +261,9 @@ summary:
       summarized_slot: race
       race:
       - AMERICAN_INDIAN_OR_ALASKA_NATIVE
-      participant_count: 47
+      count_status: REPORTED
       count_mode: EXACT
+      participant_count: 47
       outside_scope:
         count_status: BELOW_MIN_COUNT
         count_mode: OBFUSCATED
@@ -264,8 +278,9 @@ summary:
       summarized_slot: race
       race:
       - MIDDLE_EASTERN_OR_NORTH_AFRICAN
-      participant_count: 0
+      count_status: REPORTED
       count_mode: EXACT
+      participant_count: 0
       outside_scope:
         count_status: WITHHELD
         count_mode: OBFUSCATED
@@ -280,8 +295,9 @@ summary:
       summarized_slot: race
       race:
       - NATIVE_HAWAIIAN_OR_OTHER_PACIFIC_ISLANDER
-      participant_count: 0
+      count_status: REPORTED
       count_mode: EXACT
+      participant_count: 0
       outside_scope:
         count_status: REPORTED
         count_mode: OBFUSCATED
@@ -295,8 +311,9 @@ summary:
         participant_count: 0
   - id: palette:demography/ethnicity
     summarized_slot: ethnicity
-    participant_count: 480
+    count_status: REPORTED
     count_mode: EXACT
+    participant_count: 480
     outside_scope:
       count_status: REPORTED
       count_mode: OBFUSCATED
@@ -312,8 +329,9 @@ summary:
     - id: palette:demography/ethnicity/HISPANIC_OR_LATINO
       summarized_slot: ethnicity
       ethnicity: HISPANIC_OR_LATINO
-      participant_count: 70
+      count_status: REPORTED
       count_mode: EXACT
+      participant_count: 70
       outside_scope:
         count_status: REPORTED
         count_mode: OBFUSCATED
@@ -328,8 +346,9 @@ summary:
     - id: palette:demography/ethnicity/NOT_HISPANIC_OR_LATINO
       summarized_slot: ethnicity
       ethnicity: NOT_HISPANIC_OR_LATINO
-      participant_count: 410
+      count_status: REPORTED
       count_mode: EXACT
+      participant_count: 410
       outside_scope:
         count_status: REPORTED
         count_mode: OBFUSCATED
@@ -344,8 +363,9 @@ summary:
   conditions:
   - id: palette:condition/MONDO_0005148
     condition_concept: MONDO:0005148
-    participant_count: 470
+    count_status: REPORTED
     count_mode: EXACT
+    participant_count: 470
     outside_scope:
       count_status: REPORTED
       count_mode: OBFUSCATED
@@ -361,8 +381,9 @@ summary:
     - id: palette:condition/MONDO_0005148/PRESENT
       condition_concept: MONDO:0005148
       condition_status: PRESENT
-      participant_count: 90
+      count_status: REPORTED
       count_mode: EXACT
+      participant_count: 90
       outside_scope:
         count_status: REPORTED
         count_mode: OBFUSCATED
@@ -377,8 +398,9 @@ summary:
     - id: palette:condition/MONDO_0005148/ABSENT
       condition_concept: MONDO:0005148
       condition_status: ABSENT
-      participant_count: 380
+      count_status: REPORTED
       count_mode: EXACT
+      participant_count: 380
       outside_scope:
         count_status: REPORTED
         count_mode: OBFUSCATED
@@ -393,8 +415,9 @@ summary:
     - id: palette:condition/MONDO_0005148/UNKNOWN
       condition_concept: MONDO:0005148
       condition_status: UNKNOWN
-      participant_count: 0
+      count_status: REPORTED
       count_mode: EXACT
+      participant_count: 0
       outside_scope:
         count_status: REPORTED
         count_mode: OBFUSCATED
@@ -408,8 +431,9 @@ summary:
         participant_count: 0
   - id: palette:condition/MONDO_0005068
     condition_concept: MONDO:0005068
-    participant_count: 480
+    count_status: REPORTED
     count_mode: EXACT
+    participant_count: 480
     outside_scope:
       count_status: BELOW_MIN_COUNT
       count_mode: OBFUSCATED
@@ -424,8 +448,9 @@ summary:
     - id: palette:condition/MONDO_0005068/PRESENT
       condition_concept: MONDO:0005068
       condition_status: PRESENT
-      participant_count: 40
+      count_status: REPORTED
       count_mode: EXACT
+      participant_count: 40
       outside_scope:
         count_status: BELOW_MIN_COUNT
         count_mode: OBFUSCATED
@@ -439,8 +464,9 @@ summary:
     - id: palette:condition/MONDO_0005068/ABSENT
       condition_concept: MONDO:0005068
       condition_status: ABSENT
-      participant_count: 440
+      count_status: REPORTED
       count_mode: EXACT
+      participant_count: 440
       outside_scope:
         count_status: BELOW_MIN_COUNT
         count_mode: OBFUSCATED
@@ -453,8 +479,9 @@ summary:
         participant_count: 440
   - id: palette:condition/MONDO_0005252
     condition_concept: MONDO:0005252
-    participant_count: 480
+    count_status: REPORTED
     count_mode: EXACT
+    participant_count: 480
     outside_scope:
       count_status: BELOW_MIN_COUNT
       count_mode: OBFUSCATED
@@ -469,8 +496,9 @@ summary:
     - id: palette:condition/MONDO_0005252/PRESENT
       condition_concept: MONDO:0005252
       condition_status: PRESENT
-      participant_count: 35
+      count_status: REPORTED
       count_mode: EXACT
+      participant_count: 35
       outside_scope:
         count_status: BELOW_MIN_COUNT
         count_mode: OBFUSCATED
@@ -484,8 +512,9 @@ summary:
     - id: palette:condition/MONDO_0005252/ABSENT
       condition_concept: MONDO:0005252
       condition_status: ABSENT
-      participant_count: 445
+      count_status: REPORTED
       count_mode: EXACT
+      participant_count: 445
       outside_scope:
         count_status: BELOW_MIN_COUNT
         count_mode: OBFUSCATED
@@ -498,8 +527,9 @@ summary:
         participant_count: 445
   - id: palette:condition/MONDO_0005267
     condition_concept: MONDO:0005267
-    participant_count: 0
+    count_status: REPORTED
     count_mode: EXACT
+    participant_count: 0
     outside_scope:
       count_status: REPORTED
       count_mode: OBFUSCATED
@@ -515,8 +545,9 @@ summary:
     - id: palette:condition/MONDO_0005267/PRESENT
       condition_concept: MONDO:0005267
       condition_status: PRESENT
-      participant_count: 0
+      count_status: REPORTED
       count_mode: EXACT
+      participant_count: 0
       outside_scope:
         count_status: REPORTED
         count_mode: OBFUSCATED
@@ -531,8 +562,9 @@ summary:
     - id: palette:condition/MONDO_0005267/ABSENT
       condition_concept: MONDO:0005267
       condition_status: ABSENT
-      participant_count: 0
+      count_status: REPORTED
       count_mode: EXACT
+      participant_count: 0
       outside_scope:
         count_status: REPORTED
         count_mode: OBFUSCATED
@@ -547,8 +579,9 @@ summary:
   measurements:
   - id: palette:measurement/FAST_GLUC_BLD
     observation_type: FAST_GLUC_BLD
-    participant_count: 480
+    count_status: REPORTED
     count_mode: EXACT
+    participant_count: 480
     outside_scope:
       count_status: REPORTED
       count_mode: OBFUSCATED
@@ -565,8 +598,9 @@ summary:
       observation_type: FAST_GLUC_BLD
       bin_high: 70
       bin_unit: mg/dL
-      participant_count: 18
+      count_status: REPORTED
       count_mode: EXACT
+      participant_count: 18
       outside_scope:
         count_status: REPORTED
         count_mode: OBFUSCATED
@@ -583,8 +617,9 @@ summary:
       bin_low: 70
       bin_high: 100
       bin_unit: mg/dL
-      participant_count: 240
+      count_status: REPORTED
       count_mode: EXACT
+      participant_count: 240
       outside_scope:
         count_status: REPORTED
         count_mode: OBFUSCATED
@@ -601,8 +636,9 @@ summary:
       bin_low: 100
       bin_high: 126
       bin_unit: mg/dL
-      participant_count: 112
+      count_status: REPORTED
       count_mode: EXACT
+      participant_count: 112
       outside_scope:
         count_status: REPORTED
         count_mode: OBFUSCATED
@@ -618,8 +654,9 @@ summary:
       observation_type: FAST_GLUC_BLD
       bin_low: 126
       bin_unit: mg/dL
-      participant_count: 110
+      count_status: REPORTED
       count_mode: EXACT
+      participant_count: 110
       outside_scope:
         count_status: REPORTED
         count_mode: OBFUSCATED

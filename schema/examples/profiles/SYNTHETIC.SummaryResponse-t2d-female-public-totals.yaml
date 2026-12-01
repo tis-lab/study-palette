@@ -32,131 +32,154 @@ studies:
   name: Example Study Two
   count_status: LISTED
 suppressed_study_count: 0
-participant_count: 482
+count_status: REPORTED
 count_mode: OBFUSCATED
+participant_count: 482
 summary:
   demographics:
   - id: palette:demography/sex
     summarized_slot: sex
-    participant_count: 482
+    count_status: REPORTED
     count_mode: OBFUSCATED
+    participant_count: 482
     values:
     - id: palette:demography/sex/FEMALE
       summarized_slot: sex
       sex: FEMALE
-      participant_count: 482
+      count_status: REPORTED
       count_mode: OBFUSCATED
+      participant_count: 482
   - id: palette:demography/race
     summarized_slot: race
+    count_status: WITHHELD
     count_mode: OBFUSCATED
     values:
     - id: palette:demography/race/WHITE
       summarized_slot: race
       race:
       - WHITE
-      participant_count: 262
+      count_status: REPORTED
       count_mode: OBFUSCATED
+      participant_count: 262
     - id: palette:demography/race/BLACK_OR_AFRICAN_AMERICAN
       summarized_slot: race
       race:
       - BLACK_OR_AFRICAN_AMERICAN
-      participant_count: 120
+      count_status: REPORTED
       count_mode: OBFUSCATED
+      participant_count: 120
     - id: palette:demography/race/ASIAN
       summarized_slot: race
       race:
       - ASIAN
-      participant_count: 24
+      count_status: REPORTED
       count_mode: OBFUSCATED
+      participant_count: 24
     - id: palette:demography/race/MIDDLE_EASTERN_OR_NORTH_AFRICAN
       summarized_slot: race
       race:
       - MIDDLE_EASTERN_OR_NORTH_AFRICAN
-      participant_count: 25
+      count_status: REPORTED
       count_mode: OBFUSCATED
+      participant_count: 25
     - id: palette:demography/race/NATIVE_HAWAIIAN_OR_OTHER_PACIFIC_ISLANDER
       summarized_slot: race
       race:
       - NATIVE_HAWAIIAN_OR_OTHER_PACIFIC_ISLANDER
-      participant_count: 25
+      count_status: REPORTED
       count_mode: OBFUSCATED
+      participant_count: 25
   conditions:
   - id: palette:condition/MONDO_0005148
     condition_concept: MONDO:0005148
+    count_status: WITHHELD
     count_mode: OBFUSCATED
     values:
     - id: palette:condition/MONDO_0005148/PRESENT
       condition_concept: MONDO:0005148
       condition_status: PRESENT
-      participant_count: 79
+      count_status: REPORTED
       count_mode: OBFUSCATED
+      participant_count: 79
     - id: palette:condition/MONDO_0005148/ABSENT
       condition_concept: MONDO:0005148
       condition_status: ABSENT
-      participant_count: 390
+      count_status: REPORTED
       count_mode: OBFUSCATED
+      participant_count: 390
   - id: palette:condition/MONDO_0005068
     condition_concept: MONDO:0005068
-    participant_count: 232
+    count_status: REPORTED
     count_mode: OBFUSCATED
+    participant_count: 232
     values:
     - id: palette:condition/MONDO_0005068/PRESENT
       condition_concept: MONDO:0005068
       condition_status: PRESENT
-      participant_count: 12
+      count_status: REPORTED
       count_mode: OBFUSCATED
+      participant_count: 12
     - id: palette:condition/MONDO_0005068/ABSENT
       condition_concept: MONDO:0005068
       condition_status: ABSENT
-      participant_count: 214
+      count_status: REPORTED
       count_mode: OBFUSCATED
+      participant_count: 214
   - id: palette:condition/MONDO_0005267
     condition_concept: MONDO:0005267
-    participant_count: 250
+    count_status: REPORTED
     count_mode: OBFUSCATED
+    participant_count: 250
     values:
     - id: palette:condition/MONDO_0005267/PRESENT
       condition_concept: MONDO:0005267
       condition_status: PRESENT
-      participant_count: 44
+      count_status: REPORTED
       count_mode: OBFUSCATED
+      participant_count: 44
     - id: palette:condition/MONDO_0005267/ABSENT
       condition_concept: MONDO:0005267
       condition_status: ABSENT
-      participant_count: 206
+      count_status: REPORTED
       count_mode: OBFUSCATED
+      participant_count: 206
   measurements:
   - id: palette:measurement/FAST_GLUC_BLD
     observation_type: FAST_GLUC_BLD
-    participant_count: 482
+    count_status: REPORTED
     count_mode: OBFUSCATED
+    participant_count: 482
     values:
     - id: palette:measurement/FAST_GLUC_BLD/-70mg_dL
       observation_type: FAST_GLUC_BLD
       bin_high: 70
       bin_unit: mg/dL
-      participant_count: 22
+      count_status: REPORTED
       count_mode: OBFUSCATED
+      participant_count: 22
     - id: palette:measurement/FAST_GLUC_BLD/70-100mg_dL
       observation_type: FAST_GLUC_BLD
       bin_low: 70
       bin_high: 100
       bin_unit: mg/dL
-      participant_count: 238
+      count_status: REPORTED
       count_mode: OBFUSCATED
+      participant_count: 238
     - id: palette:measurement/FAST_GLUC_BLD/100-126mg_dL
       observation_type: FAST_GLUC_BLD
       bin_low: 100
       bin_high: 126
       bin_unit: mg/dL
-      participant_count: 125
+      count_status: REPORTED
       count_mode: OBFUSCATED
+      participant_count: 125
     - id: palette:measurement/FAST_GLUC_BLD/126-mg_dL
       observation_type: FAST_GLUC_BLD
       bin_low: 126
       bin_unit: mg/dL
-      participant_count: 103
+      count_status: REPORTED
       count_mode: OBFUSCATED
+      participant_count: 103
 terms:
   MONDO:0005148:
     label: type 2 diabetes mellitus

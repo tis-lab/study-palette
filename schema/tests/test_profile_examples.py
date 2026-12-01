@@ -7,16 +7,15 @@ each file passes its profile, and the released numbers satisfy the policy's coun
 recomputed from the exact counts.
 """
 
-import json
 from itertools import combinations, pairwise
 from pathlib import Path
 
 import pytest
 import yaml
 from jsonschema import Draft202012Validator
-from linkml.generators.jsonschemagen import JsonSchemaGenerator
 
 from schema import generate_profile_examples as gen
+from schema.generate_summary_profiles import json_schema
 
 SCHEMA_DIR = Path(__file__).resolve().parent.parent
 BDCHM = SCHEMA_DIR.parent / "synthetic" / "bdchm.yaml"
@@ -206,9 +205,7 @@ def test_sources_are_unshaped_data():
 @pytest.mark.skipif(not BDCHM.exists(), reason="BDCHM not fetched; run synthetic/fetch-bdchm.sh")
 def test_example_passes_its_profile(example):
     path, response = example
-    schema = JsonSchemaGenerator(str(SCHEMA_DIR / "summary-profiles.yaml"), top_class=profile_of(path),
-                                 not_closed=False).serialize()
-    errors = [e.message for e in Draft202012Validator(json.loads(schema)).iter_errors(response)]
+    errors = [e.message for e in Draft202012Validator(json_schema(profile_of(path))).iter_errors(response)]
     assert errors == []
 
 

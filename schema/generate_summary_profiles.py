@@ -11,12 +11,17 @@ counting rules use, are the disclosure policy's to decide.
 
     python schema/generate_summary_profiles.py
 """
+import json
 from pathlib import Path
 
 import yaml
 
+PROFILES = Path(__file__).resolve().parent / "summary-profiles.yaml"
 OBFUSCATED = {"required": True, "equals_string": "OBFUSCATED"}
 OUTSIDE_SCOPE = {"range": "ObfuscatedOutsideScope"}
+ABSENT = {"value_presence": "ABSENT"}
+# A combined figure is reported or says why not; LISTED applies only to study entries.
+TOTAL_STATUSES = ["REPORTED", "BELOW_MIN_COUNT", "WITHHELD"]
 
 
 def status_rule(status, postconditions):
@@ -35,9 +40,10 @@ ENTRY_RULES = [
     REPORTED_RULE,
     *OMITTED_RULES,
 ]
-# A released total states how it was produced.
+# A released total states how it was produced, and a total's status says whether it is there.
 TOTAL_RULE = {"preconditions": {"slot_conditions": {"participant_count": {"value_presence": "PRESENT"}}},
               "postconditions": {"slot_conditions": {"count_mode": {"required": True}}}}
+TOTAL_RULES = [TOTAL_RULE, REPORTED_RULE, *OMITTED_RULES[1:]]
 
 SLOTS = {
     "min_count": {
@@ -102,6 +108,7 @@ FACETS = {
         "studies": {"range": "ExactContribution"},
         "outside_scope": OUTSIDE_SCOPE,
     },
+    "ExactBreakdown": {},
 }
 RESPONSES = {
     "Totals": {"studies": {"range": "ListedStudyEntry"}, "count_mode": OBFUSCATED},
@@ -111,6 +118,7 @@ RESPONSES = {
         "count_mode": {"equals_string": "EXACT"},
         "outside_scope": OUTSIDE_SCOPE,
     },
+    "ExactBreakdown": {},
 }
 
 
@@ -161,7 +169,7 @@ RELEASE_ENUMS = {
         "description": "Whether a figure is one count across its scope or one per consent group.",
         "permissible_values": {
             "COMBINED": {"description": "One figure across every group in scope, formed as the disclosure "
-                                        "policy's counting.totals says."},
+                                        "policy's counting.totals says, with a count_status."},
             "PER_CONSENT_GROUP": {"description": "One figure per consent group in scope, each with a count_status. "
                                                  "Groups below min_count appear only where the stage's "
                                                  "below_min_count_listing lists them."},
@@ -177,6 +185,62 @@ def release_annotations(profile):
     """Return the release declaration as annotations on a profile's response class."""
     return {"releases": {"value": RELEASES[profile]["figures"]},
             "lists_studies": {"value": RELEASES[profile]["lists_studies"]}}
+
+
+def declared_usage(profile):
+    """
+    Return the slot usage that follows from what a profile declares it releases.
+
+    A profile with a combined figure gives every total a count_status; one without has no total, so
+    no count, status or mode on the response or its summaries. outside_scope appears only where an
+    outside figure is declared.
+    """
+    slots = {f["slot"] for f in RELEASES[profile]["figures"]}
+    if "participant_count" in slots:
+        usage = {"count_status": {"required": True}}
+    else:
+        usage = {"participant_count": ABSENT, "count_status": ABSENT, "count_mode": ABSENT}
+    if "outside_scope" not in slots:
+        usage["outside_scope"] = ABSENT
+    return usage
+
+
+def split_absent(node):
+    """
+    Give every ABSENT slot its own clause.
+
+    LinkML writes several ABSENT slots on one class as a single {"not": {"required": [a, b]}},
+    which forbids only having all of them at once; each must be forbidden on its own.
+    """
+    if isinstance(node, list):
+        for item in node:
+            split_absent(item)
+        return
+    if not isinstance(node, dict):
+        return
+    absent = node.get("not")
+    if isinstance(absent, dict) and set(absent) == {"required"} and len(absent["required"]) > 1:
+        del node["not"]
+        node.setdefault("allOf", []).extend({"not": {"required": [name]}} for name in absent["required"])
+    for value in list(node.values()):
+        split_absent(value)
+
+
+def json_schema(top_class):
+    """
+    Compile one profile to JSON Schema, the form responses are validated against.
+
+    include_null=False: by default LinkML lets every optional field be null, and its rules can
+    require a field but not forbid null, so a REPORTED count of null would pass. In a profile a
+    field that is absent is left out, never written as null. ABSENT slots are then split apart, to
+    work around the generator merging them.
+    """
+    from linkml.generators.jsonschemagen import JsonSchemaGenerator
+
+    schema = json.loads(JsonSchemaGenerator(str(PROFILES), top_class=top_class, not_closed=False,
+                                            include_null=False).serialize())
+    split_absent(schema)
+    return schema
 
 
 def disclosed(classes, facets):
@@ -203,10 +267,11 @@ def disclosed(classes, facets):
         name = "Disclosed" + base
         classes[name] = {
             "is_a": base,
-            "description": f"A {base} as released. A total states its count_mode.",
-            "slots": ["count_mode", "outside_scope"],
-            "slot_usage": {"values": {"range": name}, "studies": {"range": "DisclosedContribution"}},
-            "rules": [TOTAL_RULE],
+            "description": f"A {base} as released. Its total has a count_status and states its count_mode.",
+            "slots": ["count_mode", "count_status", "outside_scope"],
+            "slot_usage": {"values": {"range": name}, "studies": {"range": "DisclosedContribution"},
+                           "count_status": {"equals_string_in": TOTAL_STATUSES}},
+            "rules": TOTAL_RULES,
         }
         ranges[slot] = {"range": name}
     classes["DisclosedSummaryFacets"] = {"is_a": "SummaryFacets", "slot_usage": ranges}
@@ -216,10 +281,11 @@ def disclosed(classes, facets):
                         "is present on the response or a facet, clients use it; they never sum counts whose "
                         "count_mode is OBFUSCATED. A count, contribution or summary left out is not zero. Every "
                         "profile extends this class."),
-        "slots": ["min_count", "suppressed_study_count", "count_mode", "outside_scope"],
+        "slots": ["min_count", "suppressed_study_count", "count_mode", "count_status", "outside_scope"],
         "slot_usage": {"studies": {"range": "DisclosedStudySummary"},
-                       "summary": {"range": "DisclosedSummaryFacets"}},
-        "rules": [TOTAL_RULE],
+                       "summary": {"range": "DisclosedSummaryFacets"},
+                       "count_status": {"equals_string_in": TOTAL_STATUSES}},
+        "rules": TOTAL_RULES,
     }
 
 
@@ -234,8 +300,10 @@ def main():
                         "how each count is released and restrict it to what one profile may contain. Each response "
                         "profile declares, in its releases annotation, the figures the service computes for the "
                         "response and every summary: their scope (ReleaseScopeEnum), split (ReleaseSplitEnum), "
-                        "count_mode and slot. " + LISTING + " Which profile a caller gets, and how counts are "
-                        "protected, is decided by policy/disclosure-policy.yaml and enforced by the service."),
+                        "count_mode and slot. " + LISTING + " Responses are validated against JSON Schema "
+                        "compiled by generate_summary_profiles.json_schema, which allows no nulls: an absent field "
+                        "is left out. Which profile a caller gets, and how counts are protected, is decided by "
+                        "policy/disclosure-policy.yaml and enforced by the service."),
         "license": "MIT",
         "prefixes": extension["prefixes"],
         "default_prefix": "palette",
@@ -280,28 +348,26 @@ def main():
         "is_a": "OutsideScopeCount",
         "slot_usage": {"count_mode": OBFUSCATED},
     }
-    for profile, facet_usage in FACETS.items():
+    for profile in RELEASES:
+        declared = declared_usage(profile)
         ranges = {}
         for slot, base in facets.items():
             name = profile + base
-            classes[name] = {"is_a": "Disclosed" + base, "slot_usage": {"values": {"range": name}, **facet_usage}}
+            classes[name] = {"is_a": "Disclosed" + base,
+                             "slot_usage": {"values": {"range": name}, **declared, **FACETS[profile]}}
             ranges[slot] = {"range": name}
         classes[profile + "SummaryFacets"] = {"is_a": "DisclosedSummaryFacets", "slot_usage": ranges}
         response = {"is_a": "DisclosedSummaryResponse"}
         response["slot_usage"] = {
+            **declared,
             **RESPONSES[profile],
             "summary": {"range": profile + "SummaryFacets"},
-            "records": {"value_presence": "ABSENT"},
+            "records": ABSENT,
         }
         response["annotations"] = release_annotations(profile)
         classes[profile + "SummaryResponse"] = response
-    classes["ExactBreakdownSummaryResponse"] = {
-        "is_a": "DisclosedSummaryResponse",
-        "slot_usage": {"records": {"value_presence": "ABSENT"}, "outside_scope": OUTSIDE_SCOPE},
-        "annotations": release_annotations("ExactBreakdown"),
-    }
     header = "# Generated by schema/generate_summary_profiles.py.\n"
-    (directory / "summary-profiles.yaml").write_text(header + yaml.safe_dump(schema, sort_keys=False, width=110))
+    PROFILES.write_text(header + yaml.safe_dump(schema, sort_keys=False, width=110))
 
 
 if __name__ == "__main__":

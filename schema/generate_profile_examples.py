@@ -345,9 +345,7 @@ def totals(view, disclosure):
         if status[cell] != REPORTED and not values:
             return None  # suppressed: omitted, which is not zero
         out = describe(view.nodes[node_id])
-        if cell in value:
-            out["participant_count"] = value[cell]
-        out["count_mode"] = "OBFUSCATED"
+        out.update(counted(status, value, cell, "OBFUSCATED"))
         if values:
             out["values"] = values
         return out
@@ -357,9 +355,7 @@ def totals(view, disclosure):
     response = base_response(view, disclosure)
     response["studies"] = [{"research_study": s, "name": names[s], "count_status": "LISTED"} for s in listed]
     response["suppressed_study_count"] = len(view.studies) - len(listed)
-    if (ROOT, TOTAL) in value:
-        response["participant_count"] = value[(ROOT, TOTAL)]
-    response["count_mode"] = "OBFUSCATED"
+    response.update(counted(status, value, (ROOT, TOTAL), "OBFUSCATED"))
     response["summary"] = facets(view, node)
     omitted = sorted(n for (n, _), s in status.items() if s != REPORTED and n != ROOT)
     notes = [f"Omitted as below min_count or withheld: {', '.join(omitted)}."] if omitted else []
@@ -398,9 +394,7 @@ def breakdown(view, disclosure, lists_below):
 
     def node(node_id):
         out = describe(view.nodes[node_id])
-        if (node_id, TOTAL) in value:
-            out["participant_count"] = value[(node_id, TOTAL)]
-        out["count_mode"] = "OBFUSCATED"
+        out.update(counted(status, value, (node_id, TOTAL), "OBFUSCATED"))
         out["studies"] = per_group([contribution(node_id, s) for s in view.studies], lists_below)
         if view.children[node_id]:
             out["values"] = [node(c) for c in view.children[node_id]]
@@ -409,9 +403,7 @@ def breakdown(view, disclosure, lists_below):
     names = {s["research_study"]: s["name"] for s in view.source["studies"]}
     response = base_response(view, disclosure)
     root_studies(response, [{"name": names[s], **contribution(ROOT, s)} for s in view.studies], lists_below)
-    if (ROOT, TOTAL) in value:
-        response["participant_count"] = value[(ROOT, TOTAL)]
-    response["count_mode"] = "OBFUSCATED"
+    response.update(counted(status, value, (ROOT, TOTAL), "OBFUSCATED"))
     response["summary"] = facets(view, node)
     withheld = sorted({n for (n, _), s in status.items() if s == WITHHELD})
     notes = [f"Withheld by the remainder rule under: {', '.join(withheld)}."] if withheld else []
@@ -454,8 +446,7 @@ def exact_totals(view, disclosure):
 
     def node(node_id):
         out = describe(view.nodes[node_id])
-        out["participant_count"] = value[(node_id, inside)]
-        out["count_mode"] = "EXACT"
+        out.update(counted(status, value, (node_id, inside), "EXACT"))
         out.update(outside_figure(node_id))
         out["studies"] = [contribution(node_id, s) for s in view.studies if s in inside]
         if view.children[node_id]:
@@ -472,8 +463,7 @@ def exact_totals(view, disclosure):
     response["studies"] = [{"name": names[s], **contribution(ROOT, s)} if s in inside else listed_entry(s)
                            for s in view.studies if s in inside or s in listed]
     response["suppressed_study_count"] = len(outside) - len(listed)
-    response["participant_count"] = value[(ROOT, inside)]
-    response["count_mode"] = "EXACT"
+    response.update(counted(status, value, (ROOT, inside), "EXACT"))
     response.update(outside_figure(ROOT))
     response["summary"] = facets(view, node)
     notes = [
