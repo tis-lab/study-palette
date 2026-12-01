@@ -155,9 +155,8 @@ summary:
       participant_count: 245
       count_mode: EXACT
       outside_scope:
-        count_status: REPORTED
+        count_status: WITHHELD
         count_mode: OBFUSCATED
-        participant_count: 208
         consent_group_count: 1
       studies:
       - research_study: palette:study_one
@@ -165,6 +164,21 @@ summary:
         count_status: REPORTED
         count_mode: EXACT
         participant_count: 245
+    - id: palette:demography/sex/UNKNOWN
+      summarized_slot: sex
+      sex: UNKNOWN
+      participant_count: 5
+      count_mode: EXACT
+      outside_scope:
+        count_status: BELOW_MIN_COUNT
+        count_mode: OBFUSCATED
+        consent_group_count: 1
+      studies:
+      - research_study: palette:study_one
+        consent_group: palette:study_one/c1
+        count_status: REPORTED
+        count_mode: EXACT
+        participant_count: 5
   - id: palette:demography/race
     summarized_slot: race
     participant_count: 470

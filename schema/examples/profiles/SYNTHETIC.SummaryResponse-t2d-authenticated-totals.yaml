@@ -4,7 +4,7 @@
 # Shaped for the authenticated tier as TotalsSummaryResponse, under policy/disclosure-policy.yaml (policy_version 1, draft).
 # Noise is keyed with a synthetic placeholder (SYNTHETIC-example-noise-key), not the policy's key.
 # The source's participant-level records are omitted: no profile allows them.
-# Omitted as below min_count or withheld: palette:demography/sex/MALE.
+# Omitted as below min_count or withheld: palette:demography/sex/MALE, palette:demography/sex/UNKNOWN.
 release: example-release
 focus:
 - MONDO:0005148

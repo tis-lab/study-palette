@@ -1,6 +1,5 @@
 # SYNTHETIC: fictional study data for contract validation.
 release: example-release
-min_count: 10
 research_studies:
 - id: palette:study_one
   name: Example Study One

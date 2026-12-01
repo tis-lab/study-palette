@@ -3,8 +3,10 @@ Generate per-tier example responses from exact example counts, under the disclos
 
 Hand-written examples supply the exact counts: the overview, for every study with no criteria
 applied; the T2D example, filtered to participants with a fasting glucose measurement; and its
-female follow-up, which adds sex FEMALE to that filter. Each is shaped once for every (tier,
-profile) pair the policy uses, and written to examples/profiles/.
+female follow-up, which adds sex FEMALE to that filter. They follow summary.yaml, which describes
+the data, so they carry every count, however small, and no disclosure fields. Each is shaped once
+for every (tier, profile) pair the policy uses, and written to examples/profiles/; the policy's
+min_count, noise and suppression are applied only here.
 
 The policy seeds noise from the matched participant set, and the examples have counts, not
 participants. So the generator first builds one fictional roster that reproduces every count in
@@ -44,7 +46,7 @@ EXAMPLE_EXACT_SCOPE = frozenset({"palette:study_one/c1"})
 
 FACETS = ("participants", "demographics", "conditions", "procedures", "drug_exposures", "measurements")
 COUNT_KEYS = {"studies", "values", "participant_count", "count_mode", "count_status", "record_count"}
-# Copied from a source into every shaped response, in this order, where present.
+# Copied from a source into every shaped response, in this order, where present; min_count comes from the policy.
 QUERY_KEYS = ("release", "focus", "filter", "min_count", "research_studies")
 ROOT = "root"
 TOTAL = "*"
@@ -127,7 +129,7 @@ class Roster:
     """
 
     def __init__(self, levels):
-        """Infer omitted counts, then assign participants for every study in the overview."""
+        """Assign participants for every study in the overview."""
         assert not levels[0].filter, "the outermost example must have no criteria"
         for outer, inner in pairwise(levels):
             assert set(outer.filter) < set(inner.filter), f"{inner.label} must add filter terms to {outer.label}"
@@ -136,10 +138,6 @@ class Roster:
         for view in levels:
             for parent, children in view.walk():
                 self.parent.update(dict.fromkeys(children, parent))
-        self.hidden = {}
-        for level in range(1, len(levels)):
-            for study in levels[0].studies:
-                self._infer_hidden(level, study)
         self.sets = {study: self._study(i, study) for i, study in enumerate(levels[0].studies)}
 
     def known(self, level, node_id):
@@ -150,8 +148,8 @@ class Roster:
         return parent != ROOT and self.known(level, parent)
 
     def count(self, level, node_id, study):
-        """Return a summary's exact count at one level, inferred where the example omitted it."""
-        return self.hidden.get((level, node_id, study), self.levels[level].count(node_id, study))
+        """Return a summary's exact count at one level."""
+        return self.levels[level].count(node_id, study)
 
     def children(self, node_id):
         """Return a summary's values, in order, across every example."""
@@ -159,28 +157,6 @@ class Roster:
         for view in self.levels:
             ordered += [c for c in view.children.get(node_id, []) if c not in ordered]
         return ordered
-
-    def _infer_hidden(self, level, study):
-        """
-        Recover the values an example left out because they were below its min_count.
-
-        Where a summary's values sum to less than the summary, the difference belongs to values the
-        example omitted. It is assigned when exactly one omitted value can hold it at the next level
-        out; anything else means the examples disagree, and is an error.
-        """
-        view = self.levels[level]
-        for parent, children in view.walk():
-            if parent == ROOT:
-                continue  # facets are independent, not parts of the cohort
-            residual = view.count(parent, study) - sum(view.count(c, study) for c in children)
-            if residual <= 0:
-                continue  # overlapping values, such as race, can sum past their parent
-            candidates = [c for c in self.children(parent) if view.count(c, study) == 0
-                          and self.known(level - 1, c) and self.count(level - 1, c, study) >= residual]
-            if len(candidates) != 1:
-                raise ValueError(f"{view.label}: {parent} in {study} has {residual} participants that belong "
-                                 f"to no single omitted value (candidates {candidates}); the examples disagree")
-            self.hidden[(level, candidates[0], study)] = residual
 
     def _study(self, index, study):
         sizes = [view.count(ROOT, study) for view in self.levels]
@@ -352,9 +328,10 @@ def header(view, tier, profile, policy, notes):
     return "".join(f"# {line}\n" for line in lines + notes)
 
 
-def base_response(view):
-    """Copy the query and study metadata every tier shares."""
-    return {k: view.source[k] for k in QUERY_KEYS if k in view.source}
+def base_response(view, disclosure):
+    """Copy the query and study metadata every tier shares, with the policy's min_count."""
+    source = {**view.source, "min_count": disclosure.min_count}
+    return {k: source[k] for k in QUERY_KEYS if k in source}
 
 
 def totals(view, disclosure):
@@ -377,7 +354,7 @@ def totals(view, disclosure):
 
     names = {s["research_study"]: s["name"] for s in view.source["studies"]}
     listed = [s for s in view.studies if disclosure.exact((ROOT, s)) >= disclosure.min_count]
-    response = base_response(view)
+    response = base_response(view, disclosure)
     response["studies"] = [{"research_study": s, "name": names[s], "count_status": "LISTED"} for s in listed]
     response["suppressed_study_count"] = len(view.studies) - len(listed)
     if (ROOT, TOTAL) in value:
@@ -412,7 +389,7 @@ def breakdown(view, disclosure):
         return out
 
     names = {s["research_study"]: s["name"] for s in view.source["studies"]}
-    response = base_response(view)
+    response = base_response(view, disclosure)
     response["studies"] = [{"name": names[s], **contribution(ROOT, s)} for s in view.studies]
     if (ROOT, TOTAL) in value:
         response["participant_count"] = value[(ROOT, TOTAL)]
@@ -469,7 +446,7 @@ def exact_totals(view, disclosure):
 
     names = {s["research_study"]: s["name"] for s in view.source["studies"]}
     listed = [s for s in view.studies if s in outside and disclosure.exact((ROOT, s)) >= disclosure.min_count]
-    response = base_response(view)
+    response = base_response(view, disclosure)
     def listed_entry(study):
         return {"research_study": study, "name": names[study], "consent_group": CONSENT_GROUP.format(study=study),
                 "count_status": "LISTED"}
@@ -514,7 +491,7 @@ def exact_breakdown(view, disclosure):
         return out
 
     names = {s["research_study"]: s["name"] for s in view.source["studies"]}
-    response = base_response(view)
+    response = base_response(view, disclosure)
     response["studies"] = [{"name": names[s], **contribution(ROOT, s)} for s in view.studies]
     response["summary"] = facets(view, node)
     notes = [
@@ -593,7 +570,6 @@ def generate():
     policy = yaml.safe_load(POLICY.read_text(encoding="utf-8"))
     files = {}
     for label, view in views().items():
-        assert view.source["min_count"] == policy["counting"]["min_count"], f"{label} and the policy disagree"
         disclosure = Disclosure(view, policy)
         for tier, profile in tier_profiles(policy):
             if not can_run(policy, tier, view):

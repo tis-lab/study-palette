@@ -45,10 +45,12 @@ def test_totals_validates(validators):
     assert list(validators['TotalsSummaryResponse'].iter_errors(TOTALS)) == []
 
 
-@pytest.mark.parametrize('missing', ['root-mode', 'facet-mode', 'study-status'])
+@pytest.mark.parametrize('missing', ['min-count', 'root-mode', 'facet-mode', 'study-status'])
 def test_required_disclosure_metadata(validators, missing):
     data = copy.deepcopy(TOTALS)
-    if missing == 'root-mode':
+    if missing == 'min-count':
+        del data['min_count']
+    elif missing == 'root-mode':
         del data['count_mode']
     elif missing == 'facet-mode':
         del data['summary']['conditions'][0]['count_mode']
@@ -173,6 +175,25 @@ def test_exact_totals_gives_nothing_per_study_outside_scope(validators, violatio
     else:
         del data['summary']['conditions'][0]['outside_scope']['count_status']
     assert not validators['ExactTotalsSummaryResponse'].is_valid(data)
+
+
+def test_every_profile_declares_what_it_releases():
+    """Each response profile declares its figures in the profiles' own vocabulary, in slots it has."""
+    from linkml_runtime import SchemaView
+    view = SchemaView(str(SCHEMA_DIR / 'summary-profiles.yaml'))
+    vocabulary = {name: set(view.get_enum(enum).permissible_values) for name, enum in (
+        ('scope', 'ReleaseScopeEnum'), ('split', 'ReleaseSplitEnum'), ('count_mode', 'CountModeEnum'))}
+    responses = [c for c in view.all_classes() if view.get_class(c).is_a == 'DisclosedSummaryResponse']
+    assert sorted(responses) == sorted(['TotalsSummaryResponse', 'BreakdownSummaryResponse',
+                                        'ExactTotalsSummaryResponse', 'ExactBreakdownSummaryResponse'])
+    for name in responses:
+        annotations = view.get_class(name).annotations
+        figures = annotations['releases'].value
+        assert figures, name
+        for figure in figures:
+            assert {k: figure[k] in values for k, values in vocabulary.items()} == dict.fromkeys(vocabulary, True)
+            assert figure['slot'] in view.class_slots(name), (name, figure)
+        assert set(annotations['lists_studies'].value) <= vocabulary['scope'], name
 
 
 def test_generator_is_reproducible():

@@ -285,10 +285,11 @@ def test_schema_rejects(policy, errors, change):
 
 
 def test_profiles_match_the_generated_profiles():
-    """ProfileEnum lists exactly the generated response profiles, and each extends SummaryResponse."""
+    """ProfileEnum lists exactly the generated response profiles, and each extends DisclosedSummaryResponse."""
     enum = set(SchemaView(str(POLICY_SCHEMA)).get_enum("ProfileEnum").permissible_values) - {"none"}
     profiles = read(SCHEMA_DIR / "summary-profiles.yaml")["classes"]
-    responses = {name for name, c in profiles.items() if c.get("is_a") == "SummaryResponse"}
+    assert profiles["DisclosedSummaryResponse"]["is_a"] == "SummaryResponse"
+    responses = {name for name, c in profiles.items() if c.get("is_a") == "DisclosedSummaryResponse"}
     assert enum == responses
 
 

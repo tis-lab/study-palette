@@ -224,6 +224,19 @@ summary:
         count_status: REPORTED
         count_mode: OBFUSCATED
         participant_count: 202
+    - id: palette:condition/MONDO_0005148/UNKNOWN
+      condition_concept: MONDO:0005148
+      condition_status: UNKNOWN
+      count_mode: OBFUSCATED
+      studies:
+      - research_study: palette:study_one
+        consent_group: palette:study_one/c1
+        count_status: BELOW_MIN_COUNT
+        count_mode: OBFUSCATED
+      - research_study: palette:study_two
+        consent_group: palette:study_two/c1
+        count_status: BELOW_MIN_COUNT
+        count_mode: OBFUSCATED
   - id: palette:condition/MONDO_0005068
     condition_concept: MONDO:0005068
     participant_count: 232

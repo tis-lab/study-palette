@@ -35,6 +35,8 @@ DISCLOSURES = {label: gen.Disclosure(view, POLICY) for label, view in VIEWS.item
 MIN_COUNT = POLICY["counting"]["min_count"]
 NOISE = POLICY["counting"]["noise"]
 EXAMPLES = sorted(gen.OUTPUT.glob("*.yaml"))
+PROFILE_CLASSES = read(SCHEMA_DIR / "summary-profiles.yaml")["classes"]
+COUNT_FIELDS = {"participant_count", "count_status", "count_mode"}
 
 
 def parts(path):
@@ -86,6 +88,28 @@ def cells(response, path):
         for node in nodes:
             walk(node)
     return found
+
+
+def declared(path):
+    """Return the figures a file's profile declares it releases, and the scopes whose studies it lists."""
+    annotations = PROFILE_CLASSES[profile_of(path)]["annotations"]
+    return annotations["releases"]["value"], annotations["lists_studies"]["value"]
+
+
+def scopes(view):
+    """Map each release scope to the studies it covers, for the example caller."""
+    inside, outside = gen.scope_columns(view)
+    return {"ALL": frozenset(view.studies), "INSIDE_EXACT_SCOPE": inside, "OUTSIDE_EXACT_SCOPE": outside}
+
+
+def figure_columns(view, figure):
+    """Return the columns a declared figure fills: one per study, or one across its scope."""
+    groups = scopes(view)[figure["scope"]]
+    if not groups:
+        return []
+    if figure["split"] == "PER_CONSENT_GROUP":
+        return sorted(groups)
+    return [gen.TOTAL if figure["scope"] == "ALL" else groups]
 
 
 def released(response, path):
@@ -161,15 +185,16 @@ def test_a_follow_up_cohort_is_its_base_narrowed_by_the_added_term():
         assert female.cohort(study) == t2d.members(added, study)
 
 
-def test_only_omitted_values_are_inferred():
-    """Filtered examples leave out values below their min_count; the roster infers those, and nothing else."""
-    roster = OVERVIEW.roster
-    assert {label for label, view in VIEWS.items() for level, _, _ in roster.hidden
-            if roster.levels[level] is view} == {"t2d", "t2d-female"}, "each filtered example should need inference"
-    for (level, node_id, study), n in roster.hidden.items():
-        view = roster.levels[level]
-        assert view.count(node_id, study) == 0, (view.label, node_id, study)
-        assert 0 < n < view.source["min_count"], (view.label, node_id, study, n)
+def test_sources_are_unshaped_data():
+    """
+    The sources follow summary.yaml: no disclosure fields, and every count, however small. The
+    policy is applied only when shaping, so a source below min_count must still be shaped as one.
+    """
+    for view in VIEWS.values():
+        assert not {"min_count", "count_mode", "suppressed_study_count", "outside_scope"} & view.source.keys()
+    small = [(label, node_id, study) for label, view in VIEWS.items() for node_id in view.nodes
+             for study in view.studies if 0 < view.count(node_id, study) < MIN_COUNT]
+    assert small, "no source count is below min_count, so suppression is never exercised"
 
 
 @pytest.mark.skipif(not BDCHM.exists(), reason="BDCHM not fetched; run synthetic/fetch-bdchm.sh")
@@ -184,8 +209,9 @@ def test_example_passes_its_profile(example):
 def test_examples_keep_their_query(example):
     path, response = example
     source = view_of(path).source
-    for key in ("release", "focus", "filter", "min_count"):
+    for key in ("release", "focus", "filter"):
         assert response.get(key) == source.get(key), key
+    assert response["min_count"] == MIN_COUNT
     assert "records" not in response
 
 
@@ -330,30 +356,50 @@ def test_no_per_study_counts_outside_scope_before_stage_5(example):
     assert any(column == outside for _, column in shown), "no figure outside scope at all"
 
 
-def test_exact_totals_list_only_studies_at_or_above_min_count(example):
+def test_examples_release_only_what_their_profile_declares(example):
+    """Every count-bearing entry is a declared figure in its declared count_mode, or a study listed without a count."""
     path, response = example
-    if profile_of(path) != "ExactTotalsSummaryResponse":
-        return
-    _, outside = gen.scope_columns(view_of(path))
-    listed = {s["research_study"] for s in response["studies"]} & outside
-    assert listed == {s for s in outside if disclosure_of(path).exact((gen.ROOT, s)) >= MIN_COUNT}
-    assert response["suppressed_study_count"] == len(outside) - len(listed)
-
-
-def test_totals_list_only_studies_at_or_above_min_count(example):
-    path, response = example
-    if profile_of(path) != "TotalsSummaryResponse":
-        return
     view = view_of(path)
-    listed = {s["research_study"] for s in response["studies"]}
-    assert listed == {s for s in view.studies if disclosure_of(path).exact((gen.ROOT, s)) >= MIN_COUNT}
-    assert response["suppressed_study_count"] == len(view.studies) - len(listed)
-
-
-def test_breakdown_lists_every_consent_group(example):
-    path, response = example
-    if profile_of(path) != "BreakdownSummaryResponse":
-        return
+    figures, lists = declared(path)
+    expected = {column: f for f in figures for column in figure_columns(view, f)}
+    listable = frozenset().union(*(scopes(view)[s] for s in lists))
     for (node_id, column), entry in cells(response, path).items():
-        if node_id != gen.ROOT and column == gen.TOTAL:
-            assert [c["research_study"] for c in entry["studies"]] == view_of(path).studies, node_id
+        if not COUNT_FIELDS & entry.keys():
+            continue
+        if entry.get("count_status") == "LISTED":
+            assert node_id == gen.ROOT and column in listable, (node_id, column)
+            continue
+        assert column in expected, f"{node_id}: {column} is not a declared figure"
+        assert entry["count_mode"] == expected[column]["count_mode"], (node_id, column)
+
+
+def test_examples_release_every_figure_their_profile_declares(example):
+    """
+    Each declared figure appears on the response and on every summary shown, with a status where it
+    is per group, so every consent group in scope is listed even when its count is not reported.
+    """
+    path, response = example
+    view = view_of(path)
+    found = cells(response, path)
+    nodes = {node_id for node_id, _ in found}
+    for figure in declared(path)[0]:
+        for column in figure_columns(view, figure):
+            missing = [n for n in nodes if not COUNT_FIELDS & found.get((n, column), {}).keys()]
+            assert missing == [], (figure, column)
+            if figure["split"] == "PER_CONSENT_GROUP":
+                assert all("count_status" in found[(n, column)] for n in nodes), (figure, column)
+
+
+def test_studies_without_a_per_group_figure_are_listed_at_or_above_min_count(example):
+    """In each scope the profile lists, studies at or above min_count are listed; the rest are only counted."""
+    path, response = example
+    view, disclosure = view_of(path), disclosure_of(path)
+    figures, lists = declared(path)
+    listed = {s["research_study"] for s in response["studies"] if s.get("count_status") == "LISTED"}
+    suppressed = 0
+    for scope in lists:
+        assert not any(f["scope"] == scope and f["split"] == "PER_CONSENT_GROUP" for f in figures), scope
+        groups = scopes(view)[scope]
+        assert listed & groups == {s for s in groups if disclosure.exact((gen.ROOT, s)) >= MIN_COUNT}, scope
+        suppressed += len(groups - listed)
+    assert response.get("suppressed_study_count", 0) == suppressed

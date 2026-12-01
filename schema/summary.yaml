@@ -4,11 +4,12 @@ title: Study Palette summary statistics
 description: Class-first summaries of a meta-analysis study. Each concept or value appears once, with counts for
   each contributing study. Summary IDs remain stable within a release. Filter determines who is counted; focus determines
   which concepts are described. Age and demographics are always summarized. The overview has no filter or focus
-  and supplies the unfiltered study denominators. Where a released participant_count is present on the response
-  or a facet, clients use it; they never sum counts whose count_mode is OBFUSCATED. Sums of exact study counts are
-  study-participant counts, not a distinct-person union across studies. Omitted or suppressed contributions are
-  not zero. Race values can overlap. Repeated measurements use the most recent value; ontology rollups remain out
-  of scope. Summary classes extend BDCHM, and participant-level records remain separate.
+  and supplies the unfiltered study denominators. This schema describes the data itself, with exact counts and no
+  disclosure controls; a study with no participants matching a summary has no contribution to it. Sums of study
+  counts are study-participant counts, not a distinct-person union across studies. Race values can overlap.
+  Repeated measurements use the most recent value; ontology rollups remain out of scope. Summary classes extend
+  BDCHM, and participant-level records remain separate. What a caller may receive is defined by the disclosure
+  profiles in summary-profiles.yaml, which add count modes, statuses, thresholds and suppression to these classes.
 license: MIT
 prefixes:
   linkml: https://w3id.org/linkml/
@@ -29,8 +30,6 @@ classes:
     - values
     - studies
     - participant_count
-    - count_mode
-    - outside_scope
   Binned:
     mixin: true
     description: A bin [bin_low, bin_high); either end may be left open.
@@ -53,16 +52,6 @@ classes:
         required: false
       values:
         range: ParticipantSummary
-    rules:
-    - &id005
-      preconditions:
-        slot_conditions:
-          participant_count:
-            value_presence: PRESENT
-      postconditions:
-        slot_conditions:
-          count_mode:
-            required: true
   DemographySummary:
     is_a: Demography
     mixins:
@@ -75,8 +64,6 @@ classes:
         required: false
       values:
         range: DemographySummary
-    rules:
-    - *id005
   ConditionSummary:
     is_a: Condition
     mixins:
@@ -93,8 +80,6 @@ classes:
         required: false
       values:
         range: ConditionSummary
-    rules:
-    - *id005
   ProcedureSummary:
     is_a: Procedure
     mixins:
@@ -109,8 +94,6 @@ classes:
         required: false
       values:
         range: ProcedureSummary
-    rules:
-    - *id005
   DrugExposureSummary:
     is_a: DrugExposure
     mixins:
@@ -123,8 +106,6 @@ classes:
         required: false
       values:
         range: DrugExposureSummary
-    rules:
-    - *id005
   MeasurementObservationSummary:
     is_a: MeasurementObservation
     mixins:
@@ -137,8 +118,6 @@ classes:
         required: false
       values:
         range: MeasurementObservationSummary
-    rules:
-    - *id005
   StudySummary:
     description: Matching participant count for one BDCHM ResearchStudy. On the unfiltered overview this is the
       study denominator; name is an optional display label.
@@ -146,56 +125,10 @@ classes:
     - research_study
     - name
     - participant_count
-    - count_mode
-    - count_status
     - consent_group
-    rules:
-    - preconditions:
-        slot_conditions:
-          count_status:
-            value_presence: ABSENT
-      postconditions:
-        slot_conditions:
-          participant_count:
-            required: true
-    - &id001
-      preconditions:
-        slot_conditions:
-          count_status:
-            equals_string: REPORTED
-      postconditions:
-        slot_conditions:
-          participant_count:
-            required: true
-          count_mode:
-            required: true
-    - &id002
-      preconditions:
-        slot_conditions:
-          count_status:
-            equals_string: LISTED
-      postconditions:
-        slot_conditions:
-          participant_count:
-            value_presence: ABSENT
-    - &id003
-      preconditions:
-        slot_conditions:
-          count_status:
-            equals_string: BELOW_MIN_COUNT
-      postconditions:
-        slot_conditions:
-          participant_count:
-            value_presence: ABSENT
-    - &id004
-      preconditions:
-        slot_conditions:
-          count_status:
-            equals_string: WITHHELD
-      postconditions:
-        slot_conditions:
-          participant_count:
-            value_presence: ABSENT
+    slot_usage:
+      participant_count:
+        required: true
   SummaryResponse:
     tree_root: true
     description: Class-first description of the participants matching the filter, with study totals and a term dictionary.
@@ -203,7 +136,6 @@ classes:
     - release
     - focus
     - filter
-    - min_count
     - terms
     - relations
     - research_studies
@@ -211,15 +143,10 @@ classes:
     - records
     - seed
     - summary
-    - suppressed_study_count
     - participant_count
-    - count_mode
-    - outside_scope
     slot_usage:
       studies:
         range: StudySummary
-    rules:
-    - *id005
   ParticipantRecords:
     description: Participant-level records, kept apart from summaries.
     attributes:
@@ -243,40 +170,12 @@ classes:
     slots:
     - research_study
     - participant_count
-    - count_mode
-    - count_status
     - consent_group
-    rules:
-    - preconditions:
-        slot_conditions:
-          count_status:
-            value_presence: ABSENT
-      postconditions:
-        slot_conditions:
-          participant_count:
-            required: true
-    - *id001
-    - *id002
-    - *id003
-    - *id004
-  OutsideScopeCount:
-    description: The figure for consent groups outside the caller's exact scope, beside an exact figure for the groups
-      inside it. It is computed and suppressed on its own and never combined with the exact figure, so a response with
-      exact counts can still say something about the other groups without adding the two together.
-    slots:
-    - participant_count
-    - count_mode
-    - count_status
-    - consent_group_count
     slot_usage:
-      count_status:
+      participant_count:
         required: true
-    rules:
-    - *id001
-    - *id003
-    - *id004
   SummaryFacets:
-    description: Class-based arrays. Omitted classes are unavailable; an empty array has no reportable entries.
+    description: Class-based arrays. Omitted classes are unavailable; an empty array has no entries.
     slots:
     - participants
     - demographics
@@ -286,8 +185,9 @@ classes:
     - measurements
 slots:
   participant_count:
-    description: How many participants match. Required on study entries and contributions unless count_status says
-      the count is listed, below min_count or withheld.
+    description: How many participants match. Required on study entries and contributions. On a response or a facet
+      it is the optional total of distinct participants across every study, which is not the sum of the study counts
+      when participants are enrolled in more than one study.
     range: integer
     required: false
     minimum_value: 0
@@ -334,11 +234,6 @@ slots:
     range: Summary
     multivalued: true
     inlined: false
-  min_count:
-    description: The smallest count reported. Smaller counts are left out.
-    range: integer
-    required: true
-    minimum_value: 1
   terms:
     description: Term dictionary keyed by CURIE; the key supplies the Term identifier.
     range: Term
@@ -386,7 +281,7 @@ slots:
     multivalued: true
     inlined_as_list: true
   records:
-    description: Participant-level records, for callers authorized to see them.
+    description: Participant-level records about the participants counted.
     range: ParticipantRecords
     inlined: true
   seed:
@@ -401,27 +296,9 @@ slots:
     inlined: true
     required: true
     description: Class-first facets for this response.
-  suppressed_study_count:
-    description: Number of matching studies omitted from the root study list because their counts are below min_count.
-      This is not a participant count.
-    range: integer
-    minimum_value: 0
-  count_mode:
-    description: How the released participant count was produced. A label alone does not implement obfuscation.
-    range: CountModeEnum
-  count_status:
-    description: Whether a count is reported or intentionally omitted.
-    range: CountStatusEnum
-  outside_scope:
-    description: Participants in consent groups outside the caller's exact scope, counted apart from the exact figure.
-    range: OutsideScopeCount
-    inlined: true
-  consent_group_count:
-    description: How many consent groups the figure covers.
-    range: integer
-    minimum_value: 1
   consent_group:
-    description: Stable consent-group identifier supplied by the authorized release; not inferred from a study ID.
+    description: Stable consent-group identifier of the participants counted, from the release; not inferred from a
+      study ID.
     range: uriorcurie
 enums:
   SummarizedSlotEnum:
@@ -430,19 +307,3 @@ enums:
       race: null
       ethnicity: null
       age_at_index: null
-  CountModeEnum:
-    permissible_values:
-      EXACT:
-        description: Exact count; release requires authorization for its full scope.
-      OBFUSCATED:
-        description: Count transformed by an approved disclosure method; the algorithm is not defined here.
-  CountStatusEnum:
-    permissible_values:
-      REPORTED:
-        description: A participant count is provided.
-      LISTED:
-        description: Study listed without a count.
-      BELOW_MIN_COUNT:
-        description: Count omitted because it is below the reporting threshold.
-      WITHHELD:
-        description: Count withheld by disclosure policy.
