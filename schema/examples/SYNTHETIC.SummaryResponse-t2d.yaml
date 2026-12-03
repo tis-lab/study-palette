@@ -4,7 +4,6 @@ focus:
 - MONDO:0005148
 filter:
 - palette:measurement/FAST_GLUC_BLD
-min_count: 10
 terms:
   MONDO:0005148:
     label: type 2 diabetes mellitus
@@ -144,7 +143,13 @@ summary:
       - research_study: palette:study_one
         participant_count: 245
       - research_study: palette:study_two
-        participant_count: 205
+        participant_count: 210
+    - id: palette:demography/sex/UNKNOWN
+      summarized_slot: sex
+      sex: UNKNOWN
+      studies:
+      - research_study: palette:study_one
+        participant_count: 5
   - id: palette:demography/race
     summarized_slot: race
     studies:
