@@ -3,8 +3,8 @@
 Public stages read the fixed public table through the `api_public` pool. This maps one row of
 `hm.public_summary` onto a [`TotalsSummaryResponse`](summary-profiles.yaml).
 
-Source: [hm_index.sql](https://github.com/tis-lab/bdc-dp-middleware/schema/db/hm_index.sql)
-and the [database README](https://github.com/tis-lab/bdc-dp-middleware/schema/db/README.md).
+Source: [hm_index.sql](https://github.com/tis-lab/bdc-dp-middleware/blob/dev/schema/db/hm_index.sql)
+and the [database README](https://github.com/tis-lab/bdc-dp-middleware/blob/dev/schema/db/README.md).
 
 The threshold, noise, suppression and overlap check are applied when the table is built, as
 [`policy/disclosure-policy.yaml`](../policy/disclosure-policy.yaml) decides (`counting`, and the
