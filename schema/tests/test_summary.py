@@ -165,10 +165,6 @@ def test_counts_are_consistent(example):
     assert {k: v for k, v in seen.items() if len(v) > 1} == {}
 
 
-def test_counts_respect_the_minimum(example):
-    assert [k for k, n in counts(example) if n < example["min_count"]] == []
-
-
 def test_concepts_resolve_in_terms(example):
     terms = {t["curie"]: t for t in example.get("terms") or []}
     referenced = set(example.get("focus") or [])
@@ -238,10 +234,36 @@ def test_missing_contribution_count_is_rejected(errors):
     assert errors(response)
 
 
-def test_no_global_participant_count(schema):
+TOTAL_CLASSES = ("SummaryResponse", "ParticipantSummary", "DemographySummary", "ConditionSummary",
+                 "ProcedureSummary", "DrugExposureSummary", "MeasurementObservationSummary")
+
+
+def test_released_total_is_optional(schema, errors):
     view = SchemaView(schema)
-    for name in ("SummaryResponse", "ConditionSummary", "DemographySummary"):
-        assert "participant_count" not in view.class_slots(name)
+    for name in TOTAL_CLASSES:
+        assert "participant_count" in view.class_slots(name), name
+        assert not view.induced_slot("participant_count", name).required, name
+    response = yaml.safe_load(BASE.read_text())
+    assert "participant_count" not in response
+    assert errors(response) == []
+
+
+DISCLOSURE_SLOTS = ("min_count", "suppressed_study_count", "count_mode", "count_status", "outside_scope")
+
+
+def test_the_schema_describes_data_not_disclosure(schema):
+    """Disclosure fields belong to the profiles in summary-profiles.yaml, not to the data."""
+    view = SchemaView(schema)
+    assert [s for s in DISCLOSURE_SLOTS if s in view.all_slots()] == []
+    assert not {"CountModeEnum", "CountStatusEnum"} & view.all_enums().keys()
+
+
+@pytest.mark.parametrize("disclosure", ["min_count", "count_mode"])
+def test_examples_carry_no_disclosure_fields(errors, disclosure):
+    response = yaml.safe_load(BASE.read_text())
+    assert errors(response) == []
+    response[disclosure] = 10 if disclosure == "min_count" else "EXACT"
+    assert errors(response)
 
 
 def test_seed_is_optional(errors):
