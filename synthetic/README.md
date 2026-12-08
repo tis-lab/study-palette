@@ -28,9 +28,24 @@ uv run linkml-data-synth emit --config corpus.yaml --out output/
 slots and concepts to leave out. Profiles are read from `profiles/`, which is
 not committed: a profile is reviewed and released from the enclave first.
 
-A class named in `corpus.yaml` that no profile describes is drawn from BDCHM
-itself. Those records are valid for the model and say nothing about the real
-study; each study's `provenance.json` lists them.
+A profile leaves out every concept that 20 or fewer participants have, so
+nothing in it speaks about a handful of people. Those concepts are still
+emitted. `universe/<study>.yaml` lists what each study can carry, with the
+units, methods and statuses its transformation specs give each concept:
+
+```bash
+python universe.py path/to/priority_variables_transform/ARIC-ingest --out universe/aric.yaml
+```
+
+Every concept listed there that the profile does not describe is given to
+`rare_floor` participants. Because the list comes from the public specs and not
+from the data, a concept appearing this way may be held by a few real
+participants or by none, and the corpus is the same either way. Each study's
+`provenance.json` names the concepts emitted this way. Regenerate the files
+when the specs change.
+
+A class named in `corpus.yaml` that neither a profile nor a universe file
+covers is drawn from BDCHM itself.
 
 To check a study, validate it against BDCHM, then profile the synthetic output
 and compare that with the profile it was drawn from:

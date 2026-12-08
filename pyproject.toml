@@ -59,6 +59,7 @@ unfixable = []
 "api/tests/**/*.py" = ["D"]
 "ontology/tests/**/*.py" = ["D"]
 "schema/tests/**/*.py" = ["D"]
+"synthetic/tests/**/*.py" = ["D"]
 
 [tool.ruff.lint.mccabe]
 max-complexity = 10

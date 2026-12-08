@@ -17,8 +17,10 @@ schema: bdchm.yaml
 # (0 = unrelated, 1 = identical standing every time).
 rho: 0.7
 
-# Participants given each concept too rare in the real study to be described.
-# The real figure is between one and nine. Set to 0 to leave those concepts out.
+# A profile leaves out every concept too few participants have. Each study's
+# `universe` file lists what it can carry, read from its transformation specs
+# by universe.py, and every concept there that the profile does not describe is
+# emitted for this many participants. Set to 0 to leave those concepts out.
 rare_floor: 1
 
 # Classes to emit. Participant, Person and Visit are what the others refer to.
@@ -45,19 +47,25 @@ exclude_concepts: []
 studies:
   - slug: study_one
     profile: aric_profile.json
+    universe: universe/aric.yaml
     replace: {"Atherosclerosis Risk in Communities (ARIC)": Example Study One, ARIC: EX1}
   - slug: study_two
     profile: mesa_profile.json
+    universe: universe/mesa.yaml
     replace: {"Multi-Ethnic Study of Atherosclerosis (MESA)": Example Study Two, MESA: EX2}
   - slug: study_three
     profile: fhs_profile.json
+    universe: universe/fhs.yaml
     replace: {"Framingham Heart Study (FHS)": Example Study Three, FHS: EX3}
   - slug: study_four
     profile: jhs_profile.json
+    universe: universe/jhs.yaml
     replace: {"Jackson Heart Study (JHS)": Example Study Four, JHS: EX4}
   - slug: study_five
     profile: chs_profile.json
+    universe: universe/chs.yaml
     replace: {"Cardiovascular Health Study (CHS)": Example Study Five, CHS: EX5}
   - slug: study_six
     profile: whi_profile.json
+    universe: universe/whi.yaml
     replace: {"Women's Health Initiative (WHI)": Example Study Six, WHI: EX6}
