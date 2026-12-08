@@ -8,6 +8,56 @@ members, units — is taken from RTI's `priority_variables_transform` specs or
 from BDCHM itself, so the corpus resolves against the same vocabulary as real
 harmonized data.
 
+## Two ways to build a corpus
+
+**`linkml-data-synth` — from profiles of real harmonized data.** This is the
+main path. [linkml-data-synth](https://github.com/tis-lab/linkml-data-synth)
+runs inside the enclave on a study's harmonized output and writes an
+aggregate-only description of it: which concepts each class carries, how many
+participants have them, how often each slot is filled and how its values are
+distributed, with small cells suppressed. Outside the enclave it draws BDCHM
+records that match one profile per study, so a synthetic study has the
+concepts, gaps and granularity of its real counterpart.
+
+```bash
+./fetch-bdchm.sh
+uv run linkml-data-synth emit --config corpus.yaml --out output/
+```
+
+`corpus.yaml` sets how many studies and participants to draw and which classes,
+slots and concepts to leave out. Profiles are read from `profiles/`, which is
+not committed: a profile is reviewed and released from the enclave first.
+
+A class named in `corpus.yaml` that no profile describes is drawn from BDCHM
+itself. Those records are valid for the model and say nothing about the real
+study; each study's `provenance.json` lists them.
+
+To check a study, validate it against BDCHM, then profile the synthetic output
+and compare that with the profile it was drawn from:
+
+```bash
+uv run linkml-data-synth validate --schema bdchm.yaml \
+    --mapped-dir output/study_one/mapped-data --prefix SYNTH --postfix=-data
+
+uv run linkml-data-synth profile --mapped-dir output/study_one/mapped-data \
+    --study study_one --prefix SYNTH --postfix=-data --output study_one_profile.json
+uv run linkml-data-synth compare profiles/aric_profile.json study_one_profile.json \
+    --config corpus.yaml --study study_one
+```
+
+What a profile does not record cannot be reproduced. Slots are drawn
+independently within a record, so a diagnosis does not shift the measurements
+it explains, and a participant's status for a condition can differ between
+visits. Concepts too rare for the profile to describe are still emitted, for
+`rare_floor` participants each, using the pooled description of all such
+concepts in the class.
+
+**`generate.py` — designed cohorts through the pipeline.** The original path,
+described in the rest of this document: two hand-built cohorts written as raw
+dbGaP-style tables and transformed by dm-bip. It has the relationships the
+profile-driven path lacks (incident diagnoses that change later measurements,
+individuals shared between studies) and far fewer concepts.
+
 ## Why it goes through dm-bip
 
 The generator emits **dbGaP-style raw tables**, not harmonized output, and those
