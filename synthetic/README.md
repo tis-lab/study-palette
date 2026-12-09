@@ -51,7 +51,7 @@ To check a study, validate it against BDCHM, then profile the synthetic output
 and compare that with the profile it was drawn from:
 
 ```bash
-uv run linkml-data-synth validate --schema bdchm.yaml \
+uv run linkml-data-synth validate --schema bdchm-harmonized.yaml \
     --mapped-dir output/study_one/mapped-data --prefix SYNTH --postfix=-data
 
 uv run linkml-data-synth profile --mapped-dir output/study_one/mapped-data \
@@ -136,8 +136,12 @@ is a deliberate bump here rather than a silent change in what the pipeline
 produces:
 
 ```bash
-./fetch-bdchm.sh          # currently v1.3.0
+./fetch-bdchm.sh
 ```
+
+It fetches two versions: v1.3.0, which this pipeline transforms to, and v1.6.0,
+which real harmonized output uses and the profile-driven corpus is checked
+against.
 
 ## What is and isn't committed
 

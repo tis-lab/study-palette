@@ -9,9 +9,10 @@ participants: 300
 # reviewed and released from the enclave before it is used here.
 profiles: profiles
 
-# BDCHM, fetched by fetch-bdchm.sh. A class listed under `entities` that a
-# profile does not describe is drawn from what the schema permits.
-schema: bdchm.yaml
+# BDCHM at the version real harmonized output uses, fetched by fetch-bdchm.sh.
+# A class listed under `entities` that a profile does not describe is drawn
+# from what the schema permits.
+schema: bdchm-harmonized.yaml
 
 # How strongly one participant's repeated values of the same measure agree
 # (0 = unrelated, 1 = identical standing every time).
