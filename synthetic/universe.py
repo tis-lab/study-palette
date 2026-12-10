@@ -17,6 +17,9 @@ records drawn for a rare concept look like the study's own.
 SPEC_DIR is one study's directory of specs, such as ARIC-ingest in
 RTIInternational/NHLBI-BDC-DMC-HV's priority_variables_transform.
 
+    synthetic/fetch-dbgap.sh phs000280 v8 SPEC_DIR dbgap/phs000280
+    python synthetic/universe.py SPEC_DIR --summaries dbgap/phs000280 --out synthetic/universe/aric.yaml
+
 dbGaP publishes summary statistics for every variable of every study: how many
 values, their mean, spread and range, and a count of each code. With
 `--summaries DIR`, a directory of those `var_report.xml` files, each concept
