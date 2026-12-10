@@ -16,11 +16,20 @@ records drawn for a rare concept look like the study's own.
 
 SPEC_DIR is one study's directory of specs, such as ARIC-ingest in
 RTIInternational/NHLBI-BDC-DMC-HV's priority_variables_transform.
+
+dbGaP publishes summary statistics for every variable of every study: how many
+values, their mean, spread and range, and a count of each code. With
+`--summaries DIR`, a directory of those `var_report.xml` files, each concept
+also gets what its source variables look like: how common it is, a range to
+draw its numbers from, and the share of each mapped value. This is public, so
+a study can be made realistic with no access to its data.
 """
 
 import argparse
 import re
 import sys
+import xml.etree.ElementTree as ET  # noqa: S405 - public dbGaP reports, read only
+from collections import Counter
 from pathlib import Path
 
 import yaml
@@ -29,6 +38,149 @@ import yaml
 CONCEPT_SLOTS = ("observation_type", "condition_concept", "procedure_concept", "drug_concept")
 SEP = "__"
 CURIE = re.compile(r"""["']([A-Za-z][\w.]*:[\w.\-]+)["']""")
+# A slot read from one variable, as it is or scaled: {phv} * 0.001, {phv} / 100.
+SCALED = re.compile(r"^\{(?:pht\d+\.)?(phv\d+)\}(?:\s*([*/])\s*([\d.]+))?$")
+POOLED_ID = re.compile(r"^(phv\d+)\.v\d+\.p\d+$")
+
+
+def number(text):
+    """Read a statistic, tolerating the marks dbGaP puts on a censored one."""
+    try:
+        return float(str(text).strip().lstrip("<>=")) if text is not None else None
+    except ValueError:
+        return None
+
+
+def read_summaries(directory):
+    """
+    Read dbGaP variable reports into {phv: statistics}.
+
+    Only the entry for all consent groups together is kept. Each variable gets
+    its count of values, the number of subjects in its table, the mean, sd,
+    minimum and maximum when it is a number, and a count of each code when it
+    is coded.
+    """
+    found = {}
+    for path in sorted(Path(directory).glob("*.xml")):
+        for variable in ET.parse(path).getroot().iter("variable"):  # noqa: S314
+            match = POOLED_ID.match(variable.get("id", ""))
+            stat = variable.find("total/stats/stat")
+            if not match or stat is None:
+                continue
+            sexes = variable.find("total/subject_profile/sex")
+            entry = {
+                "n": int(stat.get("n", 0)),
+                "subjects": sum(int(s.text or 0) for s in sexes) if sexes is not None else 0,
+                "codes": {e.get("code"): int(e.get("count", 0)) for e in variable.iter("enum") if e.get("code")},
+            }
+            if number(stat.get("mean")) is not None:
+                # A bound may be censored for privacy (">89"); the number in it still bounds the draw.
+                read = {k: number(stat.get(k)) for k in ("mean", "sd", "min", "max")}
+                entry.update({k: v for k, v in read.items() if v is not None})
+            found[match.group(1)] = entry
+    return found
+
+
+def source_numbers(derivation, summaries):
+    """Return (n, mean, sd, min, max) for a slot read from one numeric variable, scaled as the spec scales it."""
+    if not isinstance(derivation, dict):
+        return None
+    factor, variable = 1.0, derivation.get("populated_from")
+    if derivation.get("value_mappings"):
+        return None
+    if derivation.get("expr") is not None:
+        match = SCALED.match(str(derivation["expr"]).strip())
+        if not match:
+            return None
+        variable = match.group(1)
+        if match.group(2):
+            factor = float(match.group(3)) if match.group(2) == "*" else 1 / float(match.group(3))
+    stats = summaries.get(str(variable))
+    if not stats or "mean" not in stats or not stats["n"]:
+        return None
+    return (
+        stats["n"],
+        stats["mean"] * factor,
+        stats.get("sd", 0.0) * factor,
+        stats.get("min", stats["mean"]) * factor,
+        stats.get("max", stats["mean"]) * factor,
+    )
+
+
+def source_shares(derivation, summaries):
+    """Count the values a mapped slot ends up with, from the count of each code it is mapped from."""
+    if not isinstance(derivation, dict) or not derivation.get("value_mappings"):
+        return None
+    stats = summaries.get(str(derivation.get("populated_from")))
+    if not stats or not stats["codes"]:
+        return None
+    counts = Counter()
+    for code, value in derivation["value_mappings"].items():
+        if value is not None:
+            counts[value] += stats["codes"].get(str(code), 0)
+    return counts if sum(counts.values()) else None
+
+
+def observe(slots, summaries, seen, prefix=""):
+    """Gather, for one class derivation, what the summaries say about each slot it reads from a variable."""
+    for name, derivation in (slots or {}).items():
+        if name in CONCEPT_SLOTS or name.startswith("associated_") or name == "id":
+            continue
+        numbers = source_numbers(derivation, summaries)
+        if numbers:
+            seen.setdefault("numbers", {}).setdefault(prefix + name, []).append(numbers)
+        shares = source_shares(derivation, summaries)
+        if shares:
+            seen.setdefault("shares", {}).setdefault(prefix + name, Counter()).update(shares)
+        for _, inner in nested(derivation):
+            if not any(slot in (inner.get("slot_derivations") or {}) for slot in CONCEPT_SLOTS):
+                observe(inner.get("slot_derivations"), summaries, seen, f"{prefix}{name}{SEP}")
+
+
+def significant(value):
+    """Round to four significant figures, as a whole number when it is one."""
+    value = float(f"{value:.4g}")
+    return int(value) if value.is_integer() else value
+
+
+def priors(blocks, participants):
+    """
+    Combine what each of a concept's derivations saw into one description of the concept.
+
+    A concept is usually recorded at several visits, each from its own
+    variable. Their statistics are pooled by how many values each has. The
+    share of participants is taken from the visit with the most values, and
+    the rest are counted as further records for the same people.
+    """
+    described, sizes = {}, []
+    numbers, shares = {}, {}
+    for block in blocks:
+        block_numbers = block.get("numbers", {})
+        counts = [n for name, rows in block_numbers.items() if not name.startswith("age_at") for n, *_ in rows]
+        counts += [sum(c.values()) for c in block.get("shares", {}).values()]
+        if counts:
+            sizes.append(max(counts))
+        for name, rows in block_numbers.items():
+            numbers.setdefault(name, []).extend(rows)
+        for name, counted in block.get("shares", {}).items():
+            shares.setdefault(name, Counter()).update(counted)
+    if sizes and participants:
+        described["participant_fraction"] = significant(min(1.0, max(sizes) / participants))
+        described["records_per_participant"] = significant(sum(sizes) / max(sizes))
+    for name, rows in numbers.items():
+        total = sum(n for n, *_ in rows)
+        mean = sum(n * m for n, m, *_ in rows) / total
+        spread = sum(n * (sd**2 + m**2) for n, m, sd, *_ in rows) / total - mean**2
+        described[name] = {
+            "mean": significant(mean),
+            "sd": significant(max(spread, 0) ** 0.5),
+            "min": significant(min(low for *_, low, _ in rows)),
+            "max": significant(max(high for *_, high in rows)),
+        }
+    for name, counted in shares.items():
+        total = sum(counted.values())
+        described[name] = {"shares": {value: significant(count / total) for value, count in counted.most_common()}}
+    return described
 
 
 def constant(derivation):
@@ -93,7 +245,7 @@ def fixed_values(slots, prefix=""):
     return found
 
 
-def walk(class_name, derivation, universe, uncounted):
+def walk(class_name, derivation, universe, uncounted, summaries=None, observed=None):
     """Record the concepts one class derivation maps, and descend into the classes nested in it."""
     slots = (derivation or {}).get("slot_derivations") or {}
     concept_slot = next((slot for slot in CONCEPT_SLOTS if slot in slots), None)
@@ -102,37 +254,56 @@ def walk(class_name, derivation, universe, uncounted):
         if not concepts:
             uncounted.add(class_name)
         fixed = fixed_values(slots)
+        seen_here = {}
+        if summaries and len(concepts) == 1:
+            observe(slots, summaries, seen_here)
         for concept in concepts:
             known = universe.setdefault(class_name, {}).setdefault(concept, {})
             for name, values in fixed.items():
                 seen = known.setdefault(name, [])
                 seen.extend(value for value in values if value not in seen)
+            if seen_here:
+                observed.setdefault(class_name, {}).setdefault(concept, []).append(seen_here)
     for name, slot in slots.items():
         for _, inner in nested(slot):
             if any(s in (inner.get("slot_derivations") or {}) for s in CONCEPT_SLOTS):
-                walk(f"{class_name}.{name}", inner, universe, uncounted)
+                walk(f"{class_name}.{name}", inner, universe, uncounted, summaries, observed)
 
 
-def read_specs(spec_dir):
+def read_specs(spec_dir, summaries=None):
     """
     Read every spec in a directory.
 
     Returns the concepts each class can carry with the values fixed for each,
-    and the classes that had a concept slot no concept could be read from.
+    the classes that had a concept slot no concept could be read from, and,
+    when dbGaP summaries are given, what they say about each concept.
     """
-    universe, uncounted = {}, set()
+    universe, uncounted, observed = {}, set(), {}
     for path in sorted(Path(spec_dir).glob("*.y*ml")):
         for block in yaml.safe_load(path.read_text()) or []:
             for class_name, derivation in (block.get("class_derivations") or {}).items():
-                walk(class_name, derivation, universe, uncounted)
-    return universe, uncounted
+                walk(class_name, derivation, universe, uncounted, summaries, observed)
+    participants = max((entry["subjects"] for entry in (summaries or {}).values()), default=0)
+    described = {
+        class_name: {concept: priors(blocks, participants) for concept, blocks in concepts.items()}
+        for class_name, concepts in observed.items()
+    }
+    return universe, uncounted, described
 
 
-def tidy(universe):
-    """Sort for a stable file, and write a slot with one fixed value as that value."""
+def tidy(universe, described=None):
+    """
+    Sort for a stable file, and write a slot with one fixed value as that value.
+
+    What the summaries say about a slot replaces the bare list of values it can hold.
+    """
+    described = described or {}
     return {
         class_name: {
-            concept: {name: values[0] if len(values) == 1 else values for name, values in sorted(fixed.items())}
+            concept: {
+                **{name: values[0] if len(values) == 1 else values for name, values in sorted(fixed.items())},
+                **described.get(class_name, {}).get(concept, {}),
+            }
             for concept, fixed in sorted(concepts.items())
         }
         for class_name, concepts in sorted(universe.items())
@@ -144,17 +315,21 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("spec_dir", type=Path, help="directory of one study's transformation specs")
     parser.add_argument("--out", type=Path, required=True, help="universe file to write (YAML)")
+    parser.add_argument("--summaries", type=Path, help="directory of the study's dbGaP var_report.xml files")
     args = parser.parse_args(argv)
 
-    universe, uncounted = read_specs(args.spec_dir)
+    summaries = read_summaries(args.summaries) if args.summaries else None
+    universe, uncounted, described = read_specs(args.spec_dir, summaries)
     if not universe:
         print(f"no concepts found in {args.spec_dir}", file=sys.stderr)
         return 1
     args.out.parent.mkdir(parents=True, exist_ok=True)
     header = f"# Generated by synthetic/universe.py from {args.spec_dir.name}. Do not edit.\n"
-    args.out.write_text(header + yaml.safe_dump(tidy(universe), sort_keys=False, width=100))
+    args.out.write_text(header + yaml.safe_dump(tidy(universe, described), sort_keys=False, width=100))
     for class_name, concepts in sorted(universe.items()):
-        print(f"  {class_name:44} {len(concepts):4} concepts")
+        known = sum(bool(described.get(class_name, {}).get(concept)) for concept in concepts)
+        note = f"  {known:4} described by dbGaP summaries" if summaries else ""
+        print(f"  {class_name:44} {len(concepts):4} concepts{note}")
     for class_name in sorted(uncounted):
         print(f"  note — {class_name}: a spec computes its concept in a way that could not be read")
     return 0
