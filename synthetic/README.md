@@ -34,15 +34,15 @@ emitted. `universe/<study>.yaml` lists what each study can carry, with the
 units, methods and statuses its transformation specs give each concept:
 
 ```bash
-python universe.py path/to/priority_variables_transform/ARIC-ingest --out universe/aric.yaml
+python universe.py path/to/trans_specs/ARIC/ARIC-v8 --out universe/aric.yaml
 ```
 
 Every concept listed there that the profile does not describe is given to
 `rare_floor` participants. Because the list comes from the public specs and not
 from the data, a concept appearing this way may be held by a few real
 participants or by none, and the corpus is the same either way. Each study's
-`provenance.json` names the concepts emitted this way. Regenerate the files
-when the specs change.
+`provenance.json` names the concepts emitted this way. Build the files from the
+specs dm-bip mapped the study with, and regenerate them when those change.
 
 A class named in `corpus.yaml` that neither a profile nor a universe file
 covers is drawn from BDCHM itself.

@@ -14,8 +14,9 @@ records drawn for a rare concept look like the study's own.
 
     python synthetic/universe.py SPEC_DIR --out synthetic/universe/aric.yaml
 
-SPEC_DIR is one study's directory of specs, such as ARIC-ingest in
-RTIInternational/NHLBI-BDC-DMC-HV's priority_variables_transform.
+SPEC_DIR is one study's directory of specs, the one dm-bip maps the study
+with: trans_specs/ARIC/ARIC-v8 in bdc-harmonized-variables, for example. Files
+there that are not specs, such as _ids.yaml, are skipped.
 """
 
 import argparse
@@ -122,7 +123,8 @@ def read_specs(spec_dir):
     """
     universe, uncounted = {}, set()
     for path in sorted(Path(spec_dir).glob("*.y*ml")):
-        for block in yaml.safe_load(path.read_text()) or []:
+        blocks = yaml.safe_load(path.read_text())
+        for block in blocks if isinstance(blocks, list) else []:
             for class_name, derivation in (block.get("class_derivations") or {}).items():
                 walk(class_name, derivation, universe, uncounted)
     return universe, uncounted

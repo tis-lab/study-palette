@@ -26,6 +26,10 @@ rare_floor: 1
 
 # Classes to emit. Participant, Person and Visit are what the others refer to.
 # Remove this key to emit every class the profiles describe.
+# Two classes some profiles describe are left out. QuestionnaireResponse: the
+# real records lack slots BDCHM requires, so a faithful copy does not validate.
+# Observation: only three studies have it, and for the others it would be drawn
+# from the schema without the observation_type BDCHM requires.
 entities:
   - Participant
   - Person
@@ -33,8 +37,10 @@ entities:
   - Demography
   - Condition
   - Procedure
+  - DrugExposure
   - MeasurementObservation
   - MeasurementObservationSet
+  - SdohObservation
 
 # Slots to leave out, as Class.slot (nested slots as Class.parent__child).
 exclude_slots: []
