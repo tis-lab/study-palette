@@ -52,10 +52,10 @@ and compare that with the profile it was drawn from:
 
 ```bash
 uv run linkml-data-synth validate --schema bdchm-harmonized.yaml \
-    --mapped-dir output/study_one/mapped-data --prefix SYNTH --postfix=-data
+    --mapped-dir output/study_one/mapped-data --prefix SYNTH
 
 uv run linkml-data-synth profile --mapped-dir output/study_one/mapped-data \
-    --study study_one --prefix SYNTH --postfix=-data --output study_one_profile.json
+    --study study_one --prefix SYNTH --output study_one_profile.json
 uv run linkml-data-synth compare profiles/aric_profile.json study_one_profile.json \
     --config corpus.yaml --study study_one
 ```
