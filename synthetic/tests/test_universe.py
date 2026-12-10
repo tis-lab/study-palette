@@ -129,9 +129,18 @@ DESCRIBED = """
                 value_decimal: {expr: "{phv00000007} / 100"}
                 unit: {value: g/dL}
 - class_derivations:
+    Visit:
+      slot_derivations:
+        id: {expr: 'uuid5("ns/Visit", str({phv00000006}) + ":EX EXAM 1")'}
+        name: {value: EX EXAM 1}
+        visit_category: {value: STUDY_SITE_VISIT}
+        associated_participant: {expr: 'uuid5("ns/Participant", str({phv00000006}) + ":EX")'}
+        age_at_visit_start: {expr: "{phv00000002} * 365"}
+- class_derivations:
     Condition:
       slot_derivations:
         condition_concept: {value: MONDO:1}
+        associated_visit: {expr: 'uuid5("ns/Visit", str({phv00000006}) + ":EX EXAM 1")'}
         condition_status:
           populated_from: phv00000006
           value_mappings: {"0": ABSENT, "1": PRESENT, "9": null}
@@ -163,4 +172,13 @@ def test_dbgap_summaries_describe_each_concept(tmp_path):
         "condition_status": {"shares": {"ABSENT": 0.7778, "PRESENT": 0.2222}},
         "participant_fraction": 0.9,
         "records_per_participant": 1,
+        "visits": {"EX EXAM 1": 1},
+    }
+    # Visits are named as the specs name them, with attendance and age from the summaries.
+    assert result["Visit"] == {
+        "EX EXAM 1": {
+            "visit_category": "STUDY_SITE_VISIT",
+            "participant_fraction": 1,
+            "age_at_visit_start": {"mean": 4745, "sd": 730, "min": 1825, "max": 7300},
+        }
     }

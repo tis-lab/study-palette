@@ -40,6 +40,9 @@ SEP = "__"
 CURIE = re.compile(r"""["']([A-Za-z][\w.]*:[\w.\-]+)["']""")
 # A slot read from one variable, as it is or scaled: {phv} * 0.001, {phv} / 100.
 SCALED = re.compile(r"^\{(?:pht\d+\.)?(phv\d+)\}(?:\s*([*/])\s*([\d.]+))?$")
+# What a spec appends to a subject's id to name a visit: str({phv}) + ":ARIC EXAM 1").
+VISIT_KEY = re.compile(r"""\+\s*["'](:[^"']+)["']\s*\)""")
+VARIABLE = re.compile(r"phv\d+")
 POOLED_ID = re.compile(r"^(phv\d+)\.v\d+\.p\d+$")
 
 
@@ -121,8 +124,22 @@ def source_shares(derivation, summaries):
     return counts if sum(counts.values()) else None
 
 
-def observe(slots, summaries, seen, prefix=""):
+def expression(slots, name):
+    """Return the expression a slot is computed with, or an empty string."""
+    derivation = (slots or {}).get(name)
+    return str(derivation.get("expr") or "") if isinstance(derivation, dict) else ""
+
+
+def observe(slots, summaries, seen, prefix="", visit_slot="associated_visit"):
     """Gather, for one class derivation, what the summaries say about each slot it reads from a variable."""
+    if not prefix:
+        # Which visit the records belong to, and how many rows the table they come from has.
+        visit = VISIT_KEY.search(expression(slots, visit_slot))
+        if visit:
+            seen["visit"] = visit.group(1)
+        subject = VARIABLE.search(expression(slots, "associated_participant"))
+        if subject and summaries.get(subject.group(0)):
+            seen["rows"] = summaries[subject.group(0)]["n"]
     for name, derivation in (slots or {}).items():
         if name in CONCEPT_SLOTS or name.startswith("associated_") or name == "id":
             continue
@@ -143,23 +160,29 @@ def significant(value):
     return int(value) if value.is_integer() else value
 
 
-def priors(blocks, participants):
+def priors(blocks, participants, visit_names=None):
     """
     Combine what each of a concept's derivations saw into one description of the concept.
 
     A concept is usually recorded at several visits, each from its own
     variable. Their statistics are pooled by how many values each has. The
     share of participants is taken from the visit with the most values, and
-    the rest are counted as further records for the same people.
+    the rest are counted as further records for the same people. `visit_names`
+    names the visit each derivation's records belong to, as the specs name it,
+    and the concept's records are shared out between them.
     """
-    described, sizes = {}, []
+    described, sizes, visits = {}, [], Counter()
     numbers, shares = {}, {}
     for block in blocks:
         block_numbers = block.get("numbers", {})
         counts = [n for name, rows in block_numbers.items() if not name.startswith("age_at") for n, *_ in rows]
         counts += [sum(c.values()) for c in block.get("shares", {}).values()]
-        if counts:
-            sizes.append(max(counts))
+        size = max(counts) if counts else block.get("rows")
+        if size:
+            sizes.append(size)
+            name = (visit_names or {}).get(block.get("visit"))
+            if name:
+                visits[name] += size
         for name, rows in block_numbers.items():
             numbers.setdefault(name, []).extend(rows)
         for name, counted in block.get("shares", {}).items():
@@ -167,6 +190,9 @@ def priors(blocks, participants):
     if sizes and participants:
         described["participant_fraction"] = significant(min(1.0, max(sizes) / participants))
         described["records_per_participant"] = significant(sum(sizes) / max(sizes))
+    if visits:
+        total = sum(visits.values())
+        described["visits"] = {name: significant(count / total) for name, count in visits.most_common()}
     for name, rows in numbers.items():
         total = sum(n for n, *_ in rows)
         mean = sum(n * m for n, m, *_ in rows) / total
@@ -248,15 +274,18 @@ def fixed_values(slots, prefix=""):
 def walk(class_name, derivation, universe, uncounted, summaries=None, observed=None):
     """Record the concepts one class derivation maps, and descend into the classes nested in it."""
     slots = (derivation or {}).get("slot_derivations") or {}
-    concept_slot = next((slot for slot in CONCEPT_SLOTS if slot in slots), None)
+    # A visit is told apart by its name, as the specs give it.
+    is_visit = class_name == "Visit" and "name" in slots
+    concept_slot = "name" if is_visit else next((slot for slot in CONCEPT_SLOTS if slot in slots), None)
     if concept_slot:
         concepts = concepts_of(slots[concept_slot])
         if not concepts:
             uncounted.add(class_name)
         fixed = fixed_values(slots)
+        fixed.pop(concept_slot, None)
         seen_here = {}
         if summaries and len(concepts) == 1:
-            observe(slots, summaries, seen_here)
+            observe(slots, summaries, seen_here, visit_slot="id" if is_visit else "associated_visit")
         for concept in concepts:
             known = universe.setdefault(class_name, {}).setdefault(concept, {})
             for name, values in fixed.items():
@@ -284,10 +313,22 @@ def read_specs(spec_dir, summaries=None):
             for class_name, derivation in (block.get("class_derivations") or {}).items():
                 walk(class_name, derivation, universe, uncounted, summaries, observed)
     participants = max((entry["subjects"] for entry in (summaries or {}).values()), default=0)
+    visit_names = {
+        block["visit"]: name
+        for name, blocks in observed.get("Visit", {}).items()
+        for block in blocks
+        if "visit" in block
+    }
     described = {
-        class_name: {concept: priors(blocks, participants) for concept, blocks in concepts.items()}
+        class_name: {
+            concept: priors(blocks, participants, None if class_name == "Visit" else visit_names)
+            for concept, blocks in concepts.items()
+        }
         for class_name, concepts in observed.items()
     }
+    # A visit read from several tables is still one visit: its id is the subject and the name.
+    for visit in described.get("Visit", {}).values():
+        visit.pop("records_per_participant", None)
     return universe, uncounted, described
 
 
