@@ -33,31 +33,32 @@ exclude_slots: []
 # Concepts to leave out, by CURIE, wherever they are the subject of a record.
 exclude_concepts: []
 
-# `replace` rewrites text in emitted records, so a synthetic study does not
-# carry the name of the real one it was profiled from. A study may also
-# override participants, rho, rare_floor, entities or the exclusions.
+# `records` gives each study the records its specs state outright, such as its
+# ResearchStudy record, so a synthetic study names the real study it stands
+# for. A study may also override participants, rho, rare_floor, entities or
+# the exclusions.
 studies:
   - slug: study_one
     profile: aric_profile.json
     universe: universe/aric.yaml
-    replace: {"Atherosclerosis Risk in Communities (ARIC)": Example Study One, ARIC: EX1}
+    records: records/aric.yaml
   - slug: study_two
     profile: mesa_profile.json
     universe: universe/mesa.yaml
-    replace: {"Multi-Ethnic Study of Atherosclerosis (MESA)": Example Study Two, MESA: EX2}
+    records: records/mesa.yaml
   - slug: study_three
     profile: fhs_profile.json
     universe: universe/fhs.yaml
-    replace: {"Framingham Heart Study (FHS)": Example Study Three, FHS: EX3}
+    records: records/fhs.yaml
   - slug: study_four
     profile: jhs_profile.json
     universe: universe/jhs.yaml
-    replace: {"Jackson Heart Study (JHS)": Example Study Four, JHS: EX4}
+    records: records/jhs.yaml
   - slug: study_five
     profile: chs_profile.json
     universe: universe/chs.yaml
-    replace: {"Cardiovascular Health Study (CHS)": Example Study Five, CHS: EX5}
+    records: records/chs.yaml
   - slug: study_six
     profile: whi_profile.json
     universe: universe/whi.yaml
-    replace: {"Women's Health Initiative (WHI)": Example Study Six, WHI: EX6}
+    records: records/whi.yaml

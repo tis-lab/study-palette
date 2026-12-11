@@ -34,8 +34,13 @@ emitted. `universe/<study>.yaml` lists what each study can carry, with the
 units, methods and statuses its transformation specs give each concept:
 
 ```bash
-python universe.py path/to/trans_specs/ARIC/ARIC-v8 --out universe/aric.yaml
+python universe.py path/to/trans_specs/ARIC/ARIC-v8 --out universe/aric.yaml --records records/aric.yaml
 ```
+
+`records/<study>.yaml` holds the records the specs state outright about no
+participant: the study's own ResearchStudy record. They are written as they
+are, so a synthetic study names the real study it stands for; the `SYNTH-`
+prefix on every file and identifier marks the data as synthetic.
 
 Every concept listed there that the profile does not describe is given to
 `rare_floor` participants. Because the list comes from the public specs and not

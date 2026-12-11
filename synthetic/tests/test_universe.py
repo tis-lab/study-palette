@@ -65,7 +65,7 @@ def specs(tmp_path):
 
 
 def test_concepts_and_their_fixed_values_are_read(tmp_path):
-    universe, uncounted = read_specs(specs(tmp_path))
+    universe, uncounted, _ = read_specs(specs(tmp_path))
     assert not uncounted
     assert tidy(universe) == {
         "Condition": {
@@ -94,5 +94,17 @@ def test_concept_that_cannot_be_read_is_reported(tmp_path, capsys):
 
 def test_file_that_is_not_a_spec_is_skipped(tmp_path):
     (tmp_path / "_ids.yaml").write_text("mint_ids: true\nclass_defaults:\n  Person: {mint_ids: false}\n")
-    universe, _ = read_specs(specs(tmp_path))
+    universe, _, _ = read_specs(specs(tmp_path))
     assert set(universe) == {"Condition", "MeasurementObservation", "MeasurementObservationSet.observations"}
+
+
+def test_record_stated_outright_is_read_whole(tmp_path):
+    (tmp_path / "study.yaml").write_text(
+        "- class_derivations:\n    ResearchStudy:\n      slot_derivations:\n"
+        "        id:\n          value: phs1\n"
+        "        year_range:\n          class_derivations:\n          - TimePeriod:\n"
+        "              slot_derivations:\n                period_start:\n                  value: '1987'\n"
+    )
+    _, _, records = read_specs(specs(tmp_path))
+    assert records["ResearchStudy"] == [{"id": "phs1", "year_range": {"period_start": "1987"}}]
+    assert "Condition" not in records
