@@ -57,12 +57,12 @@ and compare that with the profile it was drawn from:
 
 ```bash
 uv run linkml-data-synth validate --schema bdchm-harmonized.yaml \
-    --mapped-dir output/study_one/mapped-data --prefix SYNTH
+    --mapped-dir output/SYNTH-ARIC/mapped-data --prefix SYNTH
 
-uv run linkml-data-synth profile --mapped-dir output/study_one/mapped-data \
-    --study study_one --prefix SYNTH --output study_one_profile.json
-uv run linkml-data-synth compare profiles/aric_profile.json study_one_profile.json \
-    --config corpus.yaml --study study_one
+uv run linkml-data-synth profile --mapped-dir output/SYNTH-ARIC/mapped-data \
+    --study ARIC --prefix SYNTH --output synth_aric_profile.json
+uv run linkml-data-synth compare profiles/aric_profile.json synth_aric_profile.json \
+    --config corpus.yaml --study ARIC
 ```
 
 What a profile does not record cannot be reproduced. Slots are drawn
