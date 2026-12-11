@@ -1,0 +1,45 @@
+# What `linkml-data-synth emit` draws when there is no profile of the real
+# data to draw from. Everything here is public: each study's `universe` file
+# is read from its transformation specs and from the summary statistics dbGaP
+# publishes for every variable, by universe.py --summaries. It says which
+# concepts the study carries, how common each is, at which visits, and what
+# its values look like. Anything it does not say is drawn from the schema.
+#
+#     uv run linkml-data-synth emit --config corpus-public.yaml --out output/
+
+seed: 20261203
+participants: 300
+
+# BDCHM at the version real harmonized output uses, fetched by fetch-bdchm.sh.
+schema: bdchm-harmonized.yaml
+
+# How strongly one participant's repeated values of the same measure agree.
+rho: 0.7
+
+# Ages agree for one participant, and follow the age of the visit they are at.
+coordinate:
+  - slots: ["*.age_at_*"]
+    follows: age_at_visit_start
+  # A participant has one sex, race and ethnicity in every record that states them.
+  - slots: ["Demography.sex", "Demography.race", "Demography.ethnicity"]
+
+# `records` gives each study its ResearchStudy record, as its specs state it.
+studies:
+  - slug: ARIC
+    universe: universe/aric.yaml
+    records: records/aric.yaml
+  - slug: MESA
+    universe: universe/mesa.yaml
+    records: records/mesa.yaml
+  - slug: FHS
+    universe: universe/fhs.yaml
+    records: records/fhs.yaml
+  - slug: JHS
+    universe: universe/jhs.yaml
+    records: records/jhs.yaml
+  - slug: CHS
+    universe: universe/chs.yaml
+    records: records/chs.yaml
+  - slug: WHI
+    universe: universe/whi.yaml
+    records: records/whi.yaml

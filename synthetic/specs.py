@@ -51,7 +51,7 @@ def phv(study, table, column):
 def ident(study, table):
     """Build the uuid5 expressions that tie records back to participant and visit."""
     subject = phv(study, table, "SUBJECT_ID")
-    return subject, f"'uuid5(\"{PARTICIPANT_NS}\", str({{{subject}}}) + \":{study.name}\")'"
+    return subject, f'\'uuid5("{PARTICIPANT_NS}", str({{{subject}}}) + ":{study.name}")\''
 
 
 def visit_ref(study, table, column="VISIT_NUM"):
@@ -64,7 +64,7 @@ def visit_ref(study, table, column="VISIT_NUM"):
     """
     subject = phv(study, table, "SUBJECT_ID")
     num = phv(study, table, column)
-    return f"'uuid5(\"{VISIT_NS}\", str({{{subject}}}) + \":{study.name} VISIT \" + str({{{num}}}))'"
+    return f'\'uuid5("{VISIT_NS}", str({{{subject}}}) + ":{study.name} VISIT " + str({{{num}}}))\''
 
 
 def observed_at(study, table):
@@ -106,7 +106,7 @@ def person_and_participant(study):
               populated_from: {t}
               slot_derivations:
                 id:
-                  expr: {uid(v.CAUSE_OF_DEATH_NS, 'str({dbGaP_Subject_ID})')}
+                  expr: {uid(v.CAUSE_OF_DEATH_NS, "str({dbGaP_Subject_ID})")}
                 cause:
                   populated_from: {cause}
                 order:
@@ -388,24 +388,18 @@ def condition(
     """
     t = study.tables["conditions"]
     _, participant = ident(study, "conditions")
-    relationship_line = (
-        f"          populated_from: {relationship}"
-        if relationship
-        else f"          value: {v.ONESELF}"
-    )
+    relationship_line = f"          populated_from: {relationship}" if relationship else f"          value: {v.ONESELF}"
 
     temporal = ""
     if visit_col:
         temporal += f"        associated_visit:\n          expr: {visit_ref(study, 'conditions', visit_col)}\n"
     if age_start_col:
         temporal += (
-            f"        age_at_condition_start:\n"
-            f"          populated_from: {phv(study, 'conditions', age_start_col)}\n"
+            f"        age_at_condition_start:\n          populated_from: {phv(study, 'conditions', age_start_col)}\n"
         )
     if age_end_col:
         temporal += (
-            f"        age_at_condition_end:\n"
-            f"          populated_from: {phv(study, 'conditions', age_end_col)}\n"
+            f"        age_at_condition_end:\n          populated_from: {phv(study, 'conditions', age_end_col)}\n"
         )
 
     return f"""- class_derivations:
@@ -417,7 +411,7 @@ def condition(
         associated_participant:
           expr: {participant}
 {temporal}        condition_concept:
-          populated_from: {phv(study, 'conditions', concept_col)}
+          populated_from: {phv(study, "conditions", concept_col)}
         condition_status:
           populated_from: {phv(study, "conditions", status_col)}
         condition_provenance:
@@ -456,8 +450,8 @@ def mi_evidence(study):
     source = phv(study, "conditions", "HA_SOURCE")
     return (
         f"        associated_evidence:\n"
-        f"          expr: 'case(({{{source}}} == \"STUDY_RECORD\", \"{v.ECG_EVIDENCE}\"),"
-        f" ({{{source}}} == \"SELF_REPORT\", \"{v.SELF_REPORT_EVIDENCE}\"))'\n"
+        f'          expr: \'case(({{{source}}} == "STUDY_RECORD", "{v.ECG_EVIDENCE}"),'
+        f' ({{{source}}} == "SELF_REPORT", "{v.SELF_REPORT_EVIDENCE}"))\'\n'
     )
 
 
@@ -493,50 +487,92 @@ def build(study):
         "height": simple_measure(study, "clinical", "HEIGHT_CM", "OMOP:3036277", "cm"),
         "weight": simple_measure(study, "clinical", "WEIGHT_KG", "OMOP:3025315", "kg"),
         "bmi": simple_measure(
-            study, "clinical", "BMI", "OMOP:3038553", bmi_unit,
+            study,
+            "clinical",
+            "BMI",
+            "OMOP:3038553",
+            bmi_unit,
             categorical=study.bmi_categorical,
         ),
         "hdl": hdl(study),
         # BUN is reported as an average, which the qualifier slot records.
         "bun": simple_measure(
-            study, "labs", "BUN", "OMOP:3013682", "mg/dL",
+            study,
+            "labs",
+            "BUN",
+            "OMOP:3013682",
+            "mg/dL",
             extra='        qualifier:\n          value: "AVERAGE"\n',
         ),
         "wbc": wbc(study),
         # Fasting glucose and HbA1c follow MESA-ingest's specs: the same OMOP
         # observation types, units, and method_type strings.
         "glucose": simple_measure(
-            study, "labs", "GLUCOSE", v.FASTING_GLUCOSE, "mg/dL",
-            extra=f'        method_type:\n          value: {v.GLUCOSE_METHOD}\n',
+            study,
+            "labs",
+            "GLUCOSE",
+            v.FASTING_GLUCOSE,
+            "mg/dL",
+            extra=f"        method_type:\n          value: {v.GLUCOSE_METHOD}\n",
         ),
         "hba1c": simple_measure(
-            study, "labs", "HBA1C", v.HBA1C, "%",
+            study,
+            "labs",
+            "HBA1C",
+            v.HBA1C,
+            "%",
             extra=f'        method_type:\n          value: "{v.HBA1C_METHOD}"\n',
         ),
         "cond_heart_failure": condition(
-            study, "heart_failure", "HEART_FAILURE", "HF_CONCEPT", v.SELF_REPORTED_CONDITION,
-            visit_col="HF_VISIT", age_start_col="HF_AGE_START",
+            study,
+            "heart_failure",
+            "HEART_FAILURE",
+            "HF_CONCEPT",
+            v.SELF_REPORTED_CONDITION,
+            visit_col="HF_VISIT",
+            age_start_col="HF_AGE_START",
             evidence=self_report_evidence(),
         ),
         "cond_family_stroke": condition(
-            study, "family_stroke", "FAM_STROKE", "FS_CONCEPT", v.SELF_REPORTED_CONDITION,
+            study,
+            "family_stroke",
+            "FAM_STROKE",
+            "FS_CONCEPT",
+            v.SELF_REPORTED_CONDITION,
             relationship=phv(study, "conditions", "FS_RELATIVE"),
             visit_col="FS_VISIT",
             evidence=self_report_evidence(),
         ),
         "cond_hypertension": condition(
-            study, "hypertension", "HYPERTENSION", "HTN_CONCEPT", v.SELF_REPORTED_CONDITION,
-            visit_col="HTN_VISIT", age_start_col="HTN_AGE_START", age_end_col="HTN_AGE_END",
+            study,
+            "hypertension",
+            "HYPERTENSION",
+            "HTN_CONCEPT",
+            v.SELF_REPORTED_CONDITION,
+            visit_col="HTN_VISIT",
+            age_start_col="HTN_AGE_START",
+            age_end_col="HTN_AGE_END",
             evidence=self_report_evidence(),
         ),
         "cond_diabetes": condition(
-            study, "diabetes", "DIABETES", "DM_CONCEPT", v.SELF_REPORTED_CONDITION,
-            visit_col="DM_VISIT", age_start_col="DM_AGE_START", age_end_col="DM_AGE_END",
+            study,
+            "diabetes",
+            "DIABETES",
+            "DM_CONCEPT",
+            v.SELF_REPORTED_CONDITION,
+            visit_col="DM_VISIT",
+            age_start_col="DM_AGE_START",
+            age_end_col="DM_AGE_END",
             evidence=self_report_evidence(),
         ),
         "cond_heart_attack": condition(
-            study, "heart_attack", "HEART_ATTACK", "HA_CONCEPT", v.SELF_REPORTED_CONDITION,
-            visit_col="HA_VISIT", age_start_col="HA_AGE_START",
+            study,
+            "heart_attack",
+            "HEART_ATTACK",
+            "HA_CONCEPT",
+            v.SELF_REPORTED_CONDITION,
+            visit_col="HA_VISIT",
+            age_start_col="HA_AGE_START",
             evidence=mi_evidence(study),
         ),
         "drug_exposure": drug_exposure(study),

@@ -8,6 +8,101 @@ members, units — is taken from RTI's `priority_variables_transform` specs or
 from BDCHM itself, so the corpus resolves against the same vocabulary as real
 harmonized data.
 
+## Two ways to build a corpus
+
+**`linkml-data-synth` — from profiles of real harmonized data.** This is the
+main path. [linkml-data-synth](https://github.com/tis-lab/linkml-data-synth)
+runs inside the enclave on a study's harmonized output and writes an
+aggregate-only description of it: which concepts each class carries, how many
+participants have them, how often each slot is filled and how its values are
+distributed, with small cells suppressed. Outside the enclave it draws BDCHM
+records that match one profile per study, so a synthetic study has the
+concepts, gaps and granularity of its real counterpart.
+
+```bash
+./fetch-bdchm.sh
+uv run linkml-data-synth emit --config corpus.yaml --out output/
+```
+
+`corpus.yaml` sets how many studies and participants to draw and which classes,
+slots and concepts to leave out. Profiles are read from `profiles/`, which is
+not committed: a profile is reviewed and released from the enclave first.
+
+A profile leaves out every concept that 20 or fewer participants have, so
+nothing in it speaks about a handful of people. Those concepts are still
+emitted. `universe/<study>.yaml` lists what each study can carry, with the
+units, methods and statuses its transformation specs give each concept:
+
+```bash
+python universe.py path/to/trans_specs/ARIC/ARIC-v8 --out universe/aric.yaml --records records/aric.yaml
+```
+
+`records/<study>.yaml` holds the records the specs state outright about no
+participant: the study's own ResearchStudy record. They are written as they
+are, so a synthetic study names the real study it stands for; the `SYNTH-`
+prefix on every file and identifier marks the data as synthetic.
+
+Every concept listed there that the profile does not describe is given to
+`rare_floor` participants. Because the list comes from the public specs and not
+from the data, a concept appearing this way may be held by a few real
+participants or by none, and the corpus is the same either way. Each study's
+`provenance.json` names the concepts emitted this way. Build the files from the
+specs dm-bip mapped the study with, and regenerate them when those change.
+
+A class named in `corpus.yaml` that neither a profile nor a universe file
+covers is drawn from BDCHM itself.
+
+To check a study, validate it against BDCHM, then profile the synthetic output
+and compare that with the profile it was drawn from:
+
+```bash
+uv run linkml-data-synth validate --schema bdchm-harmonized.yaml \
+    --mapped-dir output/SYNTH-ARIC/mapped-data --prefix SYNTH
+
+uv run linkml-data-synth profile --mapped-dir output/SYNTH-ARIC/mapped-data \
+    --study ARIC --prefix SYNTH --output synth_aric_profile.json
+uv run linkml-data-synth compare profiles/aric_profile.json synth_aric_profile.json \
+    --config corpus.yaml --study ARIC
+```
+
+What a profile does not record cannot be reproduced. Slots are drawn
+independently within a record, so a diagnosis does not shift the measurements
+it explains, and a participant's status for a condition can differ between
+visits. Concepts too rare for the profile to describe are still emitted, for
+`rare_floor` participants each, using the pooled description of all such
+concepts in the class.
+
+**`linkml-data-synth` with no profile — from public sources alone.** For
+anyone who may not hold a profile. `corpus-public.yaml` draws the same six
+studies from their universe files and BDCHM, with nothing from the enclave:
+
+```bash
+./fetch-bdchm.sh
+uv run linkml-data-synth emit --config corpus-public.yaml --out output/
+```
+
+dbGaP publishes summary statistics for every variable of every study. Given
+those, `universe.py` also writes how common each concept is, at which visits,
+the range of its numbers and the share of each mapped value, and describes each
+study's demographics and which measurements are recorded together:
+
+```bash
+./fetch-dbgap.sh phs000280 v8 path/to/trans_specs/ARIC/ARIC-v8 dbgap/phs000280
+python universe.py path/to/trans_specs/ARIC/ARIC-v8 --summaries dbgap/phs000280 \
+    --out universe/aric.yaml --records records/aric.yaml
+```
+
+The records are valid BDCHM with the study's concepts, visits and volumes, but
+they are a rougher likeness than the profile-driven corpus: only what a spec
+reads straight from one variable is described, and the rest is drawn from the
+schema.
+
+**`generate.py` — designed cohorts through the pipeline.** The original path,
+described in the rest of this document: two hand-built cohorts written as raw
+dbGaP-style tables and transformed by dm-bip. It has the relationships the
+profile-driven path lacks (incident diagnoses that change later measurements,
+individuals shared between studies) and far fewer concepts.
+
 ## Why it goes through dm-bip
 
 The generator emits **dbGaP-style raw tables**, not harmonized output, and those
@@ -71,8 +166,12 @@ is a deliberate bump here rather than a silent change in what the pipeline
 produces:
 
 ```bash
-./fetch-bdchm.sh          # currently v1.3.0
+./fetch-bdchm.sh
 ```
+
+It fetches two versions: v1.3.0, which this pipeline transforms to, and v1.6.0,
+which real harmonized output uses and the profile-driven corpus is checked
+against.
 
 ## What is and isn't committed
 

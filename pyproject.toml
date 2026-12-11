@@ -24,6 +24,7 @@ dev = [
     "codespell>=2.4.1",
     "httpx>=0.28",
     "linkml>=1.9",
+    "linkml-data-synth[schema]>=0.1.0rc5,<0.2",
 ]
 
 [tool.uv]
@@ -58,6 +59,7 @@ unfixable = []
 "api/tests/**/*.py" = ["D"]
 "ontology/tests/**/*.py" = ["D"]
 "schema/tests/**/*.py" = ["D"]
+"synthetic/tests/**/*.py" = ["D"]
 
 [tool.ruff.lint.mccabe]
 max-complexity = 10

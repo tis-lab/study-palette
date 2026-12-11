@@ -42,13 +42,22 @@ LAYOUTS = {
     # carry the age alongside the result, and it is what age_at_observation is
     # populated from without requiring the transformation to join.
     "clinical": (
-        ["dbGaP_Subject_ID", "SUBJECT_ID", "VISIT_NUM", "AGE_DAYS",
-         "HEIGHT_CM", "WEIGHT_KG", "BMI", "SBP", "DBP"],
+        ["dbGaP_Subject_ID", "SUBJECT_ID", "VISIT_NUM", "AGE_DAYS", "HEIGHT_CM", "WEIGHT_KG", "BMI", "SBP", "DBP"],
         8,
     ),
     "labs": (
-        ["dbGaP_Subject_ID", "SUBJECT_ID", "VISIT_NUM", "AGE_DAYS",
-         "HDL", "HDL_OPERATOR", "BUN", "WBC", "GLUCOSE", "HBA1C"],
+        [
+            "dbGaP_Subject_ID",
+            "SUBJECT_ID",
+            "VISIT_NUM",
+            "AGE_DAYS",
+            "HDL",
+            "HDL_OPERATOR",
+            "BUN",
+            "WBC",
+            "GLUCOSE",
+            "HBA1C",
+        ],
         9,
     ),
     # One row per participant, so the visit that recorded each condition is a
@@ -128,50 +137,99 @@ def build_rows(participants, study):
         gid, sid = p.person.dbgap_id, p.subject_id
         person = p.person
 
-        rows["subject"].append([
-            gid, sid, person.sex, person.race, person.ethnicity,
-            person.baseline_age,
-            1 if person.deceased else 0,
-            person.death_cause,
-        ])
+        rows["subject"].append(
+            [
+                gid,
+                sid,
+                person.sex,
+                person.race,
+                person.ethnicity,
+                person.baseline_age,
+                1 if person.deceased else 0,
+                person.death_cause,
+            ]
+        )
 
         for visit in p.visits:
             rows["visit"].append([gid, sid, visit.number, visit.category, visit.age_days])
-            rows["clinical"].append([
-                gid, sid, visit.number, visit.age_days,
-                visit.height_cm, visit.weight_kg,
-                visit.bmi_category if study.bmi_categorical else visit.bmi,
-                visit.systolic, visit.diastolic,
-            ])
-            rows["labs"].append([
-                gid, sid, visit.number, visit.age_days,
-                visit.hdl, visit.hdl_operator, visit.bun, visit.wbc,
-                visit.glucose, visit.hba1c,
-            ])
+            rows["clinical"].append(
+                [
+                    gid,
+                    sid,
+                    visit.number,
+                    visit.age_days,
+                    visit.height_cm,
+                    visit.weight_kg,
+                    visit.bmi_category if study.bmi_categorical else visit.bmi,
+                    visit.systolic,
+                    visit.diastolic,
+                ]
+            )
+            rows["labs"].append(
+                [
+                    gid,
+                    sid,
+                    visit.number,
+                    visit.age_days,
+                    visit.hdl,
+                    visit.hdl_operator,
+                    visit.bun,
+                    visit.wbc,
+                    visit.glucose,
+                    visit.hba1c,
+                ]
+            )
 
         c = p.conditions
         hf, fs, htn, dm, ha = (
-            c["heart_failure"], c["family_stroke"], c["hypertension"],
-            c["diabetes"], c["heart_attack"],
+            c["heart_failure"],
+            c["family_stroke"],
+            c["hypertension"],
+            c["diabetes"],
+            c["heart_attack"],
         )
-        rows["conditions"].append([
-            gid, sid,
-            hf["status"], hf["concept"], hf["age_start"], hf["visit"],
-            fs["status"], fs["concept"], fs["relationship"], fs["visit"],
-            htn["status"], htn["concept"], htn["snomed"], htn["icd10"],
-            htn["age_start"], htn["age_end"], htn["visit"],
-            dm["status"], dm["concept"], dm["snomed"], dm["icd10"],
-            dm["age_start"], dm["age_end"], dm["visit"],
-            ha["status"], ha["concept"],
-            "STUDY_RECORD" if ha["from_study_record"] else "SELF_REPORT",
-            ha["age_start"], ha["visit"],
-        ])
+        rows["conditions"].append(
+            [
+                gid,
+                sid,
+                hf["status"],
+                hf["concept"],
+                hf["age_start"],
+                hf["visit"],
+                fs["status"],
+                fs["concept"],
+                fs["relationship"],
+                fs["visit"],
+                htn["status"],
+                htn["concept"],
+                htn["snomed"],
+                htn["icd10"],
+                htn["age_start"],
+                htn["age_end"],
+                htn["visit"],
+                dm["status"],
+                dm["concept"],
+                dm["snomed"],
+                dm["icd10"],
+                dm["age_start"],
+                dm["age_end"],
+                dm["visit"],
+                ha["status"],
+                ha["concept"],
+                "STUDY_RECORD" if ha["from_study_record"] else "SELF_REPORT",
+                ha["age_start"],
+                ha["visit"],
+            ]
+        )
 
-        rows["meds"].append([
-            gid, sid,
-            "PRESENT" if p.ccb else "ABSENT",
-            p.ccb,
-        ])
+        rows["meds"].append(
+            [
+                gid,
+                sid,
+                "PRESENT" if p.ccb else "ABSENT",
+                p.ccb,
+            ]
+        )
 
     return rows
 

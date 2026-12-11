@@ -1,0 +1,73 @@
+# What `linkml-data-synth emit` draws. Each study is drawn from one profile: the
+# aggregate-only description of a real study's harmonized output, written by
+# `linkml-data-synth profile` inside the enclave.
+
+seed: 20261203
+participants: 300
+
+# Directory of profiles, relative to this file. Not committed: a profile is
+# reviewed and released from the enclave before it is used here.
+profiles: profiles
+
+# BDCHM at the version real harmonized output uses, fetched by fetch-bdchm.sh.
+# A class listed under `entities` that a profile does not describe is drawn
+# from what the schema permits.
+schema: bdchm-harmonized.yaml
+
+# How strongly one participant's repeated values of the same measure agree
+# (0 = unrelated, 1 = identical standing every time).
+rho: 0.7
+
+# Ages agree for one participant: they keep one standing for every age, so
+# they are older at a later visit, and what is recorded at a visit takes the
+# age that stands where the visit's does.
+coordinate:
+  - slots: ["*.age_at_*"]
+    follows: age_at_visit_start
+  # A participant has one sex, race and ethnicity in every record that states them.
+  - slots: ["Demography.sex", "Demography.race", "Demography.ethnicity"]
+
+# A profile leaves out every concept too few participants have. Each study's
+# `universe` file lists what it can carry, read from its transformation specs
+# by universe.py, and every concept there that the profile does not describe is
+# emitted for this many participants. Set to 0 to leave those concepts out.
+rare_floor: 1
+
+# Every class a study's profile describes is emitted. To emit only some, list
+# them here as `entities`.
+
+# Slots to leave out, as Class.slot (nested slots as Class.parent__child).
+exclude_slots: []
+
+# Concepts to leave out, by CURIE, wherever they are the subject of a record.
+exclude_concepts: []
+
+# `records` gives each study the records its specs state outright, such as its
+# ResearchStudy record, so a synthetic study names the real study it stands
+# for. A study may also override participants, rho, rare_floor, entities or
+# the exclusions.
+studies:
+  - slug: ARIC
+    profile: aric_profile.json
+    universe: universe/aric.yaml
+    records: records/aric.yaml
+  - slug: MESA
+    profile: mesa_profile.json
+    universe: universe/mesa.yaml
+    records: records/mesa.yaml
+  - slug: FHS
+    profile: fhs_profile.json
+    universe: universe/fhs.yaml
+    records: records/fhs.yaml
+  - slug: JHS
+    profile: jhs_profile.json
+    universe: universe/jhs.yaml
+    records: records/jhs.yaml
+  - slug: CHS
+    profile: chs_profile.json
+    universe: universe/chs.yaml
+    records: records/chs.yaml
+  - slug: WHI
+    profile: whi_profile.json
+    universe: universe/whi.yaml
+    records: records/whi.yaml

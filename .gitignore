@@ -60,3 +60,6 @@ data/*.duckdb
 # Yalc
 .yalc
 yalc.lock
+
+# Study profiles released from the enclave (see synthetic/README.md)
+synthetic/profiles/
