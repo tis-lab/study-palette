@@ -12,13 +12,18 @@ For each concept the specs also say what some slots can hold (a fixed unit or
 method, the statuses a code is mapped to), and those are carried along so the
 records drawn for a rare concept look like the study's own.
 
-    python synthetic/universe.py SPEC_DIR --out synthetic/universe/aric.yaml
+    python synthetic/universe.py SPEC_DIR --out universe/aric.yaml --records records/aric.yaml
 
-SPEC_DIR is one study's directory of specs, such as ARIC-ingest in
-RTIInternational/NHLBI-BDC-DMC-HV's priority_variables_transform.
+A spec can also state a whole record, every slot fixed, about no participant:
+the record of the study itself. A profile counts participants, so it has
+nothing on those; `--records` writes them out for `emit` to write as they are.
+
+SPEC_DIR is one study's directory of specs, the one dm-bip maps the study
+with: trans_specs/ARIC/ARIC-v8 in bdc-harmonized-variables, for example. Files
+there that are not specs, such as _ids.yaml, are skipped.
 
     synthetic/fetch-dbgap.sh phs000280 v8 SPEC_DIR dbgap/phs000280
-    python synthetic/universe.py SPEC_DIR --summaries dbgap/phs000280 --out synthetic/universe/aric.yaml
+    python synthetic/universe.py SPEC_DIR --summaries dbgap/phs000280 --out universe/aric.yaml
 
 dbGaP publishes summary statistics for every variable of every study: how many
 values, their mean, spread and range, and a count of each code. With
@@ -302,19 +307,38 @@ def walk(class_name, derivation, universe, uncounted, summaries=None, observed=N
                 walk(f"{class_name}.{name}", inner, universe, uncounted, summaries, observed)
 
 
+def whole(derivation):
+    """Return the record a class derivation states outright, or None when any of it comes from the data."""
+    if not isinstance(derivation, dict) or derivation.get("populated_from"):
+        return None
+    record = {}
+    for name, slot in (derivation.get("slot_derivations") or {}).items():
+        inner = [whole(body) for _, body in nested(slot)]
+        value = constant(slot) if not inner else inner[0] if len(inner) == 1 else inner
+        if value is None or None in inner:
+            return None
+        record[name] = value
+    return record or None
+
+
 def read_specs(spec_dir, summaries=None):
     """
     Read every spec in a directory.
 
     Returns the concepts each class can carry with the values fixed for each,
-    the classes that had a concept slot no concept could be read from, and,
-    when dbGaP summaries are given, what they say about each concept.
+    the classes that had a concept slot no concept could be read from, the
+    records the specs state outright, by class, and, when dbGaP summaries are
+    given, what they say about each concept.
     """
-    universe, uncounted, observed = {}, set(), {}
+    universe, uncounted, records, observed = {}, set(), {}, {}
     for path in sorted(Path(spec_dir).glob("*.y*ml")):
-        for block in yaml.safe_load(path.read_text()) or []:
+        blocks = yaml.safe_load(path.read_text())
+        for block in blocks if isinstance(blocks, list) else []:
             for class_name, derivation in (block.get("class_derivations") or {}).items():
                 walk(class_name, derivation, universe, uncounted, summaries, observed)
+                record = whole(derivation)
+                if record and record not in records.setdefault(class_name, []):
+                    records[class_name].append(record)
     participants = max((entry["subjects"] for entry in (summaries or {}).values()), default=0)
     visit_names = {
         block["visit"]: name
@@ -332,7 +356,8 @@ def read_specs(spec_dir, summaries=None):
     # A visit read from several tables is still one visit: its id is the subject and the name.
     for visit in described.get("Visit", {}).values():
         visit.pop("records_per_participant", None)
-    return universe, uncounted, described
+    records = {name: rows for name, rows in records.items() if rows}
+    return universe, uncounted, records, described
 
 
 def tidy(universe, described=None):
@@ -359,21 +384,27 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("spec_dir", type=Path, help="directory of one study's transformation specs")
     parser.add_argument("--out", type=Path, required=True, help="universe file to write (YAML)")
+    parser.add_argument("--records", type=Path, help="file to write the records the specs state outright (YAML)")
     parser.add_argument("--summaries", type=Path, help="directory of the study's dbGaP var_report.xml files")
     args = parser.parse_args(argv)
 
     summaries = read_summaries(args.summaries) if args.summaries else None
-    universe, uncounted, described = read_specs(args.spec_dir, summaries)
+    universe, uncounted, records, described = read_specs(args.spec_dir, summaries)
     if not universe:
         print(f"no concepts found in {args.spec_dir}", file=sys.stderr)
         return 1
     args.out.parent.mkdir(parents=True, exist_ok=True)
     header = f"# Generated by synthetic/universe.py from {args.spec_dir.name}. Do not edit.\n"
     args.out.write_text(header + yaml.safe_dump(tidy(universe, described), sort_keys=False, width=100))
+    if args.records:
+        args.records.parent.mkdir(parents=True, exist_ok=True)
+        args.records.write_text(header + yaml.safe_dump(records, sort_keys=False, width=100, allow_unicode=True))
     for class_name, concepts in sorted(universe.items()):
         known = sum(bool(described.get(class_name, {}).get(concept)) for concept in concepts)
         note = f"  {known:4} described by dbGaP summaries" if summaries else ""
         print(f"  {class_name:44} {len(concepts):4} concepts{note}")
+    for class_name, rows in sorted(records.items()):
+        print(f"  {class_name:44} {len(rows):4} records stated outright")
     for class_name in sorted(uncounted):
         print(f"  note — {class_name}: a spec computes its concept in a way that could not be read")
     return 0

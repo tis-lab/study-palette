@@ -34,15 +34,20 @@ emitted. `universe/<study>.yaml` lists what each study can carry, with the
 units, methods and statuses its transformation specs give each concept:
 
 ```bash
-python universe.py path/to/priority_variables_transform/ARIC-ingest --out universe/aric.yaml
+python universe.py path/to/trans_specs/ARIC/ARIC-v8 --out universe/aric.yaml --records records/aric.yaml
 ```
+
+`records/<study>.yaml` holds the records the specs state outright about no
+participant: the study's own ResearchStudy record. They are written as they
+are, so a synthetic study names the real study it stands for; the `SYNTH-`
+prefix on every file and identifier marks the data as synthetic.
 
 Every concept listed there that the profile does not describe is given to
 `rare_floor` participants. Because the list comes from the public specs and not
 from the data, a concept appearing this way may be held by a few real
 participants or by none, and the corpus is the same either way. Each study's
-`provenance.json` names the concepts emitted this way. Regenerate the files
-when the specs change.
+`provenance.json` names the concepts emitted this way. Build the files from the
+specs dm-bip mapped the study with, and regenerate them when those change.
 
 A class named in `corpus.yaml` that neither a profile nor a universe file
 covers is drawn from BDCHM itself.
@@ -52,12 +57,12 @@ and compare that with the profile it was drawn from:
 
 ```bash
 uv run linkml-data-synth validate --schema bdchm-harmonized.yaml \
-    --mapped-dir output/study_one/mapped-data --prefix SYNTH
+    --mapped-dir output/SYNTH-ARIC/mapped-data --prefix SYNTH
 
-uv run linkml-data-synth profile --mapped-dir output/study_one/mapped-data \
-    --study study_one --prefix SYNTH --output study_one_profile.json
-uv run linkml-data-synth compare profiles/aric_profile.json study_one_profile.json \
-    --config corpus.yaml --study study_one
+uv run linkml-data-synth profile --mapped-dir output/SYNTH-ARIC/mapped-data \
+    --study ARIC --prefix SYNTH --output synth_aric_profile.json
+uv run linkml-data-synth compare profiles/aric_profile.json synth_aric_profile.json \
+    --config corpus.yaml --study ARIC
 ```
 
 What a profile does not record cannot be reproduced. Slots are drawn

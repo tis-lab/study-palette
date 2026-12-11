@@ -65,7 +65,7 @@ def specs(tmp_path):
 
 
 def test_concepts_and_their_fixed_values_are_read(tmp_path):
-    universe, uncounted, _ = read_specs(specs(tmp_path))
+    universe, uncounted, _, _ = read_specs(specs(tmp_path))
     assert not uncounted
     assert tidy(universe) == {
         "Condition": {
@@ -158,7 +158,7 @@ def test_dbgap_summaries_describe_each_concept(tmp_path):
     # The entry for one consent group is ignored, and a censored bound still bounds.
     assert summaries["phv00000002"]["mean"] == 13 and summaries["phv00000002"]["max"] == 20
 
-    universe, _, described = read_specs(tmp_path / "specs", summaries)
+    universe, _, _, described = read_specs(tmp_path / "specs", summaries)
     result = tidy(universe, described)
     # Two visits' variables are pooled, the second scaled as its spec scales it.
     assert result["MeasurementObservation"]["OBA:1"] == {
@@ -182,3 +182,21 @@ def test_dbgap_summaries_describe_each_concept(tmp_path):
             "age_at_visit_start": {"mean": 4745, "sd": 730, "min": 1825, "max": 7300},
         }
     }
+
+
+def test_file_that_is_not_a_spec_is_skipped(tmp_path):
+    (tmp_path / "_ids.yaml").write_text("mint_ids: true\nclass_defaults:\n  Person: {mint_ids: false}\n")
+    universe, _, _, _ = read_specs(specs(tmp_path))
+    assert set(universe) == {"Condition", "MeasurementObservation", "MeasurementObservationSet.observations"}
+
+
+def test_record_stated_outright_is_read_whole(tmp_path):
+    (tmp_path / "study.yaml").write_text(
+        "- class_derivations:\n    ResearchStudy:\n      slot_derivations:\n"
+        "        id:\n          value: phs1\n"
+        "        year_range:\n          class_derivations:\n          - TimePeriod:\n"
+        "              slot_derivations:\n                period_start:\n                  value: '1987'\n"
+    )
+    _, _, records, _ = read_specs(specs(tmp_path))
+    assert records["ResearchStudy"] == [{"id": "phs1", "year_range": {"period_start": "1987"}}]
+    assert "Condition" not in records

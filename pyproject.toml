@@ -24,7 +24,7 @@ dev = [
     "codespell>=2.4.1",
     "httpx>=0.28",
     "linkml>=1.9",
-    "linkml-data-synth[schema]>=0.1.0rc4,<0.2",
+    "linkml-data-synth[schema]>=0.1.0rc5,<0.2",
 ]
 
 [tool.uv]
