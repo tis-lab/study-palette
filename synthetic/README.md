@@ -72,6 +72,31 @@ visits. Concepts too rare for the profile to describe are still emitted, for
 `rare_floor` participants each, using the pooled description of all such
 concepts in the class.
 
+**`linkml-data-synth` with no profile — from public sources alone.** For
+anyone who may not hold a profile. `corpus-public.yaml` draws the same six
+studies from their universe files and BDCHM, with nothing from the enclave:
+
+```bash
+./fetch-bdchm.sh
+uv run linkml-data-synth emit --config corpus-public.yaml --out output/
+```
+
+dbGaP publishes summary statistics for every variable of every study. Given
+those, `universe.py` also writes how common each concept is, at which visits,
+the range of its numbers and the share of each mapped value, and describes each
+study's demographics and which measurements are recorded together:
+
+```bash
+./fetch-dbgap.sh phs000280 v8 path/to/trans_specs/ARIC/ARIC-v8 dbgap/phs000280
+python universe.py path/to/trans_specs/ARIC/ARIC-v8 --summaries dbgap/phs000280 \
+    --out universe/aric.yaml --records records/aric.yaml
+```
+
+The records are valid BDCHM with the study's concepts, visits and volumes, but
+they are a rougher likeness than the profile-driven corpus: only what a spec
+reads straight from one variable is described, and the rest is drawn from the
+schema.
+
 **`generate.py` — designed cohorts through the pipeline.** The original path,
 described in the rest of this document: two hand-built cohorts written as raw
 dbGaP-style tables and transformed by dm-bip. It has the relationships the

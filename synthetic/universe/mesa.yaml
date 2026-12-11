@@ -5,23 +5,41 @@ Condition:
     - PHYSICIAN_ADJUDICATION
     - PATIENT_SELF_REPORT
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9583
+        PRESENT: 0.04135
+        UNKNOWN: 0.0003748
     relationship_to_participant: ONESELF
+    participant_fraction: 0.9992
+    records_per_participant: 1.246
+    visits:
+      MESA FAMILY: 1
   HP:0001712:
     associated_evidence: Electrocardiogram
     condition_provenance: STUDY_RECORD
     condition_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9843
+        PRESENT: 0.01572
     relationship_to_participant: ONESELF
+    participant_fraction: 1
+    records_per_participant: 2.782
+    visits:
+      MESA CLASSIC EXAM 5: 0.6033
+      MESA CLASSIC EXAM 1: 0.361
+      MESA AIR EXAM 5: 0.02198
+      MESA AIR EXAM: 0.01376
   HP:0002621:
     condition_provenance: PHYSICIAN_ADJUDICATION
     condition_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9312
+        PRESENT: 0.06881
     relationship_to_participant: ONESELF
+    participant_fraction: 0.9992
+    records_per_participant: 1.464
+    visits:
+      MESA ANCILLARY FET: 1
   HP:0025691:
     condition_provenance: PATIENT_SELF_REPORT
     condition_status:
@@ -31,37 +49,77 @@ Condition:
   MONDO:0000745:
     condition_provenance: PHYSICIAN_ADJUDICATION
     condition_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9967
+        PRESENT: 0.003269
     relationship_to_participant: ONESELF
+    participant_fraction: 0.9992
+    records_per_participant: 1
   MONDO:0000831:
     condition_provenance: PATIENT_SELF_REPORT
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9745
+        PRESENT: 0.02232
+        UNKNOWN: 0.003145
     relationship_to_participant: ONESELF
+    participant_fraction: 0.9995
+    records_per_participant: 1.039
+    visits:
+      MESA CLASSIC EXAM 1: 0.9624
+      MESA AIR EXAM: 0.03759
   MONDO:0002869:
     condition_provenance: PATIENT_SELF_REPORT
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9538
+        PRESENT: 0.04048
+        UNKNOWN: 0.005693
     relationship_to_participant: ONESELF
+    participant_fraction: 0.2459
+    records_per_participant: 1
+    visits:
+      MESA FAMILY: 1
   MONDO:0004849:
     condition_provenance: PATIENT_SELF_REPORT
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9898
+        PRESENT: 0.009254
+        UNKNOWN: 0.0009096
     relationship_to_participant: ONESELF
+    participant_fraction: 0.9998
+    records_per_participant: 3.934
+    visits:
+      MESA CLASSIC EXAM 1: 0.2542
+      MESA CLASSIC EXAM 2: 0.2333
+      MESA CLASSIC EXAM 3: 0.2224
+      MESA CLASSIC EXAM 4: 0.2177
+      MESA FAMILY: 0.06253
+      MESA AIR EXAM: 0.009927
   MONDO:0004979:
     condition_provenance: PATIENT_SELF_REPORT
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9478
+        PRESENT: 0.05071
+        UNKNOWN: 0.001513
     relationship_to_participant: ONESELF
+    participant_fraction: 1
+    records_per_participant: 1.675
+    visits:
+      MESA CLASSIC EXAM 2: 0.6658
+      MESA CLASSIC EXAM 1: 0.07494
+      MESA CLASSIC EXAM 3: 0.06556
+      MESA CLASSIC EXAM 4: 0.06417
+      MESA CLASSIC EXAM 5: 0.05172
+      MESA LUNG SPIROMETRY: 0.04475
+      MESA FAMILY: 0.01843
+      MESA LUNG CT: 0.004559
+      MESA AIR EXAM: 0.002927
+      MESA AIR SPIROMETRY: 0.002927
+      MESA AIR EXAM 5: 0.002297
+      MESA FAMILY SPIROMETRY: 0.001877
   MONDO:0004981:
     associated_evidence: Electrocardiogram
     condition_provenance:
@@ -69,80 +127,143 @@ Condition:
     - PATIENT_SELF_REPORT
     - PHYSICIAN_ADJUDICATION
     condition_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9819
+        PRESENT: 0.01812
     relationship_to_participant: ONESELF
+    participant_fraction: 1
+    records_per_participant: 3.005
+    visits:
+      MESA CLASSIC EXAM 1: 0.4952
+      MESA CLASSIC EXAM 5: 0.3434
+      MESA FAMILY: 0.1228
+      MESA AIR EXAM: 0.03857
   MONDO:0004995:
     condition_provenance: PHYSICIAN_ADJUDICATION
     condition_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.906
+        PRESENT: 0.09402
     relationship_to_participant: ONESELF
+    participant_fraction: 0.9992
+    records_per_participant: 2
   MONDO:0005002:
     associated_evidence: spirometry
     condition_provenance:
     - PATIENT_SELF_REPORT
     - STUDY_RECORD
     condition_severity:
-    - OMOP:4116992
-    - OMOP:4285732
-    - OMOP:4087703
+      shares:
+        OMOP:4116992: 0.4891
+        OMOP:4285732: 0.3675
+        OMOP:4087703: 0.1434
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.8962
+        PRESENT: 0.1032
+        UNKNOWN: 0.0006056
     relationship_to_participant: ONESELF
+    participant_fraction: 0.69
+    records_per_participant: 6.7
+    visits:
+      MESA LUNG SPIROMETRY: 0.7625
+      MESA CLASSIC EXAM 5: 0.1492
+      MESA AIR SPIROMETRY: 0.04936
+      MESA FAMILY SPIROMETRY: 0.03226
+      MESA AIR EXAM 5: 0.006628
   MONDO:0005009:
     condition_provenance: PHYSICIAN_ADJUDICATION
     condition_status:
-    - ABSENT
-    - HISTORICAL
-    - PRESENT
+      shares:
+        ABSENT: 0.9651
+        HISTORICAL: 0.01743
+        PRESENT: 0.01743
     relationship_to_participant: ONESELF
+    participant_fraction: 0.9992
+    records_per_participant: 2
   MONDO:0005010:
     condition_provenance: PHYSICIAN_ADJUDICATION
     condition_status:
-    - ABSENT
-    - HISTORICAL
+      shares:
+        ABSENT: 0.9461
+        HISTORICAL: 0.05394
     relationship_to_participant: ONESELF
+    participant_fraction: 0.9992
+    records_per_participant: 2
   MONDO:0005015:
     condition_provenance:
     - PATIENT_SELF_REPORT
     - PHYSICIAN_ADJUDICATION
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.8124
+        PRESENT: 0.186
+        UNKNOWN: 0.001581
     relationship_to_participant: ONESELF
+    participant_fraction: 1
+    records_per_participant: 1.399
+    visits:
+      MESA CLASSIC EXAM 2: 0.8137
+      MESA CLASSIC EXAM 1: 0.09158
+      MESA CLASSIC EXAM 5: 0.06321
+      MESA FAMILY: 0.02251
+      MESA AIR EXAM: 0.003577
+      MESA AIR EXAM 5: 0.002807
+      MESA LUNG CT: 0.002636
   MONDO:0005044:
     condition_provenance: PATIENT_SELF_REPORT
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.5222
+        PRESENT: 0.4775
+        UNKNOWN: 0.000341
     relationship_to_participant: ONESELF
+    participant_fraction: 1
+    records_per_participant: 1.744
+    visits:
+      MESA CLASSIC EXAM 2: 0.6387
+      MESA CLASSIC EXAM 1: 0.1439
+      MESA CLASSIC EXAM 3: 0.06248
+      MESA CLASSIC EXAM 4: 0.06038
+      MESA CLASSIC EXAM 5: 0.04922
+      MESA FAMILY: 0.03525
+      MESA AIR EXAM: 0.005598
+      MESA LUNG CT: 0.002306
+      MESA AIR EXAM 5: 0.002217
   MONDO:0005068:
     condition_provenance:
     - PHYSICIAN_ADJUDICATION
     - PATIENT_SELF_REPORT
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.969
+        PRESENT: 0.03086
+        UNKNOWN: 0.0001249
     relationship_to_participant: ONESELF
+    participant_fraction: 0.9992
+    records_per_participant: 1.246
+    visits:
+      MESA FAMILY: 1
   MONDO:0005098:
     condition_provenance:
     - PATIENT_SELF_REPORT
     - PHYSICIAN_ADJUDICATION
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.8877
+        PRESENT: 0.09594
+        UNKNOWN: 0.01633
     relationship_to_participant:
     - OMOP:4029630
     - OMOP:4218412
     - OMOP:4326600
     - ONESELF
+    participant_fraction: 1
+    records_per_participant: 1.535
+    visits:
+      MESA CLASSIC EXAM 2: 0.7097
+      MESA CLASSIC EXAM 1: 0.2465
+      MESA FAMILY: 0.0438
   MONDO:0005099:
     condition_provenance: PHYSICIAN_ADJUDICATION
     condition_status:
@@ -152,40 +273,74 @@ Condition:
   MONDO:0005252:
     condition_provenance: PATIENT_SELF_REPORT
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9822
+        PRESENT: 0.01143
+        UNKNOWN: 0.006349
     relationship_to_participant: ONESELF
+    participant_fraction: 0.245
+    records_per_participant: 2
+    visits:
+      MESA FAMILY: 1
   MONDO:0005264:
     condition_provenance: PHYSICIAN_ADJUDICATION
     condition_status:
-    - ABSENT
-    - HISTORICAL
+      shares:
+        ABSENT: 0.9902
+        HISTORICAL: 0.009807
     relationship_to_participant: ONESELF
+    participant_fraction: 0.9992
+    records_per_participant: 1
   MONDO:0005267:
     condition_provenance: PATIENT_SELF_REPORT
+    participant_fraction: 1
+    records_per_participant: 1
+    visits:
+      MESA CLASSIC EXAM 2: 1
   MONDO:0005294:
     condition_provenance: PHYSICIAN_ADJUDICATION
     condition_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9933
+        PRESENT: 0.006693
     relationship_to_participant: ONESELF
+    participant_fraction: 1
+    records_per_participant: 1.999
+    age_at_condition_start:
+      mean: 22710
+      sd: 3738
+      min: 16060
+      max: 30660
   MONDO:0005296:
     condition_provenance: PATIENT_SELF_REPORT
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9389
+        PRESENT: 0.04565
+        UNKNOWN: 0.01548
     relationship_to_participant: ONESELF
+    participant_fraction: 0.9141
+    records_per_participant: 1.968
+    visits:
+      MESA CLASSIC EXAM 2: 0.5082
+      MESA CLASSIC EXAM 4: 0.4701
+      MESA AIR EXAM: 0.0217
   MONDO:0005310:
     condition_provenance: PHYSICIAN_ADJUDICATION
     relationship_to_participant: ONESELF
+    participant_fraction: 1
+    records_per_participant: 1
   MONDO:0005311:
     condition_provenance: PHYSICIAN_ADJUDICATION
     condition_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9312
+        PRESENT: 0.06881
     relationship_to_participant: ONESELF
+    participant_fraction: 0.9992
+    records_per_participant: 1.464
+    visits:
+      MESA ANCILLARY FET: 1
   MONDO:0005394:
     condition_provenance: PHYSICIAN_ADJUDICATION
     condition_status:
@@ -195,30 +350,63 @@ Condition:
   MONDO:0005399:
     condition_provenance: PATIENT_SELF_REPORT
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9715
+        PRESENT: 0.02788
+        UNKNOWN: 0.0006337
     relationship_to_participant: ONESELF
+    participant_fraction: 0.2455
+    records_per_participant: 1
+    visits:
+      MESA FAMILY: 1
   MONDO:0005607:
     condition_provenance: PATIENT_SELF_REPORT
     condition_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9185
+        PRESENT: 0.08145
     relationship_to_participant: ONESELF
+    participant_fraction: 0.5968
+    records_per_participant: 1.107
+    visits:
+      MESA LUNG SPIROMETRY: 0.9032
+      MESA AIR SPIROMETRY: 0.05909
+      MESA FAMILY SPIROMETRY: 0.03766
   MONDO:0006955:
     condition_provenance: PATIENT_SELF_REPORT
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9797
+        PRESENT: 0.017
+        UNKNOWN: 0.00329
     relationship_to_participant: ONESELF
+    participant_fraction: 0.9998
+    records_per_participant: 3.074
+    visits:
+      MESA CLASSIC EXAM 1: 0.3253
+      MESA CLASSIC EXAM 2: 0.2976
+      MESA CLASSIC EXAM 3: 0.2844
+      MESA FAMILY: 0.08001
+      MESA AIR EXAM: 0.0127
   MONDO:0011122:
     associated_evidence: BMI WHO grade 2 or 3 overweight (BMI >= 30)
     condition_provenance: STUDY_RECORD
     condition_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.6718
+        PRESENT: 0.3282
     relationship_to_participant: ONESELF
+    participant_fraction: 1
+    records_per_participant: 4.63
+    visits:
+      MESA CLASSIC EXAM 1: 0.216
+      MESA CLASSIC EXAM 2: 0.1982
+      MESA CLASSIC EXAM 3: 0.1888
+      MESA CLASSIC EXAM 4: 0.1815
+      MESA CLASSIC EXAM 5: 0.1474
+      MESA FAMILY: 0.05314
+      MESA AIR EXAM: 0.008432
+      MESA AIR EXAM 5: 0.006651
   MONDO:0013792:
     condition_provenance: PHYSICIAN_ADJUDICATION
     condition_status:
@@ -234,166 +422,579 @@ Condition:
   OMOP:4102124:
     condition_provenance: PATIENT_SELF_REPORT
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.6015
+        PRESENT: 0.3858
+        UNKNOWN: 0.01273
     relationship_to_participant: ONESELF
+    participant_fraction: 0.9896
+    records_per_participant: 2.543
+    visits:
+      MESA CLASSIC EXAM 1: 0.7864
+      MESA CLASSIC EXAM 5: 0.2014
+      MESA AIR EXAM 5: 0.01224
+Demography:
+  Demography:
+    ethnicity:
+      shares:
+        OMOP:38003563: 1
+    race:
+      shares:
+        OMOP:8527: 0.3819
+        OMOP:8516: 0.2712
+        UNKNOWN: 0.2398
+        OMOP:8515: 0.1071
+    sex:
+      shares:
+        OMOP:8532: 0.5268
+        OMOP:8507: 0.4732
+    participant_fraction: 1
+    records_per_participant: 4.869
+    visits:
+      MESA CLASSIC EXAM 1: 0.2054
+      MESA CLASSIC EXAM 2: 0.1885
+      MESA CLASSIC EXAM 3: 0.1798
+      MESA CLASSIC EXAM 4: 0.1759
+      MESA CLASSIC EXAM 5: 0.1423
+      MESA FAMILY: 0.05163
+      MESA STRESS: 0.03035
+      MESA AIR EXAM: 0.008019
+      MESA AIR EXAM 5: 0.006325
+      MESA LUNG CT: 0.00591
+      MESA LUNG: 0.00591
 DrugExposure:
   ATC:A10:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.8177
+        PRESENT: 0.1823
+        UNKNOWN: 0
+    participant_fraction: 1
+    records_per_participant: 1.158
+    visits:
+      MESA CLASSIC EXAM 1: 0.8639
+      MESA CLASSIC EXAM 5: 0.06316
+      MESA FAMILY: 0.03937
+      MESA LUNG CT: 0.02338
+      MESA AIR EXAM: 0.005778
+      MESA AIR EXAM 5: 0.004434
   ATC:C01D:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9563
+        PRESENT: 0.04365
+    participant_fraction: 0.9995
+    records_per_participant: 4.577
+    visits:
+      MESA CLASSIC EXAM 1: 0.2185
+      MESA CLASSIC EXAM 2: 0.1921
+      MESA CLASSIC EXAM 3: 0.1881
+      MESA CLASSIC EXAM 4: 0.1812
+      MESA CLASSIC EXAM 5: 0.1512
+      MESA FAMILY: 0.05372
+      MESA AIR EXAM: 0.008432
+      MESA AIR EXAM 5: 0.006732
   ATC:C02:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.5686
+        PRESENT: 0.4314
+    participant_fraction: 1
+    records_per_participant: 5.622
+    visits:
+      MESA CLASSIC EXAM 1: 0.3556
+      MESA CLASSIC EXAM 2: 0.1563
+      MESA CLASSIC EXAM 3: 0.1531
+      MESA CLASSIC EXAM 4: 0.1475
+      MESA CLASSIC EXAM 5: 0.123
+      MESA FAMILY: 0.04371
+      MESA AIR EXAM: 0.009572
+      MESA LUNG CT: 0.005699
+      MESA AIR EXAM 5: 0.005478
   ATC:C02L:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9996
+        PRESENT: 0.000374
+    participant_fraction: 0.9995
+    records_per_participant: 4.577
+    visits:
+      MESA CLASSIC EXAM 1: 0.2185
+      MESA CLASSIC EXAM 2: 0.1921
+      MESA CLASSIC EXAM 3: 0.1881
+      MESA CLASSIC EXAM 4: 0.1812
+      MESA CLASSIC EXAM 5: 0.1512
+      MESA FAMILY: 0.05372
+      MESA AIR EXAM: 0.008432
+      MESA AIR EXAM 5: 0.006732
   ATC:C03:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9176
+        PRESENT: 0.08238
+    participant_fraction: 0.9995
+    records_per_participant: 9.154
+    visits:
+      MESA CLASSIC EXAM 1: 0.2185
+      MESA CLASSIC EXAM 2: 0.1921
+      MESA CLASSIC EXAM 3: 0.1881
+      MESA CLASSIC EXAM 4: 0.1812
+      MESA CLASSIC EXAM 5: 0.1512
+      MESA FAMILY: 0.05372
+      MESA AIR EXAM: 0.008432
+      MESA AIR EXAM 5: 0.006732
   ATC:C04:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9984
+        PRESENT: 0.001564
+    participant_fraction: 0.9995
+    records_per_participant: 4.577
+    visits:
+      MESA CLASSIC EXAM 1: 0.2185
+      MESA CLASSIC EXAM 2: 0.1921
+      MESA CLASSIC EXAM 3: 0.1881
+      MESA CLASSIC EXAM 4: 0.1812
+      MESA CLASSIC EXAM 5: 0.1512
+      MESA FAMILY: 0.05372
+      MESA AIR EXAM: 0.008432
+      MESA AIR EXAM 5: 0.006732
   ATC:C07A:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9297
+        PRESENT: 0.07033
+    participant_fraction: 0.9995
+    records_per_participant: 9.154
+    visits:
+      MESA CLASSIC EXAM 1: 0.2185
+      MESA CLASSIC EXAM 2: 0.1921
+      MESA CLASSIC EXAM 3: 0.1881
+      MESA CLASSIC EXAM 4: 0.1812
+      MESA CLASSIC EXAM 5: 0.1512
+      MESA FAMILY: 0.05372
+      MESA AIR EXAM: 0.008432
+      MESA AIR EXAM 5: 0.006732
   ATC:C09A:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.8557
+        PRESENT: 0.1443
+    participant_fraction: 0.9995
+    records_per_participant: 4.577
+    visits:
+      MESA CLASSIC EXAM 1: 0.2185
+      MESA CLASSIC EXAM 2: 0.1921
+      MESA CLASSIC EXAM 3: 0.1881
+      MESA CLASSIC EXAM 4: 0.1812
+      MESA CLASSIC EXAM 5: 0.1512
+      MESA FAMILY: 0.05372
+      MESA AIR EXAM: 0.008432
+      MESA AIR EXAM 5: 0.006732
   ATC:C09BA:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9813
+        PRESENT: 0.01867
+    participant_fraction: 0.9995
+    records_per_participant: 4.577
+    visits:
+      MESA CLASSIC EXAM 1: 0.2185
+      MESA CLASSIC EXAM 2: 0.1921
+      MESA CLASSIC EXAM 3: 0.1881
+      MESA CLASSIC EXAM 4: 0.1812
+      MESA CLASSIC EXAM 5: 0.1512
+      MESA FAMILY: 0.05372
+      MESA AIR EXAM: 0.008432
+      MESA AIR EXAM 5: 0.006732
   ATC:C09C:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9384
+        PRESENT: 0.06164
+    participant_fraction: 0.9995
+    records_per_participant: 4.577
+    visits:
+      MESA CLASSIC EXAM 1: 0.2185
+      MESA CLASSIC EXAM 2: 0.1921
+      MESA CLASSIC EXAM 3: 0.1881
+      MESA CLASSIC EXAM 4: 0.1812
+      MESA CLASSIC EXAM 5: 0.1512
+      MESA FAMILY: 0.05372
+      MESA AIR EXAM: 0.008432
+      MESA AIR EXAM 5: 0.006732
   ATC:C09DA:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9674
+        PRESENT: 0.0326
+    participant_fraction: 0.9995
+    records_per_participant: 4.577
+    visits:
+      MESA CLASSIC EXAM 1: 0.2185
+      MESA CLASSIC EXAM 2: 0.1921
+      MESA CLASSIC EXAM 3: 0.1881
+      MESA CLASSIC EXAM 4: 0.1812
+      MESA CLASSIC EXAM 5: 0.1512
+      MESA FAMILY: 0.05372
+      MESA AIR EXAM: 0.008432
+      MESA AIR EXAM 5: 0.006732
   ATC:C10A:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.8252
+        PRESENT: 0.1748
+    participant_fraction: 1
+    records_per_participant: 2.303
+    visits:
+      MESA CLASSIC EXAM 1: 0.8682
+      MESA FAMILY: 0.1067
+      MESA AIR EXAM: 0.02512
   ATC:C10AB:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9843
+        PRESENT: 0.01574
+    participant_fraction: 0.9995
+    records_per_participant: 4.577
+    visits:
+      MESA CLASSIC EXAM 1: 0.2185
+      MESA CLASSIC EXAM 2: 0.1921
+      MESA CLASSIC EXAM 3: 0.1881
+      MESA CLASSIC EXAM 4: 0.1812
+      MESA CLASSIC EXAM 5: 0.1512
+      MESA FAMILY: 0.05372
+      MESA AIR EXAM: 0.008432
+      MESA AIR EXAM 5: 0.006732
   ATC:C10AC:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9924
+        PRESENT: 0.007616
+    participant_fraction: 0.9995
+    records_per_participant: 4.577
+    visits:
+      MESA CLASSIC EXAM 1: 0.2185
+      MESA CLASSIC EXAM 2: 0.1921
+      MESA CLASSIC EXAM 3: 0.1881
+      MESA CLASSIC EXAM 4: 0.1812
+      MESA CLASSIC EXAM 5: 0.1512
+      MESA FAMILY: 0.05372
+      MESA AIR EXAM: 0.008432
+      MESA AIR EXAM 5: 0.006732
   ATC:C10AD:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9888
+        PRESENT: 0.01115
+    participant_fraction: 0.9995
+    records_per_participant: 4.577
+    visits:
+      MESA CLASSIC EXAM 1: 0.2185
+      MESA CLASSIC EXAM 2: 0.1921
+      MESA CLASSIC EXAM 3: 0.1881
+      MESA CLASSIC EXAM 4: 0.1812
+      MESA CLASSIC EXAM 5: 0.1512
+      MESA FAMILY: 0.05372
+      MESA AIR EXAM: 0.008432
+      MESA AIR EXAM 5: 0.006732
   ATC:H02A:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9856
+        PRESENT: 0.01445
+    participant_fraction: 0.9995
+    records_per_participant: 4.577
+    visits:
+      MESA CLASSIC EXAM 1: 0.2185
+      MESA CLASSIC EXAM 2: 0.1921
+      MESA CLASSIC EXAM 3: 0.1881
+      MESA CLASSIC EXAM 4: 0.1812
+      MESA CLASSIC EXAM 5: 0.1512
+      MESA FAMILY: 0.05372
+      MESA AIR EXAM: 0.008432
+      MESA AIR EXAM 5: 0.006732
   MeSH:D007328:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9783
+        PRESENT: 0.0217
+    participant_fraction: 0.9995
+    records_per_participant: 4.331
+    visits:
+      MESA CLASSIC EXAM 1: 0.2309
+      MESA CLASSIC EXAM 2: 0.203
+      MESA CLASSIC EXAM 3: 0.1988
+      MESA CLASSIC EXAM 4: 0.1915
+      MESA CLASSIC EXAM 5: 0.1598
+      MESA AIR EXAM: 0.00891
+      MESA AIR EXAM 5: 0.007114
   NDFRT:N0000175418:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9616
+        PRESENT: 0.03838
+    participant_fraction: 0.9995
+    records_per_participant: 4.577
+    visits:
+      MESA CLASSIC EXAM 1: 0.2185
+      MESA CLASSIC EXAM 2: 0.1921
+      MESA CLASSIC EXAM 3: 0.1881
+      MESA CLASSIC EXAM 4: 0.1812
+      MESA CLASSIC EXAM 5: 0.1512
+      MESA FAMILY: 0.05372
+      MESA AIR EXAM: 0.008432
+      MESA AIR EXAM 5: 0.006732
   NDFRT:N0000175419:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9327
+        PRESENT: 0.06728
+    participant_fraction: 0.9995
+    records_per_participant: 9.154
+    visits:
+      MESA CLASSIC EXAM 1: 0.2185
+      MESA CLASSIC EXAM 2: 0.1921
+      MESA CLASSIC EXAM 3: 0.1881
+      MESA CLASSIC EXAM 4: 0.1812
+      MESA CLASSIC EXAM 5: 0.1512
+      MESA FAMILY: 0.05372
+      MESA AIR EXAM: 0.008432
+      MESA AIR EXAM 5: 0.006732
   RxCUI:11170:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9909
+        PRESENT: 0.009078
+    participant_fraction: 0.9995
+    records_per_participant: 9.154
+    visits:
+      MESA CLASSIC EXAM 1: 0.2185
+      MESA CLASSIC EXAM 2: 0.1921
+      MESA CLASSIC EXAM 3: 0.1881
+      MESA CLASSIC EXAM 4: 0.1812
+      MESA CLASSIC EXAM 5: 0.1512
+      MESA FAMILY: 0.05372
+      MESA AIR EXAM: 0.008432
+      MESA AIR EXAM 5: 0.006732
   RxCUI:1191:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.6452
+        PRESENT: 0.3542
+        UNKNOWN: 0.0005575
+    participant_fraction: 0.9939
+    records_per_participant: 4.491
+    visits:
+      MESA CLASSIC EXAM 1: 0.2227
+      MESA CLASSIC EXAM 2: 0.2052
+      MESA CLASSIC EXAM 3: 0.1957
+      MESA CLASSIC EXAM 4: 0.1911
+      MESA CLASSIC EXAM 5: 0.1545
+      MESA FAMILY: 0.02014
+      MESA AIR EXAM 5: 0.006864
+      MESA AIR EXAM: 0.003728
   RxCUI:17767:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9233
+        PRESENT: 0.0767
+    participant_fraction: 0.9995
+    records_per_participant: 4.577
+    visits:
+      MESA CLASSIC EXAM 1: 0.2185
+      MESA CLASSIC EXAM 2: 0.1921
+      MESA CLASSIC EXAM 3: 0.1881
+      MESA CLASSIC EXAM 4: 0.1812
+      MESA CLASSIC EXAM 5: 0.1512
+      MESA FAMILY: 0.05372
+      MESA AIR EXAM: 0.008432
+      MESA AIR EXAM 5: 0.006732
   RxCUI:3443:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9906
+        PRESENT: 0.009401
+    participant_fraction: 0.9995
+    records_per_participant: 9.154
+    visits:
+      MESA CLASSIC EXAM 1: 0.2185
+      MESA CLASSIC EXAM 2: 0.1921
+      MESA CLASSIC EXAM 3: 0.1881
+      MESA CLASSIC EXAM 4: 0.1812
+      MESA CLASSIC EXAM 5: 0.1512
+      MESA FAMILY: 0.05372
+      MESA AIR EXAM: 0.008432
+      MESA AIR EXAM 5: 0.006732
   VANDF:CV150:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9825
+        PRESENT: 0.01749
+    participant_fraction: 0.9995
+    records_per_participant: 9.154
+    visits:
+      MESA CLASSIC EXAM 1: 0.2185
+      MESA CLASSIC EXAM 2: 0.1921
+      MESA CLASSIC EXAM 3: 0.1881
+      MESA CLASSIC EXAM 4: 0.1812
+      MESA CLASSIC EXAM 5: 0.1512
+      MESA FAMILY: 0.05372
+      MESA AIR EXAM: 0.008432
+      MESA AIR EXAM 5: 0.006732
   VANDF:CV702:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9723
+        PRESENT: 0.02767
+    participant_fraction: 0.9995
+    records_per_participant: 4.577
+    visits:
+      MESA CLASSIC EXAM 1: 0.2185
+      MESA CLASSIC EXAM 2: 0.1921
+      MESA CLASSIC EXAM 3: 0.1881
+      MESA CLASSIC EXAM 4: 0.1812
+      MESA CLASSIC EXAM 5: 0.1512
+      MESA FAMILY: 0.05372
+      MESA AIR EXAM: 0.008432
+      MESA AIR EXAM 5: 0.006732
   VANDF:HS500:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.8752
+        PRESENT: 0.1223
+        UNKNOWN: 0.00242
+    participant_fraction: 0.9994
+    records_per_participant: 4.374
+    visits:
+      MESA CLASSIC EXAM 1: 0.2286
+      MESA CLASSIC EXAM 2: 0.2095
+      MESA CLASSIC EXAM 3: 0.1996
+      MESA CLASSIC EXAM 4: 0.1914
+      MESA CLASSIC EXAM 5: 0.1549
+      MESA AIR EXAM: 0.008932
+      MESA AIR EXAM 5: 0.00701
   VANDF:HS502:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.89
+        PRESENT: 0.11
+    participant_fraction: 0.9995
+    records_per_participant: 4.577
+    visits:
+      MESA CLASSIC EXAM 1: 0.2185
+      MESA CLASSIC EXAM 2: 0.1921
+      MESA CLASSIC EXAM 3: 0.1881
+      MESA CLASSIC EXAM 4: 0.1812
+      MESA CLASSIC EXAM 5: 0.1512
+      MESA FAMILY: 0.05372
+      MESA AIR EXAM: 0.008432
+      MESA AIR EXAM 5: 0.006732
 MeasurementObservation:
   OBA:0000061:
     method_type: blood assay
     value_quantity__unit: mg/dL
+    participant_fraction: 0.9941
+    records_per_participant: 1.398
+    visits:
+      MESA CLASSIC EXAM 1: 0.7152
+      MESA CLASSIC EXAM 2: 0.2075
+      MESA CLASSIC EXAM 4: 0.04935
+      MESA AIR EXAM: 0.02798
+    age_at_observation:
+      mean: 23430
+      sd: 3757
+      min: 16060
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 367.5
+      sd: 84.81
+      min: 50
+      max: 1170
   OBA:0003460:
     method_type: blood assay
     value_quantity__unit: fL
+    participant_fraction: 0.4355
+    records_per_participant: 1
+    visits:
+      MESA EPIGENOMICS: 1
   OBA:1000032:
     body_position: ORTHOSTATIC_BODY_POSITION
     body_site: Hip
     method_type: anthropometry
     value_quantity__unit: cm
+    participant_fraction: 1
+    records_per_participant: 4.383
+    visits:
+      MESA CLASSIC EXAM 1: 0.2282
+      MESA CLASSIC EXAM 2: 0.2093
+      MESA CLASSIC EXAM 3: 0.1994
+      MESA CLASSIC EXAM 4: 0.1916
+      MESA CLASSIC EXAM 5: 0.1556
+      MESA AIR EXAM: 0.008908
+      MESA AIR EXAM 5: 0.007027
+    age_at_observation:
+      mean: 23790
+      sd: 3750
+      min: 16060
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 105.4
+      sd: 11.75
+      min: 0
+      max: 228.8
   OBA:1001085:
     body_position: ORTHOSTATIC_BODY_POSITION
     body_site: Abdomen
     method_type: anthropometry
     value_quantity__unit: cm
+    participant_fraction: 1
+    records_per_participant: 4.383
+    visits:
+      MESA CLASSIC EXAM 1: 0.2282
+      MESA CLASSIC EXAM 2: 0.2093
+      MESA CLASSIC EXAM 3: 0.1994
+      MESA CLASSIC EXAM 4: 0.1916
+      MESA CLASSIC EXAM 5: 0.1555
+      MESA AIR EXAM: 0.008908
+      MESA AIR EXAM 5: 0.007027
+    age_at_observation:
+      mean: 23790
+      sd: 3750
+      min: 16060
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 98.48
+      sd: 14.6
+      min: 33.5
+      max: 223
   OBA:1001087:
     method_type:
     - seated
@@ -403,27 +1004,140 @@ MeasurementObservation:
     - 60 second
     qualifier: AVERAGE
     value_quantity__unit: '{beats}/min'
+    participant_fraction: 0.9928
+    records_per_participant: 19.72
+    visits:
+      MESA CLASSIC EXAM 5: 0.3351
+      MESA CLASSIC EXAM 3: 0.1785
+      MESA CLASSIC EXAM 4: 0.1715
+      MESA CLASSIC EXAM 2: 0.1511
+      MESA CLASSIC EXAM 1: 0.1389
+      MESA AIR EXAM 5: 0.01489
+      MESA AIR EXAM: 0.009938
+    age_at_observation:
+      mean: 24300
+      sd: 3722
+      min: 16060
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 64.28
+      sd: 11.87
+      min: 0
+      max: 671
   OBA:2040171:
     method_type: questionnaire
     value_quantity__unit: h
+    participant_fraction: 0.8455
+    records_per_participant: 1
+    visits:
+      MESA CLASSIC EXAM 4: 1
+    age_at_observation:
+      mean: 24280
+      sd: 3627
+      min: 17880
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 6.806
+      sd: 1.848
+      min: 0
+      max: 99
   OBA:2041536:
     method_type: calibrated
     value_quantity__unit: '[IU]/mL'
+    participant_fraction: 0.9941
+    records_per_participant: 2.146
+    visits:
+      MESA CLASSIC EXAM 1: 0.9319
+      MESA STRESS: 0.0681
+    age_at_observation:
+      mean: 22710
+      sd: 3738
+      min: 16060
+      max: 30660
+    value_quantity__value_decimal:
+      mean: 1.316
+      sd: 0.627
+      min: 0.01
+      max: 5
   OBA:2045301:
     method_type: blood assay
     value_quantity__unit: pg/{cell}
+    participant_fraction: 0.4287
+    records_per_participant: 1
+    visits:
+      MESA EPIGENOMICS: 1
+    value_quantity__value_decimal:
+      mean: 30.04
+      sd: 2.339
+      min: 2.7
+      max: 41.4
   OBA:2045381:
     method_type: blood assay
     value_quantity__unit: '%'
+    participant_fraction: 0.4287
+    records_per_participant: 1.327
+    visits:
+      MESA EPIGENOMICS: 0.7538
+      MESA INFLAMMATION: 0.2462
+    value_quantity__value_decimal:
+      mean: 40.36
+      sd: 3.983
+      min: 18.7
+      max: 55.3
   OBA:2045455:
     method_type: calculated
     value_quantity__unit: kg/m2
+    participant_fraction: 1
+    records_per_participant: 4.63
+    visits:
+      MESA CLASSIC EXAM 1: 0.216
+      MESA CLASSIC EXAM 2: 0.1982
+      MESA CLASSIC EXAM 3: 0.1888
+      MESA CLASSIC EXAM 4: 0.1815
+      MESA CLASSIC EXAM 5: 0.1474
+      MESA FAMILY: 0.05314
+      MESA AIR EXAM: 0.008432
+      MESA AIR EXAM 5: 0.006651
+    age_at_observation:
+      mean: 23660
+      sd: 3767
+      min: 14240
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 28.46
+      sd: 5.597
+      min: 11.19
+      max: 65.28
   OBA:2050096:
     method_type: blood assay
     value_quantity__unit: mg/dL
+    participant_fraction: 0.6748
+    records_per_participant: 1.045
+    visits:
+      MESA CLASSIC EXAM 5: 0.9568
+      MESA AIR EXAM 5: 0.04323
+    age_at_observation:
+      mean: 25480
+      sd: 3444
+      min: 19340
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 0.9187
+      sd: 0.3756
+      min: 0.27
+      max: 12.2
   OBA:2051975:
     method_type: blood assay
     value_quantity__unit: pg/mL
+    participant_fraction: 1
+    records_per_participant: 1
+    visits:
+      MESA CLASSIC EXAM 1: 1
+    age_at_observation:
+      mean: 22710
+      sd: 3738
+      min: 16060
+      max: 30660
   OBA:2051979:
     method_type: blood assay
     range_high__unit: pg/mL
@@ -431,18 +1145,92 @@ MeasurementObservation:
     range_low__unit: pg/mL
     range_low__value_decimal: 0.16
     value_quantity__unit: pg/mL
+    participant_fraction: 0.2885
+    records_per_participant: 2.005
+    visits:
+      MESA STRESS: 0.5012
+      MESA CLASSIC EXAM 2: 0.4988
+    value_quantity__value_decimal:
+      mean: 4.443
+      sd: 6.368
+      min: 0.06
+      max: 140.9
+    age_at_observation:
+      mean: 23860
+      sd: 3541
+      min: 17520
+      max: 32480
   OBA:2052305:
     method_type: blood assay
     value_quantity__unit: pg/mL
+    participant_fraction: 0.1499
+    records_per_participant: 1
+    visits:
+      MESA CLASSIC EXAM 1: 1
+    age_at_observation:
+      mean: 22710
+      sd: 3738
+      min: 16060
+      max: 30660
+    value_quantity__value_decimal:
+      mean: 4.082
+      sd: 2.702
+      min: 0.25
+      max: 24.6
   OBA:2052375:
     method_type: blood assay
     value_quantity__unit: mg/L
+    participant_fraction: 0.993
+    records_per_participant: 1.679
+    visits:
+      MESA CLASSIC EXAM 1: 0.5957
+      MESA CLASSIC EXAM 5: 0.4043
+    age_at_observation:
+      mean: 23860
+      sd: 3877
+      min: 16060
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 0.9232
+      sd: 0.2812
+      min: 0.36
+      max: 7.59
   OBA:2052741:
     method_type: blood assay
     value_quantity__unit: '%{normal}'
+    participant_fraction: 0.1496
+    records_per_participant: 1
+    visits:
+      MESA CLASSIC EXAM 1: 1
+    age_at_observation:
+      mean: 22710
+      sd: 3738
+      min: 16060
+      max: 30660
+    value_quantity__value_decimal:
+      mean: 139.1
+      sd: 56.46
+      min: 2
+      max: 374
   OBA:2052778:
     method_type: blood assay
     value_quantity__unit: ng/mL
+    participant_fraction: 0.1499
+    records_per_participant: 1.717
+    visits:
+      MESA CLASSIC EXAM 1: 0.5825
+      MESA CLASSIC EXAM 4: 0.2659
+      MESA AIR EXAM: 0.1517
+    age_at_observation:
+      mean: 23430
+      sd: 3757
+      min: 16060
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 48.76
+      sd: 24.13
+      min: 4.6
+      max: 201.4
   OBA:2052890:
     method_type: blood assay
     range_high__unit: pg/mL
@@ -450,74 +1238,389 @@ MeasurementObservation:
     range_low__unit: pg/mL
     range_low__value_decimal: '0.09'
     value_quantity__unit: pg/mL
+    participant_fraction: 0.9739
+    records_per_participant: 1.581
+    visits:
+      MESA CLASSIC EXAM 1: 0.6326
+      MESA STRESS: 0.1845
+      MESA CLASSIC EXAM 2: 0.183
+    age_at_observation:
+      mean: 22860
+      sd: 3733
+      min: 16060
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 1.941
+      sd: 1.585
+      min: 0.1292
+      max: 13
   OBA:2060174:
     method_type: blood assay
     value_quantity__unit: pmol/L
+    participant_fraction: 1
+    records_per_participant: 2.316
+    visits:
+      MESA CLASSIC EXAM 5: 0.4318
+      MESA CLASSIC EXAM 1: 0.4305
+      MESA CLASSIC EXAM 2: 0.1244
+      MESA AIR EXAM 5: 0.0133
+    age_at_observation:
+      mean: 23870
+      sd: 3867
+      min: 16060
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 59.62
+      sd: 92.61
+      min: 7.02
+      max: 5123
   OBA:2060175:
     method_type: blood assay
     value_quantity__unit: g/dL
+    participant_fraction: 0.4287
+    records_per_participant: 1.326
+    visits:
+      MESA EPIGENOMICS: 0.754
+      MESA INFLAMMATION: 0.246
+    value_quantity__value_decimal:
+      mean: 13.5
+      sd: 1.442
+      min: 6.1
+      max: 18.9
   OBA:2100050:
     method_type: blood assay
     value_quantity__unit: ng/mL
+    participant_fraction: 0.3898
+    records_per_participant: 1.275
+    visits:
+      MESA CLASSIC EXAM 1: 0.7846
+      MESA CLASSIC EXAM 4: 0.1378
+      MESA AIR EXAM: 0.07765
+    age_at_observation:
+      mean: 23430
+      sd: 3757
+      min: 16060
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 263.7
+      sd: 81.6
+      min: 17.85
+      max: 941.7
   OBA:VT0000180:
     value_quantity__unit: mg/dL
+    participant_fraction: 0.9978
+    records_per_participant: 4.635
+    visits:
+      MESA CLASSIC EXAM 1: 0.2158
+      MESA CLASSIC EXAM 2: 0.1971
+      MESA CLASSIC EXAM 3: 0.1877
+      MESA CLASSIC EXAM 4: 0.1798
+      MESA CLASSIC EXAM 5: 0.1457
+      MESA FAMILY: 0.05304
+      MESA AIR EXAM: 0.008442
+      MESA AIR EXAM 5: 0.006626
+      MESA LUNG CT: 0.005785
+    age_at_observation:
+      mean: 23660
+      sd: 3771
+      min: 14240
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 189.7
+      sd: 36.84
+      min: 50
+      max: 515
   OBA:VT0000181:
     value_quantity__unit: mg/dL
+    participant_fraction: 0.9008
+    records_per_participant: 3.978
+    visits:
+      MESA CLASSIC EXAM 2: 0.2514
+      MESA CLASSIC EXAM 3: 0.239
+      MESA CLASSIC EXAM 4: 0.2297
+      MESA CLASSIC EXAM 5: 0.1871
+      MESA FAMILY: 0.06755
+      MESA LUNG CT: 0.01663
+      MESA AIR EXAM 5: 0.008553
+    age_at_observation:
+      mean: 23890
+      sd: 3754
+      min: 14240
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 111.1
+      sd: 32.69
+      min: 8
+      max: 377
   OBA:VT0000184:
     value_quantity__unit: mg/dL
+    participant_fraction: 0.9112
+    records_per_participant: 3.638
+    visits:
+      MESA CLASSIC EXAM 2: 0.2749
+      MESA CLASSIC EXAM 3: 0.2618
+      MESA CLASSIC EXAM 4: 0.2508
+      MESA CLASSIC EXAM 5: 0.2033
+      MESA AIR EXAM 5: 0.009244
+    age_at_observation:
+      mean: 24110
+      sd: 3699
+      min: 16790
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 52.83
+      sd: 15.63
+      min: 17
+      max: 187
   OBA:VT0000188:
     method_type: blood assay
     value_quantity__unit: mg/dL
+    participant_fraction: 0.02862
+    records_per_participant: 1
+    visits:
+      MESA LUNG CT: 1
+    age_at_observation:
+      mean: 22140
+      sd: 4030
+      min: 16420
+      max: 30660
+    value_quantity__value_decimal:
+      mean: 102.1
+      sd: 36.22
+      min: 72
+      max: 268
   OBA:VT0000217:
     method_type: blood assay
     value_quantity__unit: 10*3/uL
+    participant_fraction: 0.4287
+    records_per_participant: 1.327
+    visits:
+      MESA EPIGENOMICS: 0.7538
+      MESA INFLAMMATION: 0.2462
+    value_quantity__value_decimal:
+      mean: 6.029
+      sd: 2.065
+      min: 1.6
+      max: 55
   OBA:VT0000223:
     method_type: blood assay
     value_quantity__unit: 10*3/uL
+    participant_fraction: 0.3637
+    records_per_participant: 1.382
+    visits:
+      MESA EPIGENOMICS: 0.7236
+      MESA INFLAMMATION: 0.2764
+    value_quantity__value_decimal:
+      mean: 0.4354
+      sd: 0.1825
+      min: 0
+      max: 2.6
   OBA:VT0000717:
     method_type: blood assay
     value_quantity__unit: 10*3/uL
+    participant_fraction: 0.3637
+    records_per_participant: 1
+    visits:
+      MESA EPIGENOMICS: 1
+    value_quantity__value_decimal:
+      mean: 1.782
+      sd: 1.156
+      min: 0.2
+      max: 37.6
   OBA:VT0001253:
     body_position: ORTHOSTATIC_BODY_POSITION
     method_type: anthropometry
     value_quantity__unit: cm
+    participant_fraction: 1
+    records_per_participant: 5.327
+    visits:
+      MESA CLASSIC EXAM 1: 0.1877
+      MESA CLASSIC EXAM 2: 0.1722
+      MESA CLASSIC EXAM 3: 0.1641
+      MESA CLASSIC EXAM 4: 0.1577
+      MESA CLASSIC EXAM 5: 0.1282
+      MESA LUNG SPIROMETRY: 0.1126
+      MESA FAMILY: 0.04619
+      MESA AIR EXAM: 0.007329
+      MESA AIR SPIROMETRY: 0.007329
+      MESA LUNG CT: 0.006015
+      MESA AIR EXAM 5: 0.005781
+      MESA FAMILY SPIROMETRY: 0.004701
+    age_at_observation:
+      mean: 23670
+      sd: 3751
+      min: 14240
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 166
+      sd: 10.02
+      min: 121.7
+      max: 202.5
   OBA:VT0001259:
     age_at_observation:
-    - 7300
-    - 14600
+      mean: 23570
+      sd: 3879
+      min: 14240
+      max: 32480
     method_type:
     - Current measured
     - Recalled weight at age 20
     - Recalled weight at age 40
     value_quantity__unit: kg
+    participant_fraction: 1
+    records_per_participant: 4.512
+    visits:
+      MESA CLASSIC EXAM 1: 0.6634
+      MESA FAMILY: 0.1632
+      MESA CLASSIC EXAM 5: 0.1414
+      MESA AIR EXAM: 0.02596
+      MESA AIR EXAM 5: 0.006067
+    value_quantity__value_decimal:
+      mean: 144.4
+      sd: 44.89
+      min: 34.2
+      max: 350
   OBA:VT0001586:
     method_type: blood assay
     value_quantity__unit: 10*6/uL
+    participant_fraction: 0.4287
+    records_per_participant: 1.327
+    visits:
+      MESA EPIGENOMICS: 0.7538
+      MESA INFLAMMATION: 0.2462
+    value_quantity__value_decimal:
+      mean: 4.486
+      sd: 0.4871
+      min: 2.36
+      max: 6.81
   OBA:VT0001776:
     method_type: blood assay
     value_quantity__unit: mmol/L
+    participant_fraction: 0.9533
+    records_per_participant: 1
+    visits:
+      MESA ANCILLARY: 1
+    value_quantity__value_decimal:
+      mean: 146.8
+      sd: 3.613
+      min: 129
+      max: 172
   OBA:VT0002644:
     value_quantity__unit: mg/dL
+    participant_fraction: 0.9115
+    records_per_participant: 3.638
+    visits:
+      MESA CLASSIC EXAM 2: 0.2749
+      MESA CLASSIC EXAM 3: 0.2618
+      MESA CLASSIC EXAM 4: 0.2508
+      MESA CLASSIC EXAM 5: 0.2033
+      MESA AIR EXAM 5: 0.009241
+    age_at_observation:
+      mean: 24110
+      sd: 3699
+      min: 16790
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 124.7
+      sd: 80.64
+      min: 16
+      max: 2380
   OBA:VT0002668:
     method_type: blood assay
     value_quantity__unit: mmol/L
+    participant_fraction: 0.9533
+    records_per_participant: 1.139
+    visits:
+      MESA ANCILLARY: 0.8781
+      MESA CLASSIC EXAM 3: 0.1219
+    value_quantity__value_decimal:
+      mean: 4.279
+      sd: 0.4133
+      min: -9
+      max: 7.9
   OBA:VT0002871:
     method_type: urine assay
     value_quantity__unit: mg/L
+    participant_fraction: 0.995
+    records_per_participant: 3.77
+    visits:
+      MESA CLASSIC EXAM 1: 0.2652
+      MESA CLASSIC EXAM 2: 0.2413
+      MESA CLASSIC EXAM 3: 0.2311
+      MESA CLASSIC EXAM 5: 0.1785
+      MESA FAMILY: 0.06547
+      MESA AIR EXAM: 0.01041
+      MESA AIR EXAM 5: 0.008044
+    age_at_observation:
+      mean: 23530
+      sd: 3784
+      min: 14240
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 30.97
+      sd: 173.8
+      min: 1
+      max: 8560
   OBA:VT0003018:
     method_type: blood assay
     value_quantity__unit: mmol/L
+    participant_fraction: 0.9533
+    records_per_participant: 1
+    visits:
+      MESA ANCILLARY: 1
+    value_quantity__value_decimal:
+      mean: 110.5
+      sd: 3.518
+      min: 94
+      max: 132
   OBA:VT0010540:
     method_type: urine assay
     value_quantity__unit: mg/dL
+    participant_fraction: 0.995
+    records_per_participant: 3.731
+    visits:
+      MESA CLASSIC EXAM 1: 0.268
+      MESA CLASSIC EXAM 2: 0.2438
+      MESA CLASSIC EXAM 3: 0.2335
+      MESA CLASSIC EXAM 5: 0.1804
+      MESA FAMILY: 0.06616
+      MESA AIR EXAM 5: 0.008128
+    age_at_observation:
+      mean: 23530
+      sd: 3790
+      min: 14240
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 117.3
+      sd: 70.41
+      min: 4
+      max: 660.8
   OBA:VT2000000:
     method_type:
     - oscillometric cuff
     - waveform analysis
     value_quantity__unit: mm[Hg]
+    participant_fraction: 0.9297
+    records_per_participant: 2
+    visits:
+      MESA CLASSIC EXAM 1: 1
+    age_at_observation:
+      mean: 22710
+      sd: 3738
+      min: 16060
+      max: 30660
+    value_quantity__value_decimal:
+      mean: 97.61
+      sd: 13.94
+      min: 40
+      max: 173
   OMOP:21493059:
     method_type: Food Frequency Questionnaire
     value_quantity__unit: '{#}/wk'
+    participant_fraction: 0.6637
+    records_per_participant: 1
+    visits:
+      MESA DIET EXAM 5: 1
   OMOP:3004578:
     method_type: blood assay
     range_high__unit: pg/mL
@@ -525,44 +1628,207 @@ MeasurementObservation:
     range_low__unit: pg/mL
     range_low__value_decimal: '0.13'
     value_quantity__unit: pg/mL
+    participant_fraction: 0.4267
+    records_per_participant: 1.342
+    visits:
+      MESA IL-10: 0.745
+      MESA STRESS: 0.255
+    value_quantity__value_decimal:
+      mean: 10.2
+      sd: 23.71
+      min: 0.14
+      max: 1096
   OMOP:3006315:
     method_type: blood assay
     value_quantity__unit: 10*3/uL
+    participant_fraction: 0.3637
+    records_per_participant: 1.337
+    visits:
+      MESA EPIGENOMICS: 0.7479
+      MESA INFLAMMATION: 0.2521
+    value_quantity__value_decimal:
+      mean: 0.02419
+      sd: 0.04004
+      min: 0
+      max: 0.38
   OMOP:3011888:
     method_type: blood assay
     value_quantity__unit: pg/mL
+    participant_fraction: 0.05848
+    records_per_participant: 1
+    visits:
+      MESA CLASSIC EXAM 1: 1
+    age_at_observation:
+      mean: 22710
+      sd: 3738
+      min: 16060
+      max: 30660
+    value_quantity__value_decimal:
+      mean: 65.4
+      sd: 37.52
+      min: 15.34
+      max: 266.5
   OMOP:3013115:
     method_type: blood assay
     value_quantity__unit: 10*3/uL
+    participant_fraction: 0.3637
+    records_per_participant: 1.367
+    visits:
+      MESA EPIGENOMICS: 0.7315
+      MESA INFLAMMATION: 0.2685
+    value_quantity__value_decimal:
+      mean: 0.1674
+      sd: 0.138
+      min: 0
+      max: 1.7
   OMOP:3041450:
     method_type: blood assay
     value_quantity__unit: ng/mL
+    participant_fraction: 0.7843
+    records_per_participant: 1
+    visits:
+      MESA ANCILLARY: 1
+    value_quantity__value_decimal:
+      mean: 178.2
+      sd: 45.32
+      min: 51.4
+      max: 1428
   OMOP:35609491:
     method_type: self-report questionnaire
     value_quantity__unit: '{#}/wk'
+    participant_fraction: 1
+    records_per_participant: 4.967
+    visits:
+      MESA CLASSIC EXAM 2: 0.2013
+      MESA CLASSIC EXAM 3: 0.2013
+      MESA CLASSIC EXAM 4: 0.2013
+      MESA CLASSIC EXAM 5: 0.2013
+      MESA CLASSIC EXAM 1: 0.1578
+      MESA FAMILY: 0.02436
+      MESA AIR EXAM: 0.006388
+      MESA AIR EXAM 5: 0.0062
+    age_at_observation:
+      mean: 23660
+      sd: 3767
+      min: 14240
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 4.91
+      sd: 8.964
+      min: 0
+      max: 99
   OMOP:36303297:
     method_type: questionnaire
     value_quantity__unit: '{score}'
+    participant_fraction: 0.9946
+    records_per_participant: 3.715
+    visits:
+      MESA CLASSIC EXAM 1: 0.2692
+      MESA CLASSIC EXAM 3: 0.2362
+      MESA CLASSIC EXAM 4: 0.2271
+      MESA CLASSIC EXAM 5: 0.1823
+      MESA FAMILY: 0.06643
+      MESA AIR EXAM: 0.01057
+      MESA AIR EXAM 5: 0.008208
+    age_at_observation:
+      mean: 23770
+      sd: 3780
+      min: 14240
+      max: 32480
+    value_quantity__value_integer:
+      mean: 7.797
+      sd: 7.778
+      min: 0
+      max: 55
   OMOP:36305170:
     method_type: blood assay
     value_quantity__unit: nmol/min/mL
+    participant_fraction: 0.7967
+    records_per_participant: 1
+    visits:
+      MESA ANCILLARY: 1
+    value_quantity__value_decimal:
+      mean: 149.5
+      sd: 36.25
+      min: 50.5
+      max: 332.6
   OMOP:37208635:
     method_type:
     - SIMPLIFIED MDRD EQUATION
     - CKD-EPI EQUATION
     value_quantity__unit: mL/min/{1.73_m2}
+    participant_fraction: 0.9975
+    records_per_participant: 7.143
+    visits:
+      MESA CLASSIC EXAM 1: 0.28
+      MESA CLASSIC EXAM 3: 0.2435
+      MESA CLASSIC EXAM 4: 0.2334
+      MESA CLASSIC EXAM 5: 0.1894
+      MESA FAMILY: 0.03432
+      MESA AIR EXAM: 0.01091
+      MESA AIR EXAM 5: 0.008513
+    age_at_observation:
+      mean: 23840
+      sd: 3768
+      min: 14240
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 77.8
+      sd: 18.01
+      min: 2.983
+      max: 536.4
   OMOP:37208699:
     method_type: blood assay
     value_quantity__unit: 10*3/uL
+    participant_fraction: 0.3637
+    records_per_participant: 1
+    visits:
+      MESA EPIGENOMICS: 1
+    value_quantity__value_decimal:
+      mean: 3.617
+      sd: 1.354
+      min: 0.1
+      max: 12.7
   OMOP:37311566:
     method_type: Food Frequency Questionnaire
     value_quantity__unit: '{#}/wk'
+    participant_fraction: 0.6637
+    records_per_participant: 1
+    visits:
+      MESA DIET EXAM 5: 1
   OMOP:37393605:
     method_type: blood assay
     value_quantity__unit: ug/mL
+    participant_fraction: 0.9944
+    records_per_participant: 1.353
+    visits:
+      MESA CLASSIC EXAM 1: 0.7389
+      MESA STRESS: 0.1093
+      MESA FAMILY: 0.07178
+      MESA CLASSIC EXAM 4: 0.05097
+      MESA AIR EXAM: 0.02901
+    age_at_observation:
+      mean: 23210
+      sd: 3769
+      min: 14240
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 0.3929
+      sd: 0.838
+      min: 0.01
+      max: 20
   OMOP:37393850:
     method_type: blood assay
     value_quantity__unit: g/dL
+    participant_fraction: 0.4287
+    records_per_participant: 1
+    visits:
+      MESA EPIGENOMICS: 1
+    value_quantity__value_decimal:
+      mean: 33.4
+      sd: 1.163
+      min: 15.7
+      max: 36.9
   OMOP:4041720:
     value_quantity__unit: mg/dL
   OMOP:4041721:
@@ -572,9 +1838,39 @@ MeasurementObservation:
   OMOP:40761106:
     method_type: blood assay
     value_quantity__unit: ng/mL
+    participant_fraction: 0.1499
+    records_per_participant: 1
+    visits:
+      MESA CLASSIC EXAM 1: 1
+    age_at_observation:
+      mean: 22710
+      sd: 3738
+      min: 16060
+      max: 30660
+    value_quantity__value_decimal:
+      mean: 246.6
+      sd: 143.1
+      min: 34.2
+      max: 1352
   OMOP:4087501:
     method_type: anthropometry
     value_quantity__unit: '{ratio}'
+    participant_fraction: 1
+    records_per_participant: 5.321
+    visits:
+      MESA CLASSIC EXAM 1: 0.1879
+      MESA CLASSIC EXAM 2: 0.1879
+      MESA CLASSIC EXAM 3: 0.1879
+      MESA CLASSIC EXAM 4: 0.1879
+      MESA CLASSIC EXAM 5: 0.1879
+      MESA FAMILY: 0.04724
+      MESA AIR EXAM: 0.007337
+      MESA AIR EXAM 5: 0.005788
+    age_at_observation:
+      mean: 23660
+      sd: 3767
+      min: 14240
+      max: 32480
   OMOP:4138462:
     method_type:
     - LT DISTAL CCA MAX CIMT (mm) AVG and RT DISTAL CCA MAX CIMT (mm) AVG averaged
@@ -583,148 +1879,645 @@ MeasurementObservation:
     - MEAN OF RIGHT AND LEFT COMMON CAROTID FAR WALL MEAN
     qualifier: AVERAGE
     value_quantity__unit: mm
+    participant_fraction: 0.9868
+    records_per_participant: 1.312
+    visits:
+      MESA CLASSIC EXAM 1: 0.7624
+      MESA FAMILY: 0.1836
+      MESA AIR EXAM: 0.03016
+      MESA AIR EXAM 5: 0.0238
+    age_at_observation:
+      mean: 22550
+      sd: 3696
+      min: 14240
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 0.739
+      sd: 0.2054
+      min: 0.27
+      max: 3.02
   OMOP:4154347:
     method_type: urine assay
     value_quantity__unit: mg/g{creat}
+    participant_fraction: 0.995
+    records_per_participant: 3.524
+    visits:
+      MESA CLASSIC EXAM 1: 0.2838
+      MESA CLASSIC EXAM 2: 0.2582
+      MESA CLASSIC EXAM 3: 0.2472
+      MESA CLASSIC EXAM 5: 0.191
+      MESA AIR EXAM: 0.01114
+      MESA AIR EXAM 5: 0.008607
+    age_at_observation:
+      mean: 23670
+      sd: 3769
+      min: 16060
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 30.56
+      sd: 277.7
+      min: -0.13
+      max: 35310
   OMOP:4156660:
     method_type: CALIBRATED
     value_quantity__unit: mg/dL
+    participant_fraction: 0.9975
+    records_per_participant: 5.827
+    visits:
+      MESA CLASSIC EXAM 1: 0.3432
+      MESA CLASSIC EXAM 2: 0.1568
+      MESA CLASSIC EXAM 3: 0.1492
+      MESA CLASSIC EXAM 4: 0.1431
+      MESA CLASSIC EXAM 5: 0.1161
+      MESA FAMILY: 0.04206
+      MESA STRESS: 0.02542
+      MESA AIR EXAM: 0.01343
+      MESA LUNG CT: 0.005486
+      MESA AIR EXAM 5: 0.005245
+    age_at_observation:
+      mean: 23490
+      sd: 3775
+      min: 14240
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 100.7
+      sd: 29.89
+      min: 35
+      max: 714
   OMOP:4166120:
     body_position: SUPINE_BODY_POSITION
     method_type: cardiac CT
     qualifier: AVERAGE
     value_quantity__unit: mm3
+    participant_fraction: 1
+    records_per_participant: 18.04
+    visits:
+      MESA CLASSIC EXAM 1: 0.3314
+      MESA CLASSIC EXAM 5: 0.2156
+      MESA CLASSIC EXAM 2: 0.1443
+      MESA CLASSIC EXAM 3: 0.1141
+      MESA FAMILY: 0.07948
+      MESA CLASSIC EXAM 4: 0.04548
+      MESA AIR EXAM: 0.02645
+      MESA AORTIC CT EXAM 3: 0.01603
+      MESA AORTIC CT EXAM 4: 0.01493
+      MESA AIR EXAM 5: 0.01221
+    age_at_observation:
+      mean: 23720
+      sd: 3777
+      min: 14240
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 145.7
+      sd: 440.5
+      min: 0
+      max: 15820
   OMOP:4184637:
     method_type: blood assay
     value_quantity__unit: '%'
+    participant_fraction: 0.9054
+    records_per_participant: 1.774
+    visits:
+      MESA CLASSIC EXAM 2: 0.5637
+      MESA CLASSIC EXAM 5: 0.4174
+      MESA AIR EXAM 5: 0.01888
+    age_at_observation:
+      mean: 24230
+      sd: 3750
+      min: 16790
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 5.821
+      sd: 0.971
+      min: 3.2
+      max: 16
   OMOP:4189511:
     method_type: blood assay
     value_quantity__unit: pg/mL
+    participant_fraction: 0.8533
+    records_per_participant: 1.839
+    visits:
+      MESA BNP: 1
+    value_quantity__value_decimal:
+      mean: 118.5
+      sd: 368.9
+      min: 4.9
+      max: 26190
   OMOP:4208414:
     method_type: blood assay
     value_quantity__unit: mg/L
+    participant_fraction: 0.9942
+    records_per_participant: 1.485
+    visits:
+      MESA CLASSIC EXAM 1: 0.6736
+      MESA CLASSIC EXAM 2: 0.192
+      MESA FAMILY: 0.06407
+      MESA CLASSIC EXAM 4: 0.045
+      MESA AIR EXAM: 0.02529
+    age_at_observation:
+      mean: 23210
+      sd: 3769
+      min: 14240
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 3.597
+      sd: 5.975
+      min: 0.15
+      max: 161
   OMOP:4267147:
     method_type: blood assay
     value_quantity__unit: 10*3/uL
+    participant_fraction: 0.4277
+    records_per_participant: 1.325
+    visits:
+      MESA EPIGENOMICS: 0.7547
+      MESA INFLAMMATION: 0.2453
+    value_quantity__value_decimal:
+      mean: 232.2
+      sd: 63.58
+      min: 21
+      max: 987
   OMOP:4282779:
     value_enum:
-    - OMOP:45883537
-    - OMOP:45883458
-    - OMOP:40766945
-    - OMOP:45885135
-    - UNKNOWN
+      shares:
+        OMOP:45883537: 0.4885
+        OMOP:45883458: 0.4044
+        OMOP:40766945: 0.1056
+        OMOP:45885135: 0.001007
+        UNKNOWN: 0.0005203
+    participant_fraction: 0.9966
+    records_per_participant: 9.3
+    visits:
+      MESA CLASSIC EXAM 2: 0.1972
+      MESA CLASSIC EXAM 3: 0.188
+      MESA CLASSIC EXAM 4: 0.1826
+      MESA CLASSIC EXAM 5: 0.1473
+      MESA LUNG SPIROMETRY: 0.1271
+      MESA CLASSIC EXAM 1: 0.1075
+      MESA FAMILY: 0.0265
+      MESA AIR EXAM 5: 0.006529
+      MESA FAMILY SPIROMETRY: 0.005371
+      MESA AIR EXAM: 0.004213
+      MESA AIR SPIROMETRY: 0.004213
+      MESA LUNG CT: 0.003457
+    age_at_observation:
+      mean: 23970
+      sd: 3705
+      min: 14240
+      max: 32480
   OMOP:42872742:
     body_position: SUPINE_BODY_POSITION
     method_type: cardiac CT
     qualifier: AVERAGE
     value_quantity__unit: '{score}'
+    participant_fraction: 1
+    records_per_participant: 24.14
+    visits:
+      MESA CLASSIC EXAM 1: 0.4539
+      MESA CLASSIC EXAM 2: 0.1258
+      MESA CLASSIC EXAM 5: 0.1208
+      MESA CLASSIC EXAM 3: 0.1194
+      MESA CLASSIC EXAM 4: 0.06799
+      MESA FAMILY: 0.05941
+      MESA AIR EXAM: 0.02261
+      MESA AORTIC CT EXAM 3: 0.01198
+      MESA AORTIC CT EXAM 4: 0.01116
+      MESA AIR EXAM 5: 0.006843
+    age_at_observation:
+      mean: 23550
+      sd: 3764
+      min: 14240
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 170.7
+      sd: 510.7
+      min: 0
+      max: 20950
   OMOP:43020498:
     body_position: SUPINE_BODY_POSITION
     body_site: Left carotid artery
     method_type: carotid ultrasound
     value_quantity__unit: '%'
     value_quantity__value_concept:
-    - 1-24
-    - 25-49
-    - 50-74
-    - 75-99
-    - '100'
-    - '0'
+      shares:
+        '0': 0.688
+        1-24: 0.2325
+        25-49: 0.07521
+        50-74: 0.00304
+        75-99: 0.00112
+        '100': 0.00016
+    participant_fraction: 0.972
+    records_per_participant: 1
+    visits:
+      MESA CLASSIC EXAM 1: 1
+    age_at_observation:
+      mean: 22710
+      sd: 3738
+      min: 16060
+      max: 30660
   OMOP:43021859:
     body_position: SUPINE_BODY_POSITION
     body_site: Right carotid artery
     method_type: carotid ultrasound
     value_quantity__unit: '%'
     value_quantity__value_concept:
-    - 1-24
-    - 25-49
-    - 50-74
-    - 75-99
-    - '100'
-    - '0'
+      shares:
+        '0': 0.6916
+        1-24: 0.2226
+        25-49: 0.08114
+        50-74: 0.002556
+        75-99: 0.001437
+        '100': 0.0006389
+    participant_fraction: 0.9739
+    records_per_participant: 1
+    visits:
+      MESA CLASSIC EXAM 1: 1
+    age_at_observation:
+      mean: 22710
+      sd: 3738
+      min: 16060
+      max: 30660
   OMOP:606729:
     method_type: Food Frequency Questionnaire
     value_quantity__unit: mg/d
+    participant_fraction: 0.6614
+    records_per_participant: 1
+    visits:
+      MESA DIET EXAM 5: 1
+    value_quantity__value_decimal:
+      mean: 2468
+      sd: 1900
+      min: 1.318
+      max: 51080
 MeasurementObservationSet.observations:
   OBA:1001086:
     body_position: SUPINE_BODY_POSITION
     method_type: Electrocardiogram
+    together:
+    - OBA:1001086
+    - OMOP:4273023
+    - OMOP:4274406
     value_quantity__unit: ms
+    participant_fraction: 0.9927
+    records_per_participant: 1.752
+    visits:
+      MESA CLASSIC EXAM 1: 0.5707
+      MESA CLASSIC EXAM 5: 0.3898
+      MESA AIR EXAM: 0.022
+      MESA AIR EXAM 5: 0.01744
+    age_at_observation:
+      mean: 23860
+      sd: 3854
+      min: 16060
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 94.48
+      sd: 15.62
+      min: 6
+      max: 206
   OMOP:3002094:
     body_position: SITTING_POSITION
     method_type: calculated
+    together:
+    - OMOP:3002094
+    - OMOP:3011505
+    - OMOP:3022891
+    - OMOP:4176265
+    - OMOP:4196583
+    - OMOP:4241837
     value_quantity__unit: L
+    participant_fraction: 0.5894
+    records_per_participant: 1
+    visits:
+      MESA LUNG SPIROMETRY: 1
+    age_at_observation:
+      mean: 23980
+      sd: 3561
+      min: 17520
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 3.354
+      sd: 0.8728
+      min: 1.072
+      max: 6.6
   OMOP:3011505:
     body_position: SITTING_POSITION
     method_type:
     - spirometry
     - calculated
+    together:
+    - OMOP:3011505
+    - OMOP:4176265
+    - OMOP:4196583
+    - OMOP:4241837
     value_quantity__unit: '{ratio}'
+    participant_fraction: 0.5808
+    records_per_participant: 1.109
+    visits:
+      MESA LUNG SPIROMETRY: 0.9019
+      MESA AIR SPIROMETRY: 0.06014
+      MESA FAMILY SPIROMETRY: 0.03792
+    age_at_observation:
+      mean: 23810
+      sd: 3579
+      min: 14960
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 0.7513
+      sd: 0.08572
+      min: 0.1982
+      max: 0.9981
   OMOP:3022891:
     body_position: SITTING_POSITION
     method_type: calculated
+    together:
+    - OMOP:3002094
+    - OMOP:3011505
+    - OMOP:3022891
+    - OMOP:4176265
+    - OMOP:4196583
+    - OMOP:4241837
     value_quantity__unit: L
+    participant_fraction: 0.5894
+    records_per_participant: 1
+    visits:
+      MESA LUNG SPIROMETRY: 1
+    age_at_observation:
+      mean: 23980
+      sd: 3561
+      min: 17520
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 2.555
+      sd: 0.6727
+      min: 0.8189
+      max: 5.115
   OMOP:3024594:
     method_type: calculated
+    together:
+    - OMOP:3011505
+    - OMOP:3024594
+    - OMOP:4176265
+    - OMOP:4196583
+    - OMOP:4241837
     value_quantity__unit: '{ratio}'
+    participant_fraction: 0.02442
+    records_per_participant: 1
+    visits:
+      MESA FAMILY SPIROMETRY: 1
+    age_at_observation:
+      mean: 20520
+      sd: 2992
+      min: 14960
+      max: 29200
+    value_quantity__value_decimal:
+      mean: 0.7886
+      sd: 0.01886
+      min: 0.6928
+      max: 0.82
   OMOP:4152194:
     body_position: SITTING_POSITION
     body_site: Right arm
     method_type: oscillometric cuff
     qualifier: AVERAGE
+    together:
+    - OMOP:4152194
+    - OMOP:4154790
     value_quantity__unit: mm[Hg]
+    participant_fraction: 0.9997
+    records_per_participant: 4.659
+    visits:
+      MESA CLASSIC EXAM 1: 0.2146
+      MESA CLASSIC EXAM 2: 0.197
+      MESA CLASSIC EXAM 3: 0.1877
+      MESA CLASSIC EXAM 4: 0.1803
+      MESA CLASSIC EXAM 5: 0.1468
+      MESA FAMILY: 0.0528
+      MESA AIR EXAM: 0.008349
+      MESA AIR EXAM 5: 0.006613
+      MESA LUNG CT: 0.005811
+    age_at_observation:
+      mean: 23660
+      sd: 3771
+      min: 14240
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 124.5
+      sd: 20.92
+      min: 60
+      max: 250
   OMOP:4154790:
     body_position: SITTING_POSITION
     body_site: Right arm
     method_type: oscillometric cuff
     qualifier: AVERAGE
+    together:
+    - OMOP:4152194
+    - OMOP:4154790
     value_quantity__unit: mm[Hg]
+    participant_fraction: 0.9997
+    records_per_participant: 4.632
+    visits:
+      MESA CLASSIC EXAM 1: 0.2159
+      MESA CLASSIC EXAM 2: 0.1981
+      MESA CLASSIC EXAM 3: 0.1888
+      MESA CLASSIC EXAM 4: 0.1814
+      MESA CLASSIC EXAM 5: 0.1477
+      MESA FAMILY: 0.05311
+      MESA AIR EXAM: 0.008398
+      MESA AIR EXAM 5: 0.006651
+    age_at_observation:
+      mean: 23660
+      sd: 3767
+      min: 14240
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 70.18
+      sd: 10.21
+      min: 34.5
+      max: 129.5
   OMOP:4176265:
     body_position: SITTING_POSITION
     method_type: spirometry
+    together:
+    - OMOP:3011505
+    - OMOP:4176265
+    - OMOP:4196583
+    - OMOP:4241837
     value_quantity__unit: L
+    participant_fraction: 0.5811
+    records_per_participant: 1.109
+    visits:
+      MESA LUNG SPIROMETRY: 0.902
+      MESA AIR SPIROMETRY: 0.06012
+      MESA FAMILY SPIROMETRY: 0.0379
+    age_at_observation:
+      mean: 23810
+      sd: 3579
+      min: 14960
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 3.203
+      sd: 0.9495
+      min: 0.875
+      max: 6.852
   OMOP:4196583:
     body_position: SITTING_POSITION
     method_type: calculated
+    together:
+    - OMOP:3011505
+    - OMOP:4176265
+    - OMOP:4196583
+    - OMOP:4241837
     value_quantity__unit: '%'
+    participant_fraction: 0.5808
+    records_per_participant: 1.109
+    visits:
+      MESA LUNG SPIROMETRY: 0.9019
+      MESA AIR SPIROMETRY: 0.06014
+      MESA FAMILY SPIROMETRY: 0.03792
+    age_at_observation:
+      mean: 23810
+      sd: 3579
+      min: 14960
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 98.49
+      sd: 10.77
+      min: 26.79
+      max: 142.8
   OMOP:4241837:
     body_position: SITTING_POSITION
     method_type: spirometry
+    together:
+    - OMOP:3011505
+    - OMOP:4176265
+    - OMOP:4196583
+    - OMOP:4241837
     value_quantity__unit: L
+    participant_fraction: 0.5834
+    records_per_participant: 1.108
+    visits:
+      MESA LUNG SPIROMETRY: 0.9023
+      MESA AIR SPIROMETRY: 0.0599
+      MESA FAMILY SPIROMETRY: 0.03777
+    age_at_observation:
+      mean: 23810
+      sd: 3579
+      min: 14960
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 2.397
+      sd: 0.7268
+      min: 0.474
+      max: 5.366
   OMOP:4273023:
     body_position: SUPINE_BODY_POSITION
     method_type: Electrocardiogram
+    together:
+    - OBA:1001086
+    - OMOP:4273023
+    - OMOP:4274406
     value_quantity__unit: ms
+    participant_fraction: 0.9927
+    records_per_participant: 1.752
+    visits:
+      MESA CLASSIC EXAM 1: 0.5707
+      MESA CLASSIC EXAM 5: 0.3898
+      MESA AIR EXAM: 0.022
+      MESA AIR EXAM 5: 0.01744
+    age_at_observation:
+      mean: 23860
+      sd: 3854
+      min: 16060
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 417.4
+      sd: 31.21
+      min: 140
+      max: 564
   OMOP:4274406:
     body_position: SUPINE_BODY_POSITION
     method_type: Electrocardiogram
+    together:
+    - OBA:1001086
+    - OMOP:4273023
+    - OMOP:4274406
     value_quantity__unit: ms
+    participant_fraction: 0.9927
+    records_per_participant: 1.74
+    visits:
+      MESA CLASSIC EXAM 1: 0.5748
+      MESA CLASSIC EXAM 5: 0.3858
+      MESA AIR EXAM: 0.02207
+      MESA AIR EXAM 5: 0.01738
+    age_at_observation:
+      mean: 23860
+      sd: 3854
+      min: 16060
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 169.1
+      sd: 28.24
+      min: 0
+      max: 464
 Procedure:
   OMOP:4336464:
     procedure_provenance:
     - PATIENT_SELF_REPORT
     - PHYSICIAN_ADJUDICATION
     procedure_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9802
+        PRESENT: 0.01978
+    participant_fraction: 0.9992
+    records_per_participant: 1.039
+    visits:
+      MESA AIR EXAM: 1
   OMOP:45772840:
     procedure_provenance:
     - CASE_REPORT_FORM
     - PATIENT_SELF_REPORT
     procedure_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9883
+        PRESENT: 0.01171
+        UNKNOWN: 0
+    participant_fraction: 0.6802
+    records_per_participant: 1.464
+    visits:
+      MESA CLASSIC EXAM 5: 0.683
+      MESA FAMILY: 0.2469
+      MESA AIR EXAM: 0.0392
+      MESA AIR EXAM 5: 0.03092
+    age_at_procedure:
+      mean: 24420
+      sd: 3829
+      min: 14240
+      max: 32480
 SdohObservation:
   EDUCATIONAL_ATTAINMENT:
     category: EDUCATIONAL_ATTAINMENT
     value_enum:
-    - 8TH_GRADE_OR_LESS
-    - HIGH_SCHOOL_NO_DIPLOMA
-    - HIGH_SCHOOL_GRADUATE_GED
-    - SOME_COLLEGE_OR_TECH_NO_DEGREE
-    - COLLEGE_OR_TECH_WITH_DEGREE
-    - MASTERS_OR_DOCTORAL_DEGREE
+      shares:
+        COLLEGE_OR_TECH_WITH_DEGREE: 0.2897
+        HIGH_SCHOOL_GRADUATE_GED: 0.1846
+        MASTERS_OR_DOCTORAL_DEGREE: 0.1689
+        SOME_COLLEGE_OR_TECH_NO_DEGREE: 0.1636
+        8TH_GRADE_OR_LESS: 0.1221
+        HIGH_SCHOOL_NO_DIPLOMA: 0.0712
+    participant_fraction: 0.9964
+    records_per_participant: 1.215
+    visits:
+      MESA CLASSIC EXAM 1: 0.8233
+      MESA STRESS: 0.1221
+      MESA AIR EXAM: 0.03226
+      MESA LUNG CT: 0.02236
+    age_at_observation:
+      mean: 23590
+      sd: 3674
+      min: 16420
+      max: 32480
   OMOP:4076114:
     category: FINANCIAL_INSECURITY
     value_quantity__unit: USD
@@ -745,3 +2538,246 @@ SdohObservation:
     - $100,000 - $124,999
     - $125,000 - $149,999
     - '> $150,000'
+    participant_fraction: 1
+    records_per_participant: 4.469
+    visits:
+      MESA CLASSIC EXAM 1: 0.2238
+      MESA CLASSIC EXAM 2: 0.2238
+      MESA CLASSIC EXAM 5: 0.2238
+      MESA CLASSIC EXAM 3: 0.2238
+      MESA FAMILY: 0.05625
+      MESA STRESS: 0.03307
+      MESA AIR EXAM: 0.008736
+      MESA AIR EXAM 5: 0.006892
+    age_at_observation:
+      mean: 23620
+      sd: 3811
+      min: 14240
+      max: 32480
+Visit:
+  MESA ABD BODY COMPOSITION:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 0.2885
+  MESA AIR EXAM:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 0.03904
+    age_at_visit_start:
+      mean: 23180
+      sd: 3125
+      min: 18250
+      max: 31760
+    age_at_visit_end:
+      mean: 23180
+      sd: 3125
+      min: 18250
+      max: 31760
+  MESA AIR EXAM 5:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 0.0308
+    age_at_visit_start:
+      mean: 24690
+      sd: 3157
+      min: 19710
+      max: 32480
+    age_at_visit_end:
+      mean: 24690
+      sd: 3157
+      min: 19710
+      max: 32480
+  MESA AIR SPIROMETRY:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 0.03904
+    age_at_visit_start:
+      mean: 23330
+      sd: 3120
+      min: 18250
+      max: 32120
+    age_at_visit_end:
+      mean: 23330
+      sd: 3120
+      min: 18250
+      max: 32120
+  MESA ANCILLARY:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 1
+  MESA ANCILLARY FET:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 0.4635
+  MESA AORTIC CT EXAM 3:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 0.2893
+  MESA AORTIC CT EXAM 4:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 0.1369
+  MESA BNP:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 0.8689
+  MESA CLASSIC EXAM 1:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 1
+    age_at_visit_start:
+      mean: 22710
+      sd: 3738
+      min: 16060
+      max: 30660
+    age_at_visit_end:
+      mean: 22710
+      sd: 3738
+      min: 16060
+      max: 30660
+  MESA CLASSIC EXAM 2:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 1
+    age_at_visit_start:
+      mean: 23250
+      sd: 3686
+      min: 16790
+      max: 31760
+    age_at_visit_end:
+      mean: 23250
+      sd: 3686
+      min: 16790
+      max: 31760
+  MESA CLASSIC EXAM 3:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 1
+    age_at_visit_start:
+      mean: 23720
+      sd: 3646
+      min: 17160
+      max: 32120
+    age_at_visit_end:
+      mean: 23720
+      sd: 3646
+      min: 17160
+      max: 32120
+  MESA CLASSIC EXAM 4:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 1
+    age_at_visit_start:
+      mean: 24280
+      sd: 3627
+      min: 17880
+      max: 32480
+    age_at_visit_end:
+      mean: 24280
+      sd: 3627
+      min: 17880
+      max: 32480
+  MESA CLASSIC EXAM 5:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 1
+    age_at_visit_start:
+      mean: 25520
+      sd: 3452
+      min: 19340
+      max: 32480
+    age_at_visit_end:
+      mean: 25520
+      sd: 3452
+      min: 19340
+      max: 32480
+  MESA DIET EXAM 5:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 0.6637
+  MESA EPIGENOMICS:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 0.4355
+  MESA FAMILY:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 0.2514
+    age_at_visit_start:
+      mean: 21550
+      sd: 3430
+      min: 14240
+      max: 32480
+    age_at_visit_end:
+      mean: 21550
+      sd: 3430
+      min: 14240
+      max: 32480
+  MESA FAMILY SPIROMETRY:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 0.02504
+    age_at_visit_start:
+      mean: 20520
+      sd: 2992
+      min: 14960
+      max: 29200
+    age_at_visit_end:
+      mean: 20520
+      sd: 2992
+      min: 14960
+      max: 29200
+  MESA IL-10:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 0.4273
+  MESA INFLAMMATION:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 0.1403
+  MESA LUNG:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 0.02878
+  MESA LUNG CT:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 0.02878
+    age_at_visit_start:
+      mean: 22140
+      sd: 4030
+      min: 16420
+      max: 30660
+    age_at_visit_end:
+      mean: 22140
+      sd: 4030
+      min: 16420
+      max: 30660
+  MESA LUNG SPIROMETRY:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 0.6001
+    age_at_visit_start:
+      mean: 23980
+      sd: 3561
+      min: 17520
+      max: 32480
+    age_at_visit_end:
+      mean: 23980
+      sd: 3561
+      min: 17520
+      max: 32480
+  MESA STRESS:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 0.1478
+    age_at_visit_start:
+      mean: 23860
+      sd: 3541
+      min: 17520
+      max: 32480
+    age_at_visit_end:
+      mean: 23860
+      sd: 3541
+      min: 17520
+      max: 32480

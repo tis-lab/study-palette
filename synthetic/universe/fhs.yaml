@@ -6,10 +6,15 @@ Condition:
     - WORKING_DIAGNOSIS
     - PATIENT_SELF_REPORT
     condition_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
+      shares:
+        ABSENT: 0.6746
+        PRESENT: 0.1864
+        HISTORICAL: 0.139
     relationship_to_participant: ONESELF
+    participant_fraction: 0.2479
+    records_per_participant: 4.473
+    visits:
+      FHS ORIGINAL EXAM 19: 1
   HP:0001297:
     condition_provenance: PATIENT_SELF_REPORT
     condition_status:
@@ -22,13 +27,18 @@ Condition:
     - Laboratory Test
     condition_provenance: STUDY_RECORD
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        PRESENT: 0.7861
+        ABSENT: 0.2139
+        UNKNOWN: 0
     relationship_to_participant: ONESELF
+    participant_fraction: 0.07436
+    records_per_participant: 1.742
   HP:0001681:
     condition_provenance: PHYSICIAN_ADJUDICATION
     relationship_to_participant: ONESELF
+    participant_fraction: 1
+    records_per_participant: 1
   HP:0001712:
     associated_evidence:
     - Electrocardiogram
@@ -37,34 +47,74 @@ Condition:
     - STUDY_RECORD
     - PATIENT_SELF_REPORT
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9211
+        PRESENT: 0.0523
+        UNKNOWN: 0.02665
     relationship_to_participant: ONESELF
+    participant_fraction: 0.3621
+    records_per_participant: 42.7
+    visits:
+      FHS ORIGINAL EXAM 11: 0.1452
+      FHS ORIGINAL EXAM 14: 0.1213
+      FHS ORIGINAL EXAM 15: 0.0987
+      FHS ORIGINAL EXAM 21: 0.08495
+      FHS ORIGINAL EXAM 12: 0.07712
+      FHS ORIGINAL EXAM 13: 0.07402
+      FHS ORIGINAL EXAM 20: 0.06132
+      FHS ORIGINAL EXAM 16: 0.0548
+      FHS ORIGINAL EXAM 22: 0.04917
+      FHS ORIGINAL EXAM 23: 0.04232
+      FHS ORIGINAL EXAM 18: 0.04164
+      FHS ORIGINAL EXAM 24: 0.03292
+      FHS ORIGINAL EXAM 19: 0.03197
+      FHS ORIGINAL EXAM 25: 0.03041
+      FHS ORIGINAL EXAM 28: 0.01289
+      FHS ORIGINAL EXAM 26: 0.01235
+      FHS ORIGINAL EXAM 27: 0.008957
+      FHS ORIGINAL EXAM 29: 0.008859
+      FHS ORIGINAL EXAM 30: 0.005611
+      FHS ORIGINAL EXAM 31: 0.00379
+      FHS ORIGINAL EXAM 32: 0.001673
   HP:0001718:
     associated_evidence:
     - Medical History
     - Laboratory Test
     condition_provenance: STUDY_RECORD
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9339
+        PRESENT: 0.06605
+        UNKNOWN: 0
     relationship_to_participant: ONESELF
+    participant_fraction: 0.04811
+    records_per_participant: 1.793
   HP:0012393:
     condition_provenance: PATIENT_SELF_REPORT
     condition_status:
-    - ABSENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9141
+        HISTORICAL: 0.08587
+        UNKNOWN: 0
     relationship_to_participant: ONESELF
+    participant_fraction: 0.3326
+    records_per_participant: 1
   HP:0030828:
     condition_provenance: PATIENT_SELF_REPORT
     condition_status:
-    - ABSENT
-    - HISTORICAL
-    - PRESENT
+      shares:
+        ABSENT: 0.9061
+        PRESENT: 0.06963
+        HISTORICAL: 0.02432
     relationship_to_participant: ONESELF
+    participant_fraction: 0.1479
+    records_per_participant: 3.888
+    visits:
+      FHS ORIGINAL EXAM 16: 0.2572
+      FHS ORIGINAL EXAM 17: 0.2326
+      FHS ORIGINAL EXAM 18: 0.1962
+      FHS ORIGINAL EXAM 19: 0.1645
+      FHS ORIGINAL EXAM 20: 0.1495
   HP:0031664:
     condition_provenance: PATIENT_SELF_REPORT
     condition_status: PRESENT
@@ -74,66 +124,128 @@ Condition:
     - WORKING_DIAGNOSIS
     - PATIENT_SELF_REPORT
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9121
+        UNKNOWN: 0.04562
+        PRESENT: 0.04225
     relationship_to_participant: ONESELF
+    participant_fraction: 0.2487
+    records_per_participant: 4.99
+    visits:
+      FHS ORIGINAL EXAM 13: 0.4022
+      FHS ORIGINAL EXAM 14: 0.3676
+      FHS ORIGINAL EXAM 18: 0.2302
   MONDO:0002869:
     associated_evidence:
     - Electrocardiogram
     - Laboratory Test
     condition_provenance: STUDY_RECORD
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.8644
+        PRESENT: 0.1316
+        UNKNOWN: 0.004035
     relationship_to_participant: ONESELF
+    participant_fraction: 0.2427
+    records_per_participant: 1.218
   MONDO:0003672:
     associated_evidence: Electrocardiogram
     condition_provenance:
-    - STUDY_RECORD
-    - PATIENT_SELF_REPORT
-    - PATIENT_SELF_REPORT_DR_CONFIRMED
+      shares:
+        PATIENT_SELF_REPORT: 0.9943
+        PATIENT_SELF_REPORT_DR_CONFIRMED: 0.005699
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9947
+        UNKNOWN: 0.004873
+        PRESENT: 0.0004227
     relationship_to_participant: ONESELF
+    participant_fraction: 0.2675
+    records_per_participant: 9.966
+    visits:
+      FHS ORIGINAL EXAM 19: 0.1904
+      FHS ORIGINAL EXAM 20: 0.1707
+      FHS ORIGINAL EXAM 21: 0.1616
+      FHS ORIGINAL EXAM 22: 0.1406
+      FHS ORIGINAL EXAM 23: 0.1202
+      FHS ORIGINAL EXAM 26: 0.07052
+      FHS ORIGINAL EXAM 27: 0.05122
+      FHS ORIGINAL EXAM 28: 0.03706
+      FHS ORIGINAL EXAM 29: 0.02526
+      FHS ORIGINAL EXAM 30: 0.01638
+      FHS ORIGINAL EXAM 31: 0.01124
+      FHS ORIGINAL EXAM 32: 0.00472
   MONDO:0003767:
     condition_provenance: WORKING_DIAGNOSIS
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9873
+        UNKNOWN: 0.007609
+        PRESENT: 0.005073
     relationship_to_participant: ONESELF
+    participant_fraction: 0.1045
+    records_per_participant: 1
+    visits:
+      FHS ORIGINAL EXAM 11: 1
   MONDO:0003803:
     condition_provenance: WORKING_DIAGNOSIS
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9721
+        PRESENT: 0.01585
+        UNKNOWN: 0.01205
     relationship_to_participant: ONESELF
+    participant_fraction: 0.1045
+    records_per_participant: 1
+    visits:
+      FHS ORIGINAL EXAM 11: 1
   MONDO:0004784:
     condition_provenance: PATIENT_SELF_REPORT
     condition_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9636
+        PRESENT: 0.03637
     relationship_to_participant: ONESELF
+    participant_fraction: 0.2556
+    records_per_participant: 2.83
+    visits:
+      FHS ORIGINAL EXAM 17: 0.6092
+      FHS ORIGINAL EXAM 20: 0.3908
   MONDO:0004911:
     condition_provenance: PATIENT_SELF_REPORT
     condition_status: PRESENT
     relationship_to_participant: ONESELF
   MONDO:0004979:
     condition_provenance:
-    - WORKING_DIAGNOSIS
-    - PATIENT_SELF_REPORT
-    - PATIENT_SELF_REPORT_DR_CONFIRMED
+      shares:
+        PATIENT_SELF_REPORT: 0.8843
+        PATIENT_SELF_REPORT_DR_CONFIRMED: 0.1157
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
-    - HISTORICAL
+      shares:
+        ABSENT: 0.9294
+        PRESENT: 0.05153
+        HISTORICAL: 0.01583
+        UNKNOWN: 0.003285
     relationship_to_participant: ONESELF
+    participant_fraction: 0.3326
+    records_per_participant: 28.71
+    visits:
+      FHS ORIGINAL EXAM 20: 0.1805
+      FHS ORIGINAL EXAM 19: 0.133
+      FHS ORIGINAL EXAM 21: 0.1122
+      FHS ORIGINAL EXAM 22: 0.09829
+      FHS ORIGINAL EXAM 17: 0.09378
+      FHS ORIGINAL EXAM 23: 0.0842
+      FHS ORIGINAL EXAM 18: 0.07913
+      FHS ORIGINAL EXAM 25: 0.06188
+      FHS ORIGINAL EXAM 26: 0.05021
+      FHS ORIGINAL EXAM 27: 0.03803
+      FHS ORIGINAL EXAM 24: 0.03282
+      FHS ORIGINAL EXAM 28: 0.01399
+      FHS ORIGINAL EXAM 29: 0.009903
+      FHS ORIGINAL EXAM 30: 0.006277
+      FHS ORIGINAL EXAM 31: 0.004045
+      FHS ORIGINAL EXAM 32: 0.001674
   MONDO:0004981:
     associated_evidence: Electrocardiogram
     condition_provenance:
@@ -141,39 +253,69 @@ Condition:
     - PATIENT_SELF_REPORT
     - HEALTH_RECORD
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9771
+        PRESENT: 0.0224
+        UNKNOWN: 0.0005156
     relationship_to_participant: ONESELF
+    participant_fraction: 0.3298
+    records_per_participant: 12.86
+    visits:
+      FHS ORIGINAL EXAM 16: 0.175
+      FHS ORIGINAL EXAM 12: 0.1252
+      FHS ORIGINAL EXAM 13: 0.1201
+      FHS ORIGINAL EXAM 11: 0.1135
+      FHS ORIGINAL EXAM 14: 0.1097
+      FHS ORIGINAL EXAM 15: 0.09988
+      FHS ORIGINAL EXAM 17: 0.08047
+      FHS ORIGINAL EXAM 18: 0.06797
+      FHS ORIGINAL EXAM 19: 0.05671
+      FHS ORIGINAL EXAM 20: 0.05144
   MONDO:0004995:
     condition_provenance: PATIENT_SELF_REPORT
     condition_status:
-    - ABSENT
-    - HISTORICAL
+      shares:
+        ABSENT: 0.7168
+        HISTORICAL: 0.2832
     relationship_to_participant: ONESELF
+    participant_fraction: 1
+    records_per_participant: 1.33
   MONDO:0005002:
     condition_provenance:
-    - PATIENT_SELF_REPORT_DR_CONFIRMED
-    - PATIENT_SELF_REPORT
-    - HEALTH_RECORD
+      shares:
+        PATIENT_SELF_REPORT: 0.9893
+        PATIENT_SELF_REPORT_DR_CONFIRMED: 0.01068
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.978
+        PRESENT: 0.01431
+        UNKNOWN: 0.007721
     relationship_to_participant: ONESELF
+    participant_fraction: 0.265
+    records_per_participant: 3.984
+    visits:
+      FHS ORIGINAL EXAM 30: 0.8974
+      FHS ORIGINAL EXAM 31: 0.09615
+      FHS ORIGINAL EXAM 32: 0.00641
   MONDO:0005009:
     condition_provenance: PATIENT_SELF_REPORT
     condition_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.8743
+        PRESENT: 0.1257
     relationship_to_participant: ONESELF
+    participant_fraction: 1
+    records_per_participant: 1
   MONDO:0005010:
     condition_provenance: PATIENT_SELF_REPORT
     condition_status:
-    - UNKNOWN
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.7755
+        PRESENT: 0.2245
+        UNKNOWN: 0
     relationship_to_participant: ONESELF
+    participant_fraction: 1
+    records_per_participant: 1
   MONDO:0005015:
     associated_evidence: Medical History
     condition_provenance:
@@ -181,11 +323,29 @@ Condition:
     - STUDY_RECORD
     - PATIENT_SELF_REPORT_DR_CONFIRMED
     condition_status:
-    - UNKNOWN
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
+      shares:
+        ABSENT: 0.9318
+        HISTORICAL: 0.035
+        PRESENT: 0.03298
+        UNKNOWN: 0.0002081
     relationship_to_participant: ONESELF
+    participant_fraction: 0.3463
+    records_per_participant: 36.78
+    visits:
+      FHS ORIGINAL EXAM 13: 0.1464
+      FHS ORIGINAL EXAM 14: 0.1336
+      FHS ORIGINAL EXAM 15: 0.1262
+      FHS ORIGINAL EXAM 16: 0.1105
+      FHS ORIGINAL EXAM 17: 0.09832
+      FHS ORIGINAL EXAM 18: 0.07952
+      FHS ORIGINAL EXAM 19: 0.06907
+      FHS ORIGINAL EXAM 20: 0.06205
+      FHS ORIGINAL EXAM 21: 0.05291
+      FHS ORIGINAL EXAM 22: 0.04546
+      FHS ORIGINAL EXAM 23: 0.03896
+      FHS ORIGINAL EXAM 26: 0.01833
+      FHS ORIGINAL EXAM 27: 0.01097
+      FHS ORIGINAL EXAM 28: 0.00773
   MONDO:0005044:
     associated_evidence: Medical History
     condition_provenance:
@@ -194,10 +354,17 @@ Condition:
     - STUDY_RECORD
     - PATIENT_SELF_REPORT
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.7234
+        PRESENT: 0.2619
+        UNKNOWN: 0.01473
     relationship_to_participant: ONESELF
+    participant_fraction: 0.3363
+    records_per_participant: 7.426
+    visits:
+      FHS ORIGINAL EXAM 14: 0.4655
+      FHS ORIGINAL EXAM 18: 0.2913
+      FHS ORIGINAL EXAM 19: 0.2432
   MONDO:0005068:
     associated_evidence:
     - Electrocardiogram
@@ -208,10 +375,23 @@ Condition:
     - PATIENT_SELF_REPORT_DR_CONFIRMED
     - HEALTH_RECORD
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9723
+        PRESENT: 0.01743
+        UNKNOWN: 0.01024
     relationship_to_participant: ONESELF
+    participant_fraction: 0.3366
+    records_per_participant: 14.84
+    visits:
+      FHS ORIGINAL EXAM 12: 0.1883
+      FHS ORIGINAL EXAM 13: 0.1807
+      FHS ORIGINAL EXAM 11: 0.1707
+      FHS ORIGINAL EXAM 14: 0.1648
+      FHS ORIGINAL EXAM 15: 0.1499
+      FHS ORIGINAL EXAM 16: 0.1339
+      FHS ORIGINAL EXAM 30: 0.00847
+      FHS ORIGINAL EXAM 32: 0.002343
+      FHS ORIGINAL EXAM 31: 0.0009011
   MONDO:0005098:
     associated_evidence: Medical History
     condition_provenance:
@@ -221,13 +401,21 @@ Condition:
     - PATIENT_SELF_REPORT_DR_CONFIRMED
     - STUDY_RECORD
     condition_status:
-    - UNKNOWN
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9113
+        PRESENT: 0.08225
+        UNKNOWN: 0.006468
     relationship_to_participant:
     - NATURAL_FATHER
     - NATURAL_MOTHER
     - ONESELF
+    participant_fraction: 1
+    records_per_participant: 3.207
+    visits:
+      FHS ORIGINAL EXAM 24: 0.4026
+      FHS ORIGINAL EXAM 30: 0.3221
+      FHS ORIGINAL EXAM 31: 0.1937
+      FHS ORIGINAL EXAM 32: 0.08168
   MONDO:0005099:
     condition_provenance: PATIENT_SELF_REPORT
     condition_status:
@@ -239,10 +427,22 @@ Condition:
     - PATIENT_SELF_REPORT
     - HEALTH_RECORD
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9327
+        UNKNOWN: 0.05772
+        PRESENT: 0.009556
     relationship_to_participant: ONESELF
+    participant_fraction: 0.2675
+    records_per_participant: 5.185
+    visits:
+      FHS ORIGINAL EXAM 25: 0.2781
+      FHS ORIGINAL EXAM 26: 0.2246
+      FHS ORIGINAL EXAM 27: 0.1703
+      FHS ORIGINAL EXAM 28: 0.1252
+      FHS ORIGINAL EXAM 29: 0.0891
+      FHS ORIGINAL EXAM 30: 0.05843
+      FHS ORIGINAL EXAM 31: 0.03771
+      FHS ORIGINAL EXAM 32: 0.01658
   MONDO:0005264:
     condition_provenance: PATIENT_SELF_REPORT
     condition_status:
@@ -254,27 +454,52 @@ Condition:
     - PATIENT_SELF_REPORT
     - WORKING_DIAGNOSIS
     condition_status:
-    - PRESENT
-    - ABSENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9662
+        PRESENT: 0.02574
+        UNKNOWN: 0.008028
     relationship_to_participant: ONESELF
+    participant_fraction: 0.2668
+    records_per_participant: 17.08
+    visits:
+      FHS ORIGINAL EXAM 12: 0.1263
+      FHS ORIGINAL EXAM 13: 0.1212
+      FHS ORIGINAL EXAM 14: 0.1106
+      FHS ORIGINAL EXAM 15: 0.101
+      FHS ORIGINAL EXAM 16: 0.08993
+      FHS ORIGINAL EXAM 17: 0.08152
+      FHS ORIGINAL EXAM 18: 0.06932
+      FHS ORIGINAL EXAM 11: 0.06344
+      FHS ORIGINAL EXAM 19: 0.05756
+      FHS ORIGINAL EXAM 20: 0.05229
+      FHS ORIGINAL EXAM 21: 0.04867
+      FHS ORIGINAL EXAM 22: 0.04259
+      FHS ORIGINAL EXAM 23: 0.03563
   MONDO:0005279:
     associated_evidence: Final Diagnostic Summary
     condition_provenance:
     - PATIENT_SELF_REPORT
     - STUDY_RECORD
     condition_status:
-    - ABSENT
-    - UNKNOWN
-    - PRESENT
+      shares:
+        ABSENT: 0.9787
+        PRESENT: 0.01855
+        UNKNOWN: 0.002766
     relationship_to_participant: ONESELF
+    participant_fraction: 0.2673
+    records_per_participant: 2.152
+    visits:
+      FHS ORIGINAL EXAM 28: 1
   MONDO:0005294:
     condition_provenance: WORKING_DIAGNOSIS
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9853
+        PRESENT: 0.01036
+        UNKNOWN: 0.004372
     relationship_to_participant: ONESELF
+    participant_fraction: 0.2669
+    records_per_participant: 2.158
   MONDO:0005399:
     associated_evidence:
     - Venogram
@@ -287,58 +512,106 @@ Condition:
     - WORKING_DIAGNOSIS
     - STUDY_RECORD
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9605
+        PRESENT: 0.03778
+        UNKNOWN: 0.001713
     relationship_to_participant: ONESELF
+    participant_fraction: 0.2675
+    records_per_participant: 5.207
+    visits:
+      FHS ORIGINAL EXAM 26: 0.5866
+      FHS ORIGINAL EXAM 27: 0.2391
+      FHS ORIGINAL EXAM 28: 0.1743
   MONDO:0005453:
     condition_provenance:
     - PATIENT_SELF_REPORT
     - WORKING_DIAGNOSIS
     condition_status:
-    - PRESENT
-    - ABSENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9964
+        PRESENT: 0.001949
+        UNKNOWN: 0.00167
     relationship_to_participant: ONESELF
+    participant_fraction: 0.246
+    records_per_participant: 1.936
   MONDO:0005492:
     condition_provenance: PATIENT_SELF_REPORT
     condition_status:
-    - ABSENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9425
+        HISTORICAL: 0.05754
+        UNKNOWN: 0
     relationship_to_participant: ONESELF
+    participant_fraction: 0.3075
+    records_per_participant: 1
   MONDO:0005648:
     associated_evidence:
     - Medical History
     - Laboratory Test
     condition_provenance: STUDY_RECORD
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.6133
+        PRESENT: 0.3867
+        UNKNOWN: 0
     relationship_to_participant: ONESELF
+    participant_fraction: 0.05315
+    records_per_participant: 1.925
   MONDO:0006652:
     associated_evidence: Electrocardiogram
     condition_provenance:
-    - STUDY_RECORD
-    - PATIENT_SELF_REPORT
-    - PATIENT_SELF_REPORT_DR_CONFIRMED
+      shares:
+        PATIENT_SELF_REPORT: 0.9943
+        PATIENT_SELF_REPORT_DR_CONFIRMED: 0.005699
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9752
+        UNKNOWN: 0.01561
+        PRESENT: 0.009222
     relationship_to_participant: ONESELF
+    participant_fraction: 0.2675
+    records_per_participant: 9.969
+    visits:
+      FHS ORIGINAL EXAM 19: 0.1908
+      FHS ORIGINAL EXAM 20: 0.1711
+      FHS ORIGINAL EXAM 21: 0.1608
+      FHS ORIGINAL EXAM 22: 0.1403
+      FHS ORIGINAL EXAM 23: 0.1202
+      FHS ORIGINAL EXAM 26: 0.0705
+      FHS ORIGINAL EXAM 27: 0.05135
+      FHS ORIGINAL EXAM 28: 0.03733
+      FHS ORIGINAL EXAM 29: 0.0254
+      FHS ORIGINAL EXAM 30: 0.01624
+      FHS ORIGINAL EXAM 31: 0.01124
+      FHS ORIGINAL EXAM 32: 0.004718
   MONDO:0006803:
     associated_evidence: Electrocardiogram
     condition_provenance:
-    - STUDY_RECORD
-    - PATIENT_SELF_REPORT
-    - PATIENT_SELF_REPORT_DR_CONFIRMED
+      shares:
+        PATIENT_SELF_REPORT: 0.9943
+        PATIENT_SELF_REPORT_DR_CONFIRMED: 0.005699
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9625
+        UNKNOWN: 0.02374
+        PRESENT: 0.01376
     relationship_to_participant: ONESELF
+    participant_fraction: 0.2675
+    records_per_participant: 9.977
+    visits:
+      FHS ORIGINAL EXAM 19: 0.19
+      FHS ORIGINAL EXAM 20: 0.1702
+      FHS ORIGINAL EXAM 21: 0.1612
+      FHS ORIGINAL EXAM 22: 0.1405
+      FHS ORIGINAL EXAM 23: 0.12
+      FHS ORIGINAL EXAM 26: 0.07117
+      FHS ORIGINAL EXAM 27: 0.05123
+      FHS ORIGINAL EXAM 28: 0.03752
+      FHS ORIGINAL EXAM 29: 0.02575
+      FHS ORIGINAL EXAM 30: 0.01648
+      FHS ORIGINAL EXAM 31: 0.01122
+      FHS ORIGINAL EXAM 32: 0.004708
   MONDO:0006809:
     condition_provenance: PATIENT_SELF_REPORT
     condition_status:
@@ -350,11 +623,28 @@ Condition:
     - PATIENT_SELF_REPORT
     - WORKING_DIAGNOSIS
     condition_status:
-    - PRESENT
-    - ABSENT
-    - UNKNOWN
-    - HISTORICAL
+      shares:
+        ABSENT: 0.986
+        UNKNOWN: 0.006993
+        PRESENT: 0.006766
+        HISTORICAL: 0.0002837
     relationship_to_participant: ONESELF
+    participant_fraction: 0.2669
+    records_per_participant: 17.51
+    visits:
+      FHS ORIGINAL EXAM 11: 0.1195
+      FHS ORIGINAL EXAM 12: 0.119
+      FHS ORIGINAL EXAM 13: 0.1139
+      FHS ORIGINAL EXAM 14: 0.104
+      FHS ORIGINAL EXAM 15: 0.09499
+      FHS ORIGINAL EXAM 16: 0.08467
+      FHS ORIGINAL EXAM 17: 0.07671
+      FHS ORIGINAL EXAM 18: 0.06454
+      FHS ORIGINAL EXAM 19: 0.05373
+      FHS ORIGINAL EXAM 20: 0.04914
+      FHS ORIGINAL EXAM 21: 0.04573
+      FHS ORIGINAL EXAM 22: 0.04008
+      FHS ORIGINAL EXAM 23: 0.03405
   MONDO:0011057:
     condition_provenance: PATIENT_SELF_REPORT
     condition_status:
@@ -366,14 +656,28 @@ Condition:
     - STUDY_RECORD
     - WORKING_DIAGNOSIS
     condition_severity:
-    - OMOP:4116992
-    - OMOP:4285732
-    - OMOP:4087703
+      shares:
+        OMOP:4116992: 0.5014
+        OMOP:4285732: 0.3811
+        OMOP:4087703: 0.1175
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.6209
+        PRESENT: 0.355
+        UNKNOWN: 0.0241
     relationship_to_participant: ONESELF
+    participant_fraction: 0.248
+    records_per_participant: 8.626
+    visits:
+      FHS ORIGINAL EXAM 11: 0.1474
+      FHS ORIGINAL EXAM 12: 0.1421
+      FHS ORIGINAL EXAM 13: 0.1365
+      FHS ORIGINAL EXAM 14: 0.1246
+      FHS ORIGINAL EXAM 15: 0.1137
+      FHS ORIGINAL EXAM 16: 0.1013
+      FHS ORIGINAL EXAM 17: 0.09182
+      FHS ORIGINAL EXAM 18: 0.07767
+      FHS ORIGINAL EXAM 19: 0.06484
   MONDO:0013792:
     condition_provenance: PATIENT_SELF_REPORT
     condition_status:
@@ -383,241 +687,571 @@ Condition:
   MONDO:0024355:
     condition_provenance: PATIENT_SELF_REPORT
     condition_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9527
+        PRESENT: 0.04729
     relationship_to_participant: ONESELF
+    participant_fraction: 0.2556
+    records_per_participant: 1.859
+    visits:
+      FHS ORIGINAL EXAM 17: 0.609
+      FHS ORIGINAL EXAM 20: 0.391
   MONDO:0042981:
     associated_evidence:
     - Medical History
     - Laboratory Test
     condition_provenance: STUDY_RECORD
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.7385
+        PRESENT: 0.2615
+        UNKNOWN: 0
     relationship_to_participant: ONESELF
+    participant_fraction: 0.05574
+    records_per_participant: 1.887
   MONDO:0850282:
     condition_provenance: PATIENT_SELF_REPORT
     condition_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9567
+        PRESENT: 0.04335
     relationship_to_participant: ONESELF
+    participant_fraction: 0.2562
+    records_per_participant: 2.829
+    visits:
+      FHS ORIGINAL EXAM 17: 0.6089
+      FHS ORIGINAL EXAM 20: 0.3911
+Demography:
+  Demography:
+    ethnicity:
+      shares:
+        OMOP:38003564: 0.9755
+        OMOP:38003563: 0.02455
+    race:
+      shares:
+        OMOP:8527: 0.956
+        OMOP:8516: 0.01699
+        OMOP:8515: 0.01403
+        OMOP:45880900: 0.009132
+        OMOP:45877986: 0.003828
+    sex:
+      shares:
+        OMOP:8532: 0.5349
+        OMOP:8507: 0.4651
+    participant_fraction: 1
+    records_per_participant: 5.99
 DrugExposure:
   ATC:A10:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
+      shares:
+        ABSENT: 0.9435
+        PRESENT: 0.05547
+        HISTORICAL: 0.001041
+    participant_fraction: 0.2673
+    records_per_participant: 2.619
+    visits:
+      FHS ORIGINAL EXAM 32: 1
   ATC:C01A:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - UNKNOWN
-    - PRESENT
-    - HISTORICAL
-    - ABSENT
+      shares:
+        ABSENT: 0.8846
+        PRESENT: 0.1105
+        HISTORICAL: 0.004854
+        UNKNOWN: 0
+    participant_fraction: 0.07005
+    records_per_participant: 2.534
+    visits:
+      FHS ORIGINAL EXAM 22: 0.3947
+      FHS ORIGINAL EXAM 23: 0.3398
+      FHS ORIGINAL EXAM 24: 0.2655
   ATC:C01B:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - HISTORICAL
-    - ABSENT
-    - UNKNOWN
-    - PRESENT
+      shares:
+        ABSENT: 0.9783
+        PRESENT: 0.01985
+        HISTORICAL: 0.00189
+        UNKNOWN: 0
+    participant_fraction: 0.07012
+    records_per_participant: 1
+    visits:
+      FHS ORIGINAL EXAM 22: 1
   ATC:C01D:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9796
+        PRESENT: 0.02043
+    participant_fraction: 0.06448
+    records_per_participant: 1.811
   ATC:C02:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.8334
+        PRESENT: 0.1645
+        HISTORICAL: 0.001785
+        UNKNOWN: 0.0003207
+    participant_fraction: 0.3624
+    records_per_participant: 14.11
+    visits:
+      FHS ORIGINAL EXAM 22: 0.1228
+      FHS ORIGINAL EXAM 17: 0.1196
+      FHS ORIGINAL EXAM 23: 0.1072
+      FHS ORIGINAL EXAM 18: 0.1012
+      FHS ORIGINAL EXAM 19: 0.08449
+      FHS ORIGINAL EXAM 24: 0.08384
+      FHS ORIGINAL EXAM 25: 0.07854
+      FHS ORIGINAL EXAM 20: 0.07612
+      FHS ORIGINAL EXAM 21: 0.07117
+      FHS ORIGINAL EXAM 26: 0.06344
+      FHS ORIGINAL EXAM 27: 0.04658
+      FHS ORIGINAL EXAM 28: 0.01722
+      FHS ORIGINAL EXAM 29: 0.01238
+      FHS ORIGINAL EXAM 30: 0.008255
+      FHS ORIGINAL EXAM 31: 0.005248
+      FHS ORIGINAL EXAM 32: 0.001887
   ATC:C02L:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9994
+        PRESENT: 0.0005675
+    participant_fraction: 0.06448
+    records_per_participant: 1.811
   ATC:C03:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.8964
+        PRESENT: 0.09608
+        HISTORICAL: 0.007123
+        UNKNOWN: 0.000439
+    participant_fraction: 0.3283
+    records_per_participant: 14.25
+    visits:
+      FHS ORIGINAL EXAM 14: 0.2024
+      FHS ORIGINAL EXAM 15: 0.1851
+      FHS ORIGINAL EXAM 16: 0.165
+      FHS ORIGINAL EXAM 12: 0.1152
+      FHS ORIGINAL EXAM 13: 0.1106
+      FHS ORIGINAL EXAM 11: 0.08321
+      FHS ORIGINAL EXAM 17: 0.07501
+      FHS ORIGINAL EXAM 18: 0.06347
   ATC:C04:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9901
+        PRESENT: 0.009236
+        HISTORICAL: 0.0005396
+        UNKNOWN: 9.522e-05
+    participant_fraction: 0.2576
+    records_per_participant: 8.105
+    visits:
+      FHS ORIGINAL EXAM 17: 0.1693
+      FHS ORIGINAL EXAM 18: 0.1434
+      FHS ORIGINAL EXAM 19: 0.1197
+      FHS ORIGINAL EXAM 20: 0.1079
+      FHS ORIGINAL EXAM 21: 0.1009
+      FHS ORIGINAL EXAM 22: 0.0882
+      FHS ORIGINAL EXAM 23: 0.07592
+      FHS ORIGINAL EXAM 24: 0.05947
+      FHS ORIGINAL EXAM 25: 0.05588
+      FHS ORIGINAL EXAM 26: 0.04518
+      FHS ORIGINAL EXAM 27: 0.03416
   ATC:C07A:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
-    - HISTORICAL
+      shares:
+        ABSENT: 0.8356
+        PRESENT: 0.1526
+        HISTORICAL: 0.006772
+        UNKNOWN: 0.005024
+    participant_fraction: 0.2578
+    records_per_participant: 8.085
+    visits:
+      FHS ORIGINAL EXAM 17: 0.1976
+      FHS ORIGINAL EXAM 19: 0.1397
+      FHS ORIGINAL EXAM 20: 0.1265
+      FHS ORIGINAL EXAM 21: 0.1179
+      FHS ORIGINAL EXAM 22: 0.1029
+      FHS ORIGINAL EXAM 23: 0.08858
+      FHS ORIGINAL EXAM 24: 0.06938
+      FHS ORIGINAL EXAM 25: 0.0649
+      FHS ORIGINAL EXAM 26: 0.05272
+      FHS ORIGINAL EXAM 27: 0.03976
   ATC:C08:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
-    - HISTORICAL
+      shares:
+        ABSENT: 0.9047
+        PRESENT: 0.09138
+        HISTORICAL: 0.003727
+        UNKNOWN: 0.0001553
+    participant_fraction: 0.2577
+    records_per_participant: 8.281
+    visits:
+      FHS ORIGINAL EXAM 17: 0.16
+      FHS ORIGINAL EXAM 18: 0.1355
+      FHS ORIGINAL EXAM 19: 0.1131
+      FHS ORIGINAL EXAM 24: 0.1109
+      FHS ORIGINAL EXAM 20: 0.1025
+      FHS ORIGINAL EXAM 21: 0.09546
+      FHS ORIGINAL EXAM 22: 0.0833
+      FHS ORIGINAL EXAM 23: 0.07177
+      FHS ORIGINAL EXAM 25: 0.05251
+      FHS ORIGINAL EXAM 26: 0.04272
+      FHS ORIGINAL EXAM 27: 0.03221
   ATC:C09A:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
-    - HISTORICAL
+      shares:
+        ABSENT: 0.7498
+        PRESENT: 0.2028
+        UNKNOWN: 0.04682
+        HISTORICAL: 0.0006202
+    participant_fraction: 0.07131
+    records_per_participant: 2.997
   ATC:C09BA:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9898
+        PRESENT: 0.01022
+    participant_fraction: 0.06448
+    records_per_participant: 1.811
   ATC:C09C:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9374
+        PRESENT: 0.03918
+        UNKNOWN: 0.02282
+        HISTORICAL: 0.0006004
+    participant_fraction: 0.2294
+    records_per_participant: 1.924
+    visits:
+      FHS ORIGINAL EXAM 26: 0.569
+      FHS ORIGINAL EXAM 27: 0.431
   ATC:C09DA:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9924
+        PRESENT: 0.007605
+    participant_fraction: 0.05229
+    records_per_participant: 1
   ATC:C10A:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9783
+        PRESENT: 0.0185
+        HISTORICAL: 0.002343
+        UNKNOWN: 0.000828
+    participant_fraction: 0.3284
+    records_per_participant: 12.92
+    visits:
+      FHS ORIGINAL EXAM 12: 0.1267
+      FHS ORIGINAL EXAM 13: 0.1218
+      FHS ORIGINAL EXAM 11: 0.1154
+      FHS ORIGINAL EXAM 14: 0.1111
+      FHS ORIGINAL EXAM 15: 0.1014
+      FHS ORIGINAL EXAM 16: 0.09043
+      FHS ORIGINAL EXAM 19: 0.05798
+      FHS ORIGINAL EXAM 20: 0.05256
+      FHS ORIGINAL EXAM 21: 0.04896
+      FHS ORIGINAL EXAM 22: 0.04273
+      FHS ORIGINAL EXAM 23: 0.03686
+      FHS ORIGINAL EXAM 24: 0.02885
+      FHS ORIGINAL EXAM 25: 0.02699
+      FHS ORIGINAL EXAM 26: 0.02189
+      FHS ORIGINAL EXAM 27: 0.01647
   ATC:C10AA:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.8501
+        PRESENT: 0.1341
+        UNKNOWN: 0.01166
+        HISTORICAL: 0.004192
+    participant_fraction: 0.2296
+    records_per_participant: 3.786
+    visits:
+      FHS ORIGINAL EXAM 22: 0.2463
+      FHS ORIGINAL EXAM 23: 0.2119
+      FHS ORIGINAL EXAM 24: 0.1658
+      FHS ORIGINAL EXAM 25: 0.1553
+      FHS ORIGINAL EXAM 26: 0.1258
+      FHS ORIGINAL EXAM 27: 0.09488
   ATC:C10AB:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9816
+        PRESENT: 0.01745
+        HISTORICAL: 0.0009692
+        UNKNOWN: 0
+    participant_fraction: 0.2438
+    records_per_participant: 4.488
+    visits:
+      FHS ORIGINAL EXAM 22: 0.2463
+      FHS ORIGINAL EXAM 23: 0.2119
+      FHS ORIGINAL EXAM 24: 0.1658
+      FHS ORIGINAL EXAM 25: 0.1553
+      FHS ORIGINAL EXAM 26: 0.1258
+      FHS ORIGINAL EXAM 27: 0.09488
   ATC:M04:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - HISTORICAL
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9612
+        PRESENT: 0.03875
+        HISTORICAL: 0
+        UNKNOWN: 0
+    participant_fraction: 0.07012
+    records_per_participant: 1
+    visits:
+      FHS ORIGINAL EXAM 22: 1
   MeSH:D007328:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9859
+        PRESENT: 0.01379
+        HISTORICAL: 0.0002818
+        UNKNOWN: 0
+    participant_fraction: 0.2575
+    records_per_participant: 12.79
+    visits:
+      FHS ORIGINAL EXAM 12: 0.1223
+      FHS ORIGINAL EXAM 13: 0.1175
+      FHS ORIGINAL EXAM 14: 0.1072
+      FHS ORIGINAL EXAM 15: 0.09792
+      FHS ORIGINAL EXAM 16: 0.08726
+      FHS ORIGINAL EXAM 17: 0.07918
+      FHS ORIGINAL EXAM 18: 0.06703
+      FHS ORIGINAL EXAM 19: 0.05595
+      FHS ORIGINAL EXAM 20: 0.05071
+      FHS ORIGINAL EXAM 21: 0.04724
+      FHS ORIGINAL EXAM 22: 0.04134
+      FHS ORIGINAL EXAM 23: 0.03553
+      FHS ORIGINAL EXAM 24: 0.02784
+      FHS ORIGINAL EXAM 25: 0.026
+      FHS ORIGINAL EXAM 26: 0.02112
+      FHS ORIGINAL EXAM 27: 0.01593
   MeSH:D013974:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - UNKNOWN
-    - PRESENT
-    - HISTORICAL
-    - ABSENT
+      shares:
+        ABSENT: 0.9021
+        PRESENT: 0.09601
+        UNKNOWN: 0.001901
+        HISTORICAL: 0
+    participant_fraction: 0.06972
+    records_per_participant: 1
+    visits:
+      FHS ORIGINAL EXAM 22: 1
   NDFRT:N0000175415:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - PRESENT
-    - UNKNOWN
-    - ABSENT
-    - HISTORICAL
+      shares:
+        ABSENT: 0.9272
+        PRESENT: 0.06903
+        HISTORICAL: 0.003731
+        UNKNOWN: 0
+    participant_fraction: 0.07012
+    records_per_participant: 2.533
+    visits:
+      FHS ORIGINAL EXAM 22: 0.3948
+      FHS ORIGINAL EXAM 23: 0.3396
+      FHS ORIGINAL EXAM 24: 0.2657
   NDFRT:N0000175418:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.966
+        PRESENT: 0.03239
+        HISTORICAL: 0.001454
+        UNKNOWN: 0.0001653
+    participant_fraction: 0.2578
+    records_per_participant: 7.777
+    visits:
+      FHS ORIGINAL EXAM 17: 0.1792
+      FHS ORIGINAL EXAM 18: 0.1519
+      FHS ORIGINAL EXAM 19: 0.1267
+      FHS ORIGINAL EXAM 20: 0.1146
+      FHS ORIGINAL EXAM 21: 0.1069
+      FHS ORIGINAL EXAM 22: 0.09334
+      FHS ORIGINAL EXAM 23: 0.08042
+      FHS ORIGINAL EXAM 24: 0.06299
+      FHS ORIGINAL EXAM 26: 0.04786
+      FHS ORIGINAL EXAM 27: 0.0361
   NDFRT:N0000175419:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.8995
+        PRESENT: 0.09523
+        HISTORICAL: 0.004798
+        UNKNOWN: 0.0004435
+    participant_fraction: 0.2577
+    records_per_participant: 6.378
+    visits:
+      FHS ORIGINAL EXAM 19: 0.174
+      FHS ORIGINAL EXAM 20: 0.1574
+      FHS ORIGINAL EXAM 21: 0.147
+      FHS ORIGINAL EXAM 22: 0.1282
+      FHS ORIGINAL EXAM 23: 0.1104
+      FHS ORIGINAL EXAM 24: 0.08647
+      FHS ORIGINAL EXAM 25: 0.08125
+      FHS ORIGINAL EXAM 26: 0.0657
+      FHS ORIGINAL EXAM 27: 0.04955
   NDFRT:N0000175553:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9708
+        PRESENT: 0.02781
+        HISTORICAL: 0.001261
+        UNKNOWN: 7.879e-05
+    participant_fraction: 0.2294
+    records_per_participant: 3.666
+    visits:
+      FHS ORIGINAL EXAM 21: 0.2113
+      FHS ORIGINAL EXAM 22: 0.1939
+      FHS ORIGINAL EXAM 23: 0.1669
+      FHS ORIGINAL EXAM 24: 0.1307
+      FHS ORIGINAL EXAM 25: 0.1228
+      FHS ORIGINAL EXAM 26: 0.09934
+      FHS ORIGINAL EXAM 27: 0.07492
   NDFRT:N0000175554:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9943
+        PRESENT: 0.005593
+        HISTORICAL: 7.878e-05
+        UNKNOWN: 0
+    participant_fraction: 0.2294
+    records_per_participant: 3.667
+    visits:
+      FHS ORIGINAL EXAM 21: 0.2116
+      FHS ORIGINAL EXAM 22: 0.1938
+      FHS ORIGINAL EXAM 23: 0.1668
+      FHS ORIGINAL EXAM 24: 0.1307
+      FHS ORIGINAL EXAM 25: 0.1228
+      FHS ORIGINAL EXAM 26: 0.09928
+      FHS ORIGINAL EXAM 27: 0.07506
   NDFRT:N0000175557:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9728
+        PRESENT: 0.02559
+        HISTORICAL: 0.001515
+        UNKNOWN: 5.223e-05
+    participant_fraction: 0.2578
+    records_per_participant: 4.922
+    visits:
+      FHS ORIGINAL EXAM 19: 0.3363
+      FHS ORIGINAL EXAM 21: 0.2837
+      FHS ORIGINAL EXAM 25: 0.1571
+      FHS ORIGINAL EXAM 26: 0.1271
+      FHS ORIGINAL EXAM 27: 0.09582
   NDFRT:N0000175562:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.8999
+        PRESENT: 0.09621
+        HISTORICAL: 0.003739
+        UNKNOWN: 0.000176
+    participant_fraction: 0.2577
+    records_per_participant: 5.846
+    visits:
+      FHS ORIGINAL EXAM 19: 0.1741
+      FHS ORIGINAL EXAM 20: 0.1572
+      FHS ORIGINAL EXAM 21: 0.1469
+      FHS ORIGINAL EXAM 22: 0.1283
+      FHS ORIGINAL EXAM 23: 0.1104
+      FHS ORIGINAL EXAM 24: 0.08649
+      FHS ORIGINAL EXAM 25: 0.08127
+      FHS ORIGINAL EXAM 26: 0.06572
+      FHS ORIGINAL EXAM 27: 0.04968
   NDFRT:N0000175594:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9911
+        PRESENT: 0.007954
+        HISTORICAL: 0.0009155
+        UNKNOWN: 0
+    participant_fraction: 0.2438
+    records_per_participant: 4.751
+    visits:
+      FHS ORIGINAL EXAM 22: 0.2454
+      FHS ORIGINAL EXAM 23: 0.2121
+      FHS ORIGINAL EXAM 24: 0.166
+      FHS ORIGINAL EXAM 25: 0.1555
+      FHS ORIGINAL EXAM 26: 0.126
+      FHS ORIGINAL EXAM 27: 0.09499
   NDFRT:N0000175690:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - HISTORICAL
-    - UNKNOWN
-    - PRESENT
+      shares:
+        ABSENT: 0.9764
+        PRESENT: 0.0189
+        HISTORICAL: 0.003781
+        UNKNOWN: 0.0009452
+    participant_fraction: 0.07012
+    records_per_participant: 1
+    visits:
+      FHS ORIGINAL EXAM 22: 1
   NDFRT:N0000175980:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - HISTORICAL
-    - UNKNOWN
-    - PRESENT
+      shares:
+        ABSENT: 0.9461
+        PRESENT: 0.04915
+        HISTORICAL: 0.004726
+        UNKNOWN: 0
+    participant_fraction: 0.07012
+    records_per_participant: 1
+    visits:
+      FHS ORIGINAL EXAM 22: 1
   NDFRT:N0000180292:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9955
+        PRESENT: 0.003604
+        HISTORICAL: 0.0008581
+        UNKNOWN: 0
+    participant_fraction: 0.2438
+    records_per_participant: 4.753
+    visits:
+      FHS ORIGINAL EXAM 22: 0.2463
+      FHS ORIGINAL EXAM 23: 0.2119
+      FHS ORIGINAL EXAM 24: 0.1658
+      FHS ORIGINAL EXAM 25: 0.1553
+      FHS ORIGINAL EXAM 26: 0.1258
+      FHS ORIGINAL EXAM 27: 0.09488
   RxCUI:10572:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - HISTORICAL
-    - ABSENT
-    - UNKNOWN
-    - PRESENT
+      shares:
+        ABSENT: 0.9792
+        PRESENT: 0.01983
+        UNKNOWN: 0.0009443
+        HISTORICAL: 0
+    participant_fraction: 0.07018
+    records_per_participant: 1
+    visits:
+      FHS ORIGINAL EXAM 22: 1
   RxCUI:10600:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
@@ -628,10 +1262,11 @@ DrugExposure:
   RxCUI:11170:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9899
+        PRESENT: 0.01014
+    participant_fraction: 0.05229
+    records_per_participant: 2
   RxCUI:1202:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
@@ -663,10 +1298,11 @@ DrugExposure:
   RxCUI:17767:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9569
+        PRESENT: 0.04309
+    participant_fraction: 0.05229
+    records_per_participant: 1
   RxCUI:1998:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
@@ -686,31 +1322,56 @@ DrugExposure:
   RxCUI:2404:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9996
+        PRESENT: 0.0002088
+        HISTORICAL: 0.0002088
+        UNKNOWN: 0
+    participant_fraction: 0.2292
+    records_per_participant: 1.385
+    visits:
+      FHS ORIGINAL EXAM 26: 0.5725
+      FHS ORIGINAL EXAM 27: 0.4275
   RxCUI:25789:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9978
+        PRESENT: 0.00216
+        HISTORICAL: 0
+        UNKNOWN: 0
+    participant_fraction: 0.03453
+    records_per_participant: 1.777
+    visits:
+      FHS ORIGINAL EXAM 26: 0.5626
+      FHS ORIGINAL EXAM 27: 0.4374
   RxCUI:2599:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9921
+        PRESENT: 0.007443
+        HISTORICAL: 0.0003544
+        UNKNOWN: 7.088e-05
+    participant_fraction: 0.2575
+    records_per_participant: 3.63
+    visits:
+      FHS ORIGINAL EXAM 17: 0.3133
+      FHS ORIGINAL EXAM 18: 0.2652
+      FHS ORIGINAL EXAM 19: 0.2215
+      FHS ORIGINAL EXAM 20: 0.2
   RxCUI:2683:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - UNKNOWN
-    - PRESENT
-    - HISTORICAL
-    - ABSENT
+      shares:
+        ABSENT: 0.9934
+        PRESENT: 0.00661
+        UNKNOWN: 0
+        HISTORICAL: 0
+    participant_fraction: 0.07018
+    records_per_participant: 1
+    visits:
+      FHS ORIGINAL EXAM 22: 1
   RxCUI:33910:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
@@ -721,17 +1382,23 @@ DrugExposure:
   RxCUI:3443:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9867
+        PRESENT: 0.01331
+    participant_fraction: 0.05229
+    records_per_participant: 2
   RxCUI:4100:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - UNKNOWN
-    - PRESENT
-    - HISTORICAL
-    - ABSENT
+      shares:
+        ABSENT: 0.965
+        PRESENT: 0.03122
+        HISTORICAL: 0.003784
+        UNKNOWN: 0
+    participant_fraction: 0.07005
+    records_per_participant: 1
+    visits:
+      FHS ORIGINAL EXAM 22: 1
   RxCUI:4316:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
@@ -742,30 +1409,52 @@ DrugExposure:
   RxCUI:4815:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9666
+        PRESENT: 0.03171
+        HISTORICAL: 0.001669
+        UNKNOWN: 0
+    participant_fraction: 0.2294
+    records_per_participant: 1.385
+    visits:
+      FHS ORIGINAL EXAM 26: 0.5719
+      FHS ORIGINAL EXAM 27: 0.4281
   RxCUI:4821:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9835
+        PRESENT: 0.01607
+        HISTORICAL: 0.0004174
+        UNKNOWN: 0
+    participant_fraction: 0.2292
+    records_per_participant: 1.385
+    visits:
+      FHS ORIGINAL EXAM 26: 0.5719
+      FHS ORIGINAL EXAM 27: 0.4281
   RxCUI:4917:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - UNKNOWN
-    - PRESENT
-    - HISTORICAL
-    - ABSENT
+      shares:
+        ABSENT: 0.9246
+        PRESENT: 0.05336
+        HISTORICAL: 0.02164
+        UNKNOWN: 0.0003731
+    participant_fraction: 0.07012
+    records_per_participant: 2.533
+    visits:
+      FHS ORIGINAL EXAM 22: 0.3948
+      FHS ORIGINAL EXAM 23: 0.3396
+      FHS ORIGINAL EXAM 24: 0.2657
   RxCUI:5470:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.84
+        UNKNOWN: 0.1405
+        PRESENT: 0.01953
+    participant_fraction: 0.07124
+    records_per_participant: 1
   RxCUI:5487:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
@@ -790,17 +1479,37 @@ DrugExposure:
   RxCUI:6809:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9741
+        PRESENT: 0.02525
+        HISTORICAL: 0.0006259
+        UNKNOWN: 0
+    participant_fraction: 0.2293
+    records_per_participant: 1.385
+    visits:
+      FHS ORIGINAL EXAM 26: 0.5719
+      FHS ORIGINAL EXAM 27: 0.4281
   RxCUI:6876:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9798
+        PRESENT: 0.01905
+        HISTORICAL: 0.001071
+        UNKNOWN: 6.696e-05
+    participant_fraction: 0.2577
+    records_per_participant: 7.68
+    visits:
+      FHS ORIGINAL EXAM 17: 0.1793
+      FHS ORIGINAL EXAM 18: 0.1519
+      FHS ORIGINAL EXAM 19: 0.1268
+      FHS ORIGINAL EXAM 20: 0.1144
+      FHS ORIGINAL EXAM 21: 0.1069
+      FHS ORIGINAL EXAM 22: 0.09341
+      FHS ORIGINAL EXAM 23: 0.08041
+      FHS ORIGINAL EXAM 24: 0.06298
+      FHS ORIGINAL EXAM 26: 0.04777
+      FHS ORIGINAL EXAM 27: 0.03618
   RxCUI:6918:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
@@ -818,17 +1527,26 @@ DrugExposure:
   RxCUI:72610:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9956
+        PRESENT: 0.0039
+        HISTORICAL: 0.00052
+        UNKNOWN: 0
+    participant_fraction: 0.2293
+    records_per_participant: 1.112
   RxCUI:73044:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9989
+        PRESENT: 0.001081
+        HISTORICAL: 0
+        UNKNOWN: 0
+    participant_fraction: 0.03453
+    records_per_participant: 1.775
+    visits:
+      FHS ORIGINAL EXAM 26: 0.5632
+      FHS ORIGINAL EXAM 27: 0.4368
   RxCUI:7396:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
@@ -860,91 +1578,180 @@ DrugExposure:
   RxCUI:84108:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9968
+        PRESENT: 0.00324
+        HISTORICAL: 0
+        UNKNOWN: 0
+    participant_fraction: 0.03453
+    records_per_participant: 1.777
+    visits:
+      FHS ORIGINAL EXAM 26: 0.5626
+      FHS ORIGINAL EXAM 27: 0.4374
   RxCUI:8588:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - HISTORICAL
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.949
+        PRESENT: 0.05009
+        HISTORICAL: 0.0009452
+        UNKNOWN: 0
+    participant_fraction: 0.07012
+    records_per_participant: 1
+    visits:
+      FHS ORIGINAL EXAM 22: 1
   RxCUI:8787:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9331
+        PRESENT: 0.06121
+        HISTORICAL: 0.005702
+    participant_fraction: 0.2481
+    records_per_participant: 2.998
+    visits:
+      FHS ORIGINAL EXAM 14: 0.3664
+      FHS ORIGINAL EXAM 15: 0.3349
+      FHS ORIGINAL EXAM 16: 0.2987
   RxCUI:9260:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - HISTORICAL
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9962
+        PRESENT: 0.003788
+        HISTORICAL: 0
+        UNKNOWN: 0
+    participant_fraction: 0.06998
+    records_per_participant: 1
+    visits:
+      FHS ORIGINAL EXAM 22: 1
   RxCUI:9997:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9602
+        PRESENT: 0.02334
+        UNKNOWN: 0.0158
+        HISTORICAL: 0.000628
+    participant_fraction: 0.2481
+    records_per_participant: 2.552
+    visits:
+      FHS ORIGINAL EXAM 15: 0.5287
+      FHS ORIGINAL EXAM 16: 0.4713
   VANDF:AH000:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - UNKNOWN
-    - PRESENT
-    - ABSENT
-    - HISTORICAL
+      shares:
+        ABSENT: 0.9754
+        PRESENT: 0.01322
+        HISTORICAL: 0.01133
+        UNKNOWN: 0
+    participant_fraction: 0.07018
+    records_per_participant: 1
+    visits:
+      FHS ORIGINAL EXAM 22: 1
   VANDF:CN104:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - HISTORICAL
-    - UNKNOWN
-    - PRESENT
+      shares:
+        ABSENT: 0.8489
+        PRESENT: 0.1237
+        HISTORICAL: 0.02644
+        UNKNOWN: 0.0009443
+    participant_fraction: 0.07018
+    records_per_participant: 1
+    visits:
+      FHS ORIGINAL EXAM 22: 1
   VANDF:CV150:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9671
+        PRESENT: 0.03292
+    participant_fraction: 0.06448
+    records_per_participant: 1.811
   VANDF:CV702:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - UNKNOWN
-    - PRESENT
-    - ABSENT
-    - HISTORICAL
+      shares:
+        ABSENT: 0.9508
+        PRESENT: 0.04667
+        HISTORICAL: 0.002243
+        UNKNOWN: 0.000327
+    participant_fraction: 0.2577
+    records_per_participant: 5.505
+    visits:
+      FHS ORIGINAL EXAM 19: 0.174
+      FHS ORIGINAL EXAM 20: 0.1575
+      FHS ORIGINAL EXAM 21: 0.1469
+      FHS ORIGINAL EXAM 22: 0.1283
+      FHS ORIGINAL EXAM 23: 0.1102
+      FHS ORIGINAL EXAM 24: 0.08652
+      FHS ORIGINAL EXAM 25: 0.0813
+      FHS ORIGINAL EXAM 26: 0.06562
+      FHS ORIGINAL EXAM 27: 0.04958
   VANDF:GA300:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - UNKNOWN
-    - PRESENT
-    - HISTORICAL
-    - ABSENT
+      shares:
+        ABSENT: 0.898
+        PRESENT: 0.09443
+        HISTORICAL: 0.007554
+        UNKNOWN: 0
+    participant_fraction: 0.07018
+    records_per_participant: 1
+    visits:
+      FHS ORIGINAL EXAM 22: 1
   VANDF:HS051:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - HISTORICAL
-    - ABSENT
-    - UNKNOWN
-    - PRESENT
+      shares:
+        ABSENT: 0.966
+        PRESENT: 0.03022
+        HISTORICAL: 0.003777
+        UNKNOWN: 0
+    participant_fraction: 0.07018
+    records_per_participant: 1
+    visits:
+      FHS ORIGINAL EXAM 22: 1
   VANDF:HS502:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9667
+        PRESENT: 0.03191
+        HISTORICAL: 0.001342
+        UNKNOWN: 5.753e-05
+    participant_fraction: 0.2573
+    records_per_participant: 13.43
+    visits:
+      FHS ORIGINAL EXAM 14: 0.1285
+      FHS ORIGINAL EXAM 15: 0.1174
+      FHS ORIGINAL EXAM 16: 0.1046
+      FHS ORIGINAL EXAM 17: 0.09493
+      FHS ORIGINAL EXAM 18: 0.08032
+      FHS ORIGINAL EXAM 26: 0.07597
+      FHS ORIGINAL EXAM 19: 0.06708
+      FHS ORIGINAL EXAM 20: 0.06085
+      FHS ORIGINAL EXAM 27: 0.05687
+      FHS ORIGINAL EXAM 21: 0.05664
+      FHS ORIGINAL EXAM 22: 0.04957
+      FHS ORIGINAL EXAM 23: 0.0426
+      FHS ORIGINAL EXAM 24: 0.03337
+      FHS ORIGINAL EXAM 25: 0.03131
   VANDF:HS509:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - ABSENT
-    - PRESENT
-    - HISTORICAL
+      shares:
+        ABSENT: 0.9714
+        PRESENT: 0.02745
+        HISTORICAL: 0.001194
+    participant_fraction: 0.3283
+    records_per_participant: 3.382
+    visits:
+      FHS ORIGINAL EXAM 12: 0.3493
+      FHS ORIGINAL EXAM 13: 0.3353
+      FHS ORIGINAL EXAM 11: 0.3154
 MeasurementObservation:
   OBA:0000061:
     method_type:
@@ -952,16 +1759,73 @@ MeasurementObservation:
     - Clauss Method
     - platelet aggregation
     value_quantity__unit: mg/dL
+    participant_fraction: 0.2648
+    records_per_participant: 3.801
+    visits:
+      FHS ORIGINAL EXAM 22: 0.5344
+      FHS ORIGINAL EXAM 23: 0.4656
+    age_at_observation:
+      mean: 17790
+      sd: 5321
+      min: 1825
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 326.2
+      sd: 67.7
+      min: 87
+      max: 815
   OBA:0003277:
     method_type: blood assay
     value_quantity__unit: fL
+    participant_fraction: 0.1851
+    records_per_participant: 1.893
+    age_at_observation:
+      mean: 16860
+      sd: 3507
+      min: 6205
+      max: 31020
+    value_quantity__value_decimal:
+      mean: 8.724
+      sd: 0.9796
+      min: 5.6
+      max: 13.6
   OBA:0003460:
     method_type: blood assay
     value_quantity__unit: fL
+    participant_fraction: 0.2956
+    records_per_participant: 3.208
+    age_at_observation:
+      mean: 16120
+      sd: 3745
+      min: 1825
+      max: 31020
+    value_quantity__value_decimal:
+      mean: 91.27
+      sd: 4.995
+      min: 57
+      max: 123
   OBA:1000032:
     body_position: ORTHOSTATIC_BODY_POSITION
     method_type: anthropometry
     value_quantity__unit: cm
+    participant_fraction: 0.2745
+    records_per_participant: 11.06
+    visits:
+      FHS ORIGINAL EXAM 19: 0.2597
+      FHS ORIGINAL EXAM 20: 0.2279
+      FHS ORIGINAL EXAM 21: 0.1997
+      FHS ORIGINAL EXAM 22: 0.1687
+      FHS ORIGINAL EXAM 23: 0.144
+    age_at_observation:
+      mean: 18700
+      sd: 4913
+      min: 1825
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 103.3
+      sd: 10.42
+      min: 58.42
+      max: 184.2
   OBA:1001085:
     body_position:
     - SUPINE_BODY_POSITION
@@ -970,9 +1834,56 @@ MeasurementObservation:
     - Computed Tomography
     - anthropometry
     value_quantity__unit: cm
+    participant_fraction: 0.2995
+    records_per_participant: 15.57
+    visits:
+      FHS ORIGINAL EXAM 19: 0.2599
+      FHS ORIGINAL EXAM 20: 0.2283
+      FHS ORIGINAL EXAM 21: 0.1989
+      FHS ORIGINAL EXAM 22: 0.1687
+      FHS ORIGINAL EXAM 23: 0.1442
+    age_at_observation:
+      mean: 18030
+      sd: 4774
+      min: 1825
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 94.99
+      sd: 14.46
+      min: 54.61
+      max: 184.2
   OBA:1001086:
     method_type: Electrocardiogram
     value_quantity__unit: ms
+    participant_fraction: 0.2674
+    records_per_participant: 12.4
+    visits:
+      FHS ORIGINAL EXAM 11: 0.2044
+      FHS ORIGINAL EXAM 16: 0.1608
+      FHS ORIGINAL EXAM 19: 0.1023
+      FHS ORIGINAL EXAM 20: 0.09246
+      FHS ORIGINAL EXAM 21: 0.08561
+      FHS ORIGINAL EXAM 22: 0.07494
+      FHS ORIGINAL EXAM 23: 0.06435
+      FHS ORIGINAL EXAM 24: 0.05037
+      FHS ORIGINAL EXAM 25: 0.04698
+      FHS ORIGINAL EXAM 26: 0.03747
+      FHS ORIGINAL EXAM 27: 0.02796
+      FHS ORIGINAL EXAM 28: 0.02011
+      FHS ORIGINAL EXAM 29: 0.01434
+      FHS ORIGINAL EXAM 30: 0.009296
+      FHS ORIGINAL EXAM 31: 0.005981
+      FHS ORIGINAL EXAM 32: 0.002522
+    age_at_observation:
+      mean: 19280
+      sd: 5324
+      min: 1825
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 85.72
+      sd: 18.28
+      min: 40
+      max: 242
   OBA:1001087:
     context__activity__activity_type:
     - PHYSICAL_ACTIVITY
@@ -1015,6 +1926,24 @@ MeasurementObservation:
     - average (Mmode_LVandRV_HR_avg)
     qualifier: AVERAGE
     value_quantity__unit: '{beats}/min'
+    participant_fraction: 0.2958
+    records_per_participant: 28.4
+    visits:
+      FHS ORIGINAL EXAM 20: 0.4958
+      FHS ORIGINAL EXAM 26: 0.2956
+      FHS ORIGINAL EXAM 27: 0.101
+      FHS ORIGINAL EXAM 28: 0.06922
+      FHS ORIGINAL EXAM 29: 0.03835
+    age_at_observation:
+      mean: 17230
+      sd: 4463
+      min: 1825
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 82.75
+      sd: 32.29
+      min: 28
+      max: 240
   OBA:2040171:
     method_type:
     - Physical Activity Questionnaire
@@ -1022,14 +1951,53 @@ MeasurementObservation:
     - Medical History
     - health interview
     value_quantity__unit: h
+    participant_fraction: 0.2669
+    records_per_participant: 11.45
+    visits:
+      FHS ORIGINAL EXAM 12: 0.7169
+      FHS ORIGINAL EXAM 20: 0.2831
+    age_at_observation:
+      mean: 18250
+      sd: 4477
+      min: 1825
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 7.271
+      sd: 1.225
+      min: 0
+      max: 22
   OBA:2041535:
     method_type:
     - ELISA
     - platelet aggregation
     value_quantity__unit: '%{normal}'
+    participant_fraction: 0.2283
+    records_per_participant: 1.137
+    age_at_observation:
+      mean: 16540
+      sd: 4342
+      min: 1825
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 100.5
+      sd: 16.67
+      min: 44.6
+      max: 195.4
   OBA:2045301:
     method_type: blood assay
     value_quantity__unit: pg/{cell}
+    participant_fraction: 0.2956
+    records_per_participant: 3.496
+    age_at_observation:
+      mean: 16120
+      sd: 3745
+      min: 1825
+      max: 31020
+    value_quantity__value_decimal:
+      mean: 30.82
+      sd: 1.875
+      min: 16
+      max: 44.8
   OBA:2045303:
     method_type:
     - blood assay
@@ -1042,28 +2010,130 @@ MeasurementObservation:
     - '5'
     value_quantity__unit: pg/mL
     value_quantity__value_concept:
-    - Normal (<80 pg/mL)
-    - Major (>500 pg/mL)
-    - Minor (100-500 pg/mL)
-    - Borderline (80-99 pg/mL)
+      shares:
+        Major (>500 pg/mL): 0.7049
+        Minor (100-500 pg/mL): 0.2438
+        Normal (<80 pg/mL): 0.03887
+        Borderline (80-99 pg/mL): 0.01237
+    participant_fraction: 0.2668
+    records_per_participant: 2.116
+    age_at_observation:
+      mean: 16730
+      sd: 4514
+      min: 1825
+      max: 31390
+    value_quantity__value_decimal:
+      mean: 204.2
+      sd: 783.3
+      min: 4
+      max: 27540
   OBA:2045381:
     method_type: blood assay
     value_quantity__unit: '%'
+    participant_fraction: 0.3116
+    records_per_participant: 12.47
+    visits:
+      FHS ORIGINAL EXAM 12: 0.1614
+      FHS ORIGINAL EXAM 13: 0.1591
+      FHS ORIGINAL EXAM 14: 0.1469
+      FHS ORIGINAL EXAM 15: 0.1321
+      FHS ORIGINAL EXAM 17: 0.1042
+      FHS ORIGINAL EXAM 18: 0.08373
+      FHS ORIGINAL EXAM 11: 0.08191
+      FHS ORIGINAL EXAM 19: 0.07177
+      FHS ORIGINAL EXAM 21: 0.05073
+      FHS ORIGINAL EXAM 20: 0.008152
+    age_at_observation:
+      mean: 20110
+      sd: 5074
+      min: 1825
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 44.33
+      sd: 4.188
+      min: 14.9
+      max: 70
   OBA:2045443:
     method_type: lowest of repeated measurements
     qualifier: MINIMUM
     value_quantity__unit: '%'
+    participant_fraction: 0.04739
+    records_per_participant: 1
+    value_quantity__value_decimal:
+      mean: 92.08
+      sd: 7.158
+      min: 58
+      max: 100
   OBA:2045455:
     method_type: calculated
     value_quantity__unit: kg/m2
+    participant_fraction: 0.3621
+    records_per_participant: 16.84
+    visits:
+      FHS ORIGINAL EXAM 12: 0.1222
+      FHS ORIGINAL EXAM 13: 0.1173
+      FHS ORIGINAL EXAM 14: 0.1058
+      FHS ORIGINAL EXAM 15: 0.0944
+      FHS ORIGINAL EXAM 16: 0.0856
+      FHS ORIGINAL EXAM 17: 0.07485
+      FHS ORIGINAL EXAM 11: 0.06276
+      FHS ORIGINAL EXAM 18: 0.0614
+      FHS ORIGINAL EXAM 19: 0.05291
+      FHS ORIGINAL EXAM 20: 0.04552
+      FHS ORIGINAL EXAM 21: 0.03977
+      FHS ORIGINAL EXAM 22: 0.03359
+      FHS ORIGINAL EXAM 23: 0.02913
+      FHS ORIGINAL EXAM 24: 0.02213
+      FHS ORIGINAL EXAM 25: 0.01916
+      FHS ORIGINAL EXAM 26: 0.01271
+      FHS ORIGINAL EXAM 27: 0.008251
+      FHS ORIGINAL EXAM 28: 0.005318
+      FHS ORIGINAL EXAM 29: 0.003128
+      FHS ORIGINAL EXAM 30: 0.00219
+      FHS ORIGINAL EXAM 31: 0.001173
+      FHS ORIGINAL EXAM 32: 0.0007039
+    age_at_observation:
+      mean: 19480
+      sd: 5266
+      min: 1825
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 26.81
+      sd: 4.896
+      min: 12.33
+      max: 66.56
   OBA:2050062:
     method_type: blood assay
     range_low__unit: '[IU]/L'
     range_low__value_decimal: '5.0'
     value_quantity__unit: '[IU]/L'
+    participant_fraction: 0.2479
+    records_per_participant: 2.905
+    age_at_observation:
+      mean: 15780
+      sd: 3802
+      min: 1825
+      max: 31020
+    value_quantity__value_decimal:
+      mean: 25.26
+      sd: 21.88
+      min: 1
+      max: 737.3
   OBA:2050068:
     method_type: blood assay
     value_quantity__unit: g/dL
+    participant_fraction: 0.2473
+    records_per_participant: 1.672
+    age_at_observation:
+      mean: 16860
+      sd: 3507
+      min: 6205
+      max: 31020
+    value_quantity__value_decimal:
+      mean: 4.451
+      sd: 0.2635
+      min: 2.8
+      max: 5.4
   OBA:2050096:
     method_type:
     - COLORIMETRIC; JAFFE REACTION
@@ -1075,6 +2145,27 @@ MeasurementObservation:
     range_low__unit: mg/dL
     range_low__value_decimal: '0.2'
     value_quantity__unit: mg/dL
+    participant_fraction: 0.2994
+    records_per_participant: 12.75
+    visits:
+      FHS ORIGINAL EXAM 14: 0.2883
+      FHS ORIGINAL EXAM 15: 0.2602
+      FHS ORIGINAL EXAM 24: 0.1198
+      FHS ORIGINAL EXAM 25: 0.1052
+      FHS ORIGINAL EXAM 20: 0.08109
+      FHS ORIGINAL EXAM 26: 0.06969
+      FHS ORIGINAL EXAM 27: 0.04625
+      FHS ORIGINAL EXAM 28: 0.02947
+    age_at_observation:
+      mean: 18570
+      sd: 5019
+      min: 1825
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 0.9708
+      sd: 0.3529
+      min: 0.17
+      max: 11.1
   OBA:2052375:
     method_type: Particle Enhanced Immunonephelometry
     range_high__unit: mg/L
@@ -1082,19 +2173,67 @@ MeasurementObservation:
     range_low__unit: mg/L
     range_low__value_decimal: '0.29'
     value_quantity__unit: mg/L
+    participant_fraction: 0.2113
+    records_per_participant: 1
+    age_at_observation:
+      mean: 21260
+      sd: 3464
+      min: 12040
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 0.9705
+      sd: 0.2591
+      min: 0.55
+      max: 7.03
   OBA:2052741:
     method_type:
     - ELISA
     - platelet aggregation
     value_quantity__unit: '%{normal}'
+    participant_fraction: 0.2287
+    records_per_participant: 1.131
+    age_at_observation:
+      mean: 19590
+      sd: 3544
+      min: 9490
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 130.7
+      sd: 46.83
+      min: 27.8
+      max: 365.8
   OBA:2060174:
     method_type:
     - ELISA
     - immunoassay
     value_quantity__unit: pmol/L
+    participant_fraction: 0.2477
+    records_per_participant: 3.597
+    age_at_observation:
+      mean: 15470
+      sd: 3827
+      min: 1825
+      max: 31020
+    value_quantity__value_decimal:
+      mean: 36.43
+      sd: 30.9
+      min: 6.66
+      max: 482.8
   OBA:2060175:
     method_type: blood assay
     value_quantity__unit: g/dL
+    participant_fraction: 0.2956
+    records_per_participant: 8.47
+    age_at_observation:
+      mean: 17090
+      sd: 4021
+      min: 1825
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 13.98
+      sd: 1.414
+      min: 5.3
+      max: 21.6
   OBA:VT0000180:
     method_type:
     - Enzymatic
@@ -1102,12 +2241,55 @@ MeasurementObservation:
     - Abell-Kendall
     - Abell-Kendall technique
     value_quantity__unit: mg/dl
+    participant_fraction: 0.3566
+    records_per_participant: 16.78
+    visits:
+      FHS ORIGINAL EXAM 13: 0.2095
+      FHS ORIGINAL EXAM 14: 0.1945
+      FHS ORIGINAL EXAM 15: 0.1759
+      FHS ORIGINAL EXAM 11: 0.09473
+      FHS ORIGINAL EXAM 20: 0.08482
+      FHS ORIGINAL EXAM 22: 0.0613
+      FHS ORIGINAL EXAM 23: 0.05355
+      FHS ORIGINAL EXAM 24: 0.04118
+      FHS ORIGINAL EXAM 25: 0.03546
+      FHS ORIGINAL EXAM 26: 0.02359
+      FHS ORIGINAL EXAM 27: 0.01556
+      FHS ORIGINAL EXAM 28: 0.009915
+    age_at_observation:
+      mean: 18200
+      sd: 4853
+      min: 1825
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 214.7
+      sd: 46.45
+      min: 69
+      max: 1124
   OBA:VT0000181:
     method_type:
     - fasted for minimum 12 hrs
     - fasted for minimum 12 hrs - calculated value
     - fasted for minimum 12 hrs - calculated values
     value_quantity__unit: mg/dL
+    participant_fraction: 0.3518
+    records_per_participant: 10.69
+    visits:
+      FHS ORIGINAL EXAM 24: 0.3198
+      FHS ORIGINAL EXAM 25: 0.2839
+      FHS ORIGINAL EXAM 26: 0.1908
+      FHS ORIGINAL EXAM 27: 0.1249
+      FHS ORIGINAL EXAM 28: 0.08068
+    age_at_observation:
+      mean: 17900
+      sd: 4689
+      min: 1825
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 123.7
+      sd: 36.79
+      min: 7
+      max: 403
   OBA:VT0000184:
     method_type: fasted for minimum 12 hrs
     value_quantity__unit: mg/dL
@@ -1116,39 +2298,238 @@ MeasurementObservation:
     - blood assay
     - hexokinase
     value_quantity__unit: mg/dL
+    participant_fraction: 0.3483
+    records_per_participant: 34.63
+    visits:
+      FHS ORIGINAL EXAM 13: 0.1257
+      FHS ORIGINAL EXAM 14: 0.1204
+      FHS ORIGINAL EXAM 15: 0.1094
+      FHS ORIGINAL EXAM 16: 0.09521
+      FHS ORIGINAL EXAM 19: 0.09037
+      FHS ORIGINAL EXAM 17: 0.08706
+      FHS ORIGINAL EXAM 20: 0.08173
+      FHS ORIGINAL EXAM 18: 0.06907
+      FHS ORIGINAL EXAM 21: 0.06864
+      FHS ORIGINAL EXAM 22: 0.05818
+      FHS ORIGINAL EXAM 23: 0.04994
+      FHS ORIGINAL EXAM 26: 0.022
+      FHS ORIGINAL EXAM 27: 0.01309
+      FHS ORIGINAL EXAM 28: 0.009246
+    age_at_observation:
+      mean: 19000
+      sd: 5231
+      min: 1825
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 95.25
+      sd: 29.25
+      min: 28
+      max: 525
   OBA:VT0000199:
     method_type: blood assay
     value_quantity__unit: g/dL
+    participant_fraction: 0.3138
+    records_per_participant: 2.14
+    age_at_observation:
+      mean: 15780
+      sd: 3802
+      min: 1825
+      max: 31020
+    value_quantity__value_decimal:
+      mean: 4.46
+      sd: 0.4567
+      min: 1.5
+      max: 5.9
   OBA:VT0000217:
     method_type: blood assay
     value_quantity__unit: 10*3/uL
+    participant_fraction: 0.2946
+    records_per_participant: 3.444
+    age_at_observation:
+      mean: 16120
+      sd: 3745
+      min: 1825
+      max: 31020
+    value_quantity__value_decimal:
+      mean: 6.573
+      sd: 5.115
+      min: 0.8
+      max: 559
   OBA:VT0000223:
     method_type: blood assay
     value_quantity__unit: 10*3/uL
+    participant_fraction: 0.1852
+    records_per_participant: 1.892
+    age_at_observation:
+      mean: 16860
+      sd: 3507
+      min: 6205
+      max: 31020
+    value_quantity__value_decimal:
+      mean: 0.517
+      sd: 0.1608
+      min: 0
+      max: 2.1
   OBA:VT0001253:
     body_position: ORTHOSTATIC_BODY_POSITION
     method_type: anthropometry
     value_quantity__unit: cm
+    participant_fraction: 0.3621
+    records_per_participant: 24.92
+    visits:
+      FHS ORIGINAL EXAM 12: 0.1179
+      FHS ORIGINAL EXAM 13: 0.1132
+      FHS ORIGINAL EXAM 14: 0.1027
+      FHS ORIGINAL EXAM 15: 0.09272
+      FHS ORIGINAL EXAM 11: 0.08393
+      FHS ORIGINAL EXAM 16: 0.08247
+      FHS ORIGINAL EXAM 17: 0.07422
+      FHS ORIGINAL EXAM 18: 0.06089
+      FHS ORIGINAL EXAM 19: 0.05105
+      FHS ORIGINAL EXAM 20: 0.0438
+      FHS ORIGINAL EXAM 21: 0.03832
+      FHS ORIGINAL EXAM 22: 0.03241
+      FHS ORIGINAL EXAM 23: 0.0281
+      FHS ORIGINAL EXAM 24: 0.02131
+      FHS ORIGINAL EXAM 25: 0.01845
+      FHS ORIGINAL EXAM 26: 0.01224
+      FHS ORIGINAL EXAM 28: 0.008245
+      FHS ORIGINAL EXAM 27: 0.007981
+      FHS ORIGINAL EXAM 30: 0.003708
+      FHS ORIGINAL EXAM 29: 0.003012
+      FHS ORIGINAL EXAM 31: 0.002278
+      FHS ORIGINAL EXAM 32: 0.001092
+    age_at_observation:
+      mean: 19260
+      sd: 5394
+      min: 1825
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 165.7
+      sd: 9.958
+      min: 116.8
+      max: 201.3
   OBA:VT0001259:
     body_position: ORTHOSTATIC_BODY_POSITION
     method_type: anthropometry
     range_high__unit: kg
     value_quantity__unit: kg
+    participant_fraction: 0.3624
+    records_per_participant: 25.81
+    visits:
+      FHS ORIGINAL EXAM 19: 0.1052
+      FHS ORIGINAL EXAM 20: 0.1052
+      FHS ORIGINAL EXAM 21: 0.1052
+      FHS ORIGINAL EXAM 22: 0.1052
+      FHS ORIGINAL EXAM 23: 0.1052
+      FHS ORIGINAL EXAM 12: 0.06494
+      FHS ORIGINAL EXAM 13: 0.0622
+      FHS ORIGINAL EXAM 11: 0.05862
+      FHS ORIGINAL EXAM 14: 0.05624
+      FHS ORIGINAL EXAM 15: 0.05085
+      FHS ORIGINAL EXAM 16: 0.04553
+      FHS ORIGINAL EXAM 17: 0.04068
+      FHS ORIGINAL EXAM 18: 0.03389
+      FHS ORIGINAL EXAM 24: 0.01334
+      FHS ORIGINAL EXAM 25: 0.0127
+      FHS ORIGINAL EXAM 26: 0.01079
+      FHS ORIGINAL EXAM 27: 0.008348
+      FHS ORIGINAL EXAM 28: 0.006111
+      FHS ORIGINAL EXAM 29: 0.004267
+      FHS ORIGINAL EXAM 30: 0.002859
+      FHS ORIGINAL EXAM 31: 0.001781
+      FHS ORIGINAL EXAM 32: 0.0008079
+    age_at_observation:
+      mean: 19400
+      sd: 5051
+      min: 1825
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 73.12
+      sd: 15.85
+      min: 19.05
+      max: 192.8
   OBA:VT0001586:
     method_type: blood assay
     value_quantity__unit: 10*6/uL
+    participant_fraction: 0.2956
+    records_per_participant: 3.206
+    age_at_observation:
+      mean: 16120
+      sd: 3745
+      min: 1825
+      max: 31020
+    value_quantity__value_decimal:
+      mean: 4.629
+      sd: 0.4797
+      min: 1.57
+      max: 8.53
   OBA:VT0001776:
     method_type: blood assay
     value_quantity__unit: mmol/L
+    participant_fraction: 0.2381
+    records_per_participant: 1.287
+    age_at_observation:
+      mean: 16860
+      sd: 3507
+      min: 6205
+      max: 31020
+    value_quantity__value_decimal:
+      mean: 139
+      sd: 3.352
+      min: 117
+      max: 173
   OBA:VT0002602:
     method_type: blood assay
     value_quantity__unit: 10*3/uL
+    participant_fraction: 0.1852
+    records_per_participant: 1.892
+    age_at_observation:
+      mean: 16860
+      sd: 3507
+      min: 6205
+      max: 31020
+    value_quantity__value_decimal:
+      mean: 0.1925
+      sd: 0.1341
+      min: 0
+      max: 2.5
   OBA:VT0002607:
     method_type: blood assay
     value_quantity__unit: 10*3/uL
+    participant_fraction: 0.1852
+    records_per_participant: 1.892
+    age_at_observation:
+      mean: 16860
+      sd: 3507
+      min: 6205
+      max: 31020
+    value_quantity__value_decimal:
+      mean: 0.03102
+      sd: 0.05341
+      min: 0
+      max: 1.8
   OBA:VT0002644:
     method_type: fasting minimum 12 hrs
     value_quantity__unit: mg/dL
+    participant_fraction: 0.3565
+    records_per_participant: 8.868
+    visits:
+      FHS ORIGINAL EXAM 24: 0.3233
+      FHS ORIGINAL EXAM 25: 0.2839
+      FHS ORIGINAL EXAM 26: 0.1889
+      FHS ORIGINAL EXAM 27: 0.1246
+      FHS ORIGINAL EXAM 28: 0.07937
+    value_quantity__value_decimal:
+      mean: 125.7
+      sd: 99.56
+      min: 12
+      max: 5329
+    age_at_observation:
+      mean: 17970
+      sd: 4772
+      min: 1825
+      max: 32480
   OBA:VT0002871:
     method_type:
     - immunoturbidometric assay
@@ -1160,29 +2541,66 @@ MeasurementObservation:
     range_low__value_decimal: '3.0'
     value_quantity__unit: mg/L
     value_quantity__value_decimal:
-    - 0
-    - 100
-    - 300
-    - 1000
-    - 3000
-    - 200
-    - 50
-    - 2000
-    - 400
-    - 10
-    - 30
-    - 30000
-    - 20000
-    - 10000
+      shares:
+        0: 0.9296
+        100: 0.0652
+        300: 0.003767
+        1000: 0.001039
+        3000: 0.0003897
+        200: 0
+        50: 0
+        2000: 0
+        400: 0
+    participant_fraction: 0.2662
+    records_per_participant: 6.891
+    visits:
+      FHS ORIGINAL EXAM 14: 0.5403
+      FHS ORIGINAL EXAM 15: 0.4597
+    age_at_observation:
+      mean: 18010
+      sd: 4503
+      min: 1825
+      max: 32480
   OBA:VT0003018:
     method_type: blood assay
     value_quantity__unit: mmol/L
+    participant_fraction: 0.2346
+    records_per_participant: 1.288
+    age_at_observation:
+      mean: 16860
+      sd: 3507
+      min: 6205
+      max: 31020
+    value_quantity__value_decimal:
+      mean: 103.8
+      sd: 3.455
+      min: 84.4
+      max: 128
   OBA:VT0005265:
     method_type: blood assay
     value_quantity__unit: mg/dL
+    participant_fraction: 0.3139
+    records_per_participant: 2.196
+    age_at_observation:
+      mean: 15780
+      sd: 3802
+      min: 1825
+      max: 31020
+    value_quantity__value_decimal:
+      mean: 17.04
+      sd: 8.332
+      min: 4
+      max: 129
   OBA:VT0010477:
     method_type: blood assay
     value_quantity__unit: '[IU]/L'
+    participant_fraction: 0.06753
+    records_per_participant: 1
+    value_quantity__value_decimal:
+      mean: 179
+      sd: 49.22
+      min: 79.9
+      max: 1120
   OBA:VT0010540:
     method_type:
     - colorimetric, modified Jaffee (rate blanked)
@@ -1191,35 +2609,155 @@ MeasurementObservation:
     - Jaffe Reaction
     - photometric assay
     value_quantity__unit: mg/dL
+    participant_fraction: 0.2662
+    records_per_participant: 4.367
+    age_at_observation:
+      mean: 17970
+      sd: 4496
+      min: 1825
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 119.9
+      sd: 73.09
+      min: 4.4
+      max: 644.6
   OBA:VT2000000:
     method_type:
     - Brachial Vascular Reactivity Test
     - Arterial Tonometry
     value_quantity__unit: mm[Hg]
+    participant_fraction: 0.299
+    records_per_participant: 3.167
+    visits:
+      FHS ORIGINAL EXAM 26: 1
+    age_at_observation:
+      mean: 16380
+      sd: 4840
+      min: 1825
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 91
+      sd: 11.75
+      min: 54
+      max: 148.5
   OMOP:21493059:
     method_type: calculated
     value_quantity__unit: '{#}/wk'
+    participant_fraction: 0.2481
+    records_per_participant: 5.564
+    visits:
+      FHS ORIGINAL EXAM 20: 0.5887
+      FHS ORIGINAL EXAM 22: 0.4113
+    age_at_observation:
+      mean: 18830
+      sd: 4853
+      min: 1825
+      max: 32480
   OMOP:3043144:
     value_quantity__unit: pg/mL
+    participant_fraction: 0.2078
+    records_per_participant: 1
+    value_quantity__value_decimal:
+      mean: 262.1
+      sd: 129
+      min: 128
+      max: 1470
   OMOP:36303297:
     value_quantity__unit: '{score}'
+    participant_fraction: 0.00835
+    records_per_participant: 1.143
+    value_quantity__value_integer:
+      mean: 13.8
+      sd: 10.71
+      min: 0
+      max: 52
   OMOP:37208690:
     method_type: blood assay
     value_quantity__unit: '%'
+    participant_fraction: 0.006031
+    records_per_participant: 1
+    age_at_observation:
+      mean: 16860
+      sd: 3507
+      min: 6205
+      max: 31020
+    value_quantity__value_decimal:
+      mean: 26.81
+      sd: 10.43
+      min: 9
+      max: 79
   OMOP:37311566:
     method_type: calculated
     value_quantity__unit: '{#}/wk'
+    participant_fraction: 0.2481
+    records_per_participant: 5.564
+    visits:
+      FHS ORIGINAL EXAM 20: 0.5887
+      FHS ORIGINAL EXAM 22: 0.4113
+    age_at_observation:
+      mean: 18830
+      sd: 4853
+      min: 1825
+      max: 32480
   OMOP:37393605:
     method_type: blood assay
     value_quantity__unit: ug/mL
+    participant_fraction: 0.2205
+    records_per_participant: 1
+    age_at_observation:
+      mean: 20420
+      sd: 3435
+      min: 10580
+      max: 31390
+    value_quantity__value_decimal:
+      mean: 0.3725
+      sd: 0.2492
+      min: 0.05
+      max: 2.852
   OMOP:37393850:
     method_type: blood assay
     value_quantity__unit: g/dL
+    participant_fraction: 0.2956
+    records_per_participant: 3.208
+    age_at_observation:
+      mean: 16120
+      sd: 3745
+      min: 1825
+      max: 31020
+    value_quantity__value_decimal:
+      mean: 33.72
+      sd: 0.9758
+      min: 27.4
+      max: 40.4
   OMOP:37396400:
     value_quantity__unit: /h
+    participant_fraction: 0.05998
+    records_per_participant: 1.693
+    age_at_observation:
+      mean: 21640
+      sd: 3575
+      min: 10580
+      max: 31390
+    value_quantity__value_decimal:
+      mean: 8.719
+      sd: 11.84
+      min: 0
+      max: 114.9
   OMOP:37397924:
     method_type: blood assay
     value_quantity__unit: '%'
+    participant_fraction: 0.1852
+    records_per_participant: 1.893
+    age_at_observation:
+      mean: 16860
+      sd: 3507
+      min: 6205
+      max: 31020
+    value_quantity__value_decimal:
+      mean: 13.05
+      sd: 0.9762
+      min: 11
+      max: 23.7
   OMOP:4021291:
     method_type:
     - immunoassay
@@ -1228,6 +2766,18 @@ MeasurementObservation:
     range_low__unit: ng/mL
     range_low__value_decimal: '0.00078'
     value_quantity__unit: ng/mL
+    participant_fraction: 0.2208
+    records_per_participant: 1.06
+    age_at_observation:
+      mean: 20420
+      sd: 3435
+      min: 10580
+      max: 31390
+    value_quantity__value_decimal:
+      mean: 5.747
+      sd: 36.32
+      min: 0
+      max: 500
   OMOP:4041557:
     method_type: fasted for minimum 12 hrs
     value_quantity__unit: mg/dL
@@ -1238,18 +2788,59 @@ MeasurementObservation:
     range_low__unit: mg/dL
     range_low__value_decimal: '16'
     value_quantity__unit: mg/dL
+    participant_fraction: 0.3554
+    records_per_participant: 11.77
+    visits:
+      FHS ORIGINAL EXAM 15: 0.3454
+      FHS ORIGINAL EXAM 20: 0.1701
+      FHS ORIGINAL EXAM 22: 0.1233
+      FHS ORIGINAL EXAM 23: 0.1077
+      FHS ORIGINAL EXAM 24: 0.08299
+      FHS ORIGINAL EXAM 25: 0.07145
+      FHS ORIGINAL EXAM 26: 0.04763
+      FHS ORIGINAL EXAM 27: 0.03141
+      FHS ORIGINAL EXAM 28: 0.02002
+    age_at_observation:
+      mean: 17610
+      sd: 4812
+      min: 1825
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 52.36
+      sd: 16.48
+      min: 9
+      max: 206
   OMOP:4041721:
     method_type: fasted for minimum 12 hrs
     value_quantity__unit: mg/dL
   OMOP:4041722:
     method_type: fasting minimum 12 hrs
     value_quantity__unit: mg/dL
+    participant_fraction: 0.2477
+    records_per_participant: 3.186
+    age_at_observation:
+      mean: 16820
+      sd: 4273
+      min: 1825
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 122.3
+      sd: 78.93
+      min: 20
+      max: 1487
   OMOP:4042061:
     method_type: fasted for minimum 12 hrs
     value_quantity__unit: mg/dL
   OMOP:4042590:
     method_type: fasting minimum 12 hrs
     value_quantity__unit: mg/dL
+    participant_fraction: 0.3366
+    records_per_participant: 2.5
+    age_at_observation:
+      mean: 22260
+      sd: 3715
+      min: 12040
+      max: 32480
   OMOP:4138462:
     method_type:
     - MEAN OF MAX IMT FOR BOTH LEFT AND RIGHT COMMON CAROTID ARTERIES IN DIASTOLE
@@ -1258,17 +2849,60 @@ MeasurementObservation:
     - Mean of the mean internal carotid IMT far wall both sides
     qualifier: AVERAGE
     value_quantity__unit: mm
+    participant_fraction: 0.2163
+    records_per_participant: 3.975
+    age_at_observation:
+      mean: 20420
+      sd: 3435
+      min: 10580
+      max: 31390
+    value_quantity__value_decimal:
+      mean: 0.674
+      sd: 0.244
+      min: 0.223
+      max: 4.17
   OMOP:4156660:
     method_type:
     - blood assay
     - fasting >= 8 hours
     value_quantity__unit: mg/dL
+    participant_fraction: 0.2967
+    records_per_participant: 7.914
+    age_at_observation:
+      mean: 17940
+      sd: 4412
+      min: 1825
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 99.57
+      sd: 23.68
+      min: 36
+      max: 411
   OMOP:4166120:
     method_type: Computed Tomography-Thoracic
     value_quantity__unit: mm3
+    participant_fraction: 0.1889
+    records_per_participant: 1
+    value_quantity__value_decimal:
+      mean: 145.1
+      sd: 400.5
+      min: 0
+      max: 6204
   OMOP:4184637:
     method_type: blood assay
     value_quantity__unit: '%'
+    participant_fraction: 0.2476
+    records_per_participant: 2.517
+    age_at_observation:
+      mean: 18670
+      sd: 4157
+      min: 6205
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 5.667
+      sd: 0.6292
+      min: 4
+      max: 14
   OMOP:4208414:
     method_type:
     - Particle Enhanced Immunonephelometry
@@ -1280,55 +2914,184 @@ MeasurementObservation:
     - '0.16'
     - '0.15'
     value_quantity__unit: mg/L
+    participant_fraction: 0.2993
+    records_per_participant: 6.126
+    age_at_observation:
+      mean: 17120
+      sd: 3994
+      min: 1825
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 3.381
+      sd: 6.823
+      min: 0.15
+      max: 255.8
   OMOP:4230543:
     method_type: blood assay
     range_low__unit: mg/dL
     range_low__value_decimal: '0.1'
     value_quantity__unit: mg/dL
+    participant_fraction: 0.3159
+    records_per_participant: 3.319
+    age_at_observation:
+      mean: 16120
+      sd: 3745
+      min: 1825
+      max: 31020
+    value_quantity__value_decimal:
+      mean: 0.6323
+      sd: 0.337
+      min: 0.1
+      max: 5.83
   OMOP:4263457:
     method_type: blood assay
     value_quantity__unit: '[IU]/L'
+    participant_fraction: 0.3151
+    records_per_participant: 3.278
+    age_at_observation:
+      mean: 16120
+      sd: 3745
+      min: 1825
+      max: 31020
+    value_quantity__value_decimal:
+      mean: 29.52
+      sd: 25.55
+      min: 1
+      max: 1937
   OMOP:4267147:
     method_type: blood assay
     value_quantity__unit: 10*3/uL
+    participant_fraction: 0.184
+    records_per_participant: 2.221
+    age_at_observation:
+      mean: 16860
+      sd: 3507
+      min: 6205
+      max: 31020
+    value_quantity__value_decimal:
+      mean: 243
+      sd: 62.05
+      min: 40
+      max: 817
   OMOP:4282779:
     value_enum:
-    - OMOP:40766945
-    - OMOP:45883458
-    - OMOP:45883537
-    - OMOP:45885135
+      shares:
+        OMOP:45885135: 0.3254
+        OMOP:40766945: 0.2903
+        OMOP:45883537: 0.2137
+        OMOP:45883458: 0.1705
+    participant_fraction: 0.6623
+    records_per_participant: 10.94
+    visits:
+      FHS ORIGINAL EXAM 12: 0.1202
+      FHS ORIGINAL EXAM 13: 0.1156
+      FHS ORIGINAL EXAM 14: 0.1058
+      FHS ORIGINAL EXAM 15: 0.09661
+      FHS ORIGINAL EXAM 17: 0.07852
+      FHS ORIGINAL EXAM 18: 0.06765
+      FHS ORIGINAL EXAM 11: 0.05989
+      FHS ORIGINAL EXAM 19: 0.0565
+      FHS ORIGINAL EXAM 20: 0.05114
+      FHS ORIGINAL EXAM 21: 0.04756
+      FHS ORIGINAL EXAM 22: 0.04157
+      FHS ORIGINAL EXAM 23: 0.03593
+      FHS ORIGINAL EXAM 24: 0.02801
+      FHS ORIGINAL EXAM 25: 0.02632
+      FHS ORIGINAL EXAM 26: 0.02128
+      FHS ORIGINAL EXAM 27: 0.01619
+      FHS ORIGINAL EXAM 28: 0.0119
+      FHS ORIGINAL EXAM 29: 0.008589
+      FHS ORIGINAL EXAM 30: 0.005555
+      FHS ORIGINAL EXAM 31: 0.003585
+      FHS ORIGINAL EXAM 32: 0.001576
+    age_at_observation:
+      mean: 19650
+      sd: 5154
+      min: 1825
+      max: 32480
   OMOP:42872742:
     method_type: Computed Tomography-Thoracic
     qualifier: AVERAGE
     value_quantity__unit: '{score}'
+    participant_fraction: 0.1889
+    records_per_participant: 2.336
+    value_quantity__value_decimal:
+      mean: 186.5
+      sd: 499.6
+      min: 0
+      max: 7629
   OMOP:43020498:
     method_type: Carotid Ultrasound
     value_quantity__unit: '%'
     value_quantity__value_concept:
-    - '0'
-    - 1-24
-    - 25-49
-    - 50-74
-    - 75-99
-    - '100'
+      shares:
+        '0': 0.466
+        1-24: 0.4098
+        25-49: 0.1115
+        50-74: 0.01143
+        75-99: 0.0009265
+        '100': 0.0003088
+    participant_fraction: 0.2146
+    records_per_participant: 1
+    age_at_observation:
+      mean: 20420
+      sd: 3435
+      min: 10580
+      max: 31390
   OMOP:43021859:
     method_type: Carotid Ultrasound
     value_quantity__unit: '%'
     value_quantity__value_concept:
-    - '0'
-    - 1-24
-    - 25-49
-    - 50-74
-    - 75-99
-    - '100'
+      shares:
+        '0': 0.4493
+        1-24: 0.4197
+        25-49: 0.1106
+        50-74: 0.0188
+        75-99: 0.0009245
+        '100': 0.0006163
+    participant_fraction: 0.2151
+    records_per_participant: 1
+    age_at_observation:
+      mean: 20420
+      sd: 3435
+      min: 10580
+      max: 31390
   OMOP:44805650:
     method_type: blood assay
     value_quantity__unit: mg/dL
+    participant_fraction: 0.2373
+    records_per_participant: 1
+    age_at_observation:
+      mean: 16860
+      sd: 3507
+      min: 6205
+      max: 31020
+    value_quantity__value_decimal:
+      mean: 0.1569
+      sd: 0.09014
+      min: 0
+      max: 2.2
   OMOP:606729:
     method_type:
     - calculated
     - Food Frequency Questionnaire
     value_quantity__unit: mg/d
+    participant_fraction: 0.2481
+    records_per_participant: 5.75
+    visits:
+      FHS ORIGINAL EXAM 20: 0.4042
+      FHS ORIGINAL EXAM 21: 0.3134
+      FHS ORIGINAL EXAM 22: 0.2824
+    age_at_observation:
+      mean: 19020
+      sd: 5002
+      min: 1825
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 2136
+      sd: 886.6
+      min: 0.01
+      max: 26880
 MeasurementObservationSet.observations:
   OBA:1001086:
     method_type:
@@ -1337,31 +3100,186 @@ MeasurementObservationSet.observations:
     - Electrocardiogram, cycle 1 lead V2
     - Electrocardiogram, cycle 1 lead V5
     - Electrocardiogram
+    together:
+    - OBA:1001086
+    - OMOP:4273023
+    - OMOP:4274406
     value_quantity__unit: ms
+    participant_fraction: 0.7386
+    records_per_participant: 5.707
+    visits:
+      FHS ORIGINAL EXAM 12: 0.2074
+      FHS ORIGINAL EXAM 13: 0.199
+      FHS ORIGINAL EXAM 14: 0.1818
+      FHS ORIGINAL EXAM 15: 0.1657
+      FHS ORIGINAL EXAM 17: 0.1334
+      FHS ORIGINAL EXAM 18: 0.1126
+    value_quantity__value_decimal:
+      mean: 83.93
+      sd: 14.71
+      min: 40
+      max: 660
+    age_at_observation:
+      mean: 18870
+      sd: 5242
+      min: 1825
+      max: 32480
   OMOP:3011505:
     method_type: calculated
     qualifier: MAXIMUM
+    together:
+    - OMOP:3011505
+    - OMOP:4176265
+    - OMOP:4241837
     value_quantity__unit: '{ratio}'
+    participant_fraction: 0.235
+    records_per_participant: 7.182
+    visits:
+      FHS ORIGINAL EXAM 19: 1
+    age_at_observation:
+      mean: 19410
+      sd: 5036
+      min: 1825
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 0.7342
+      sd: 0.08448
+      min: 0.01
+      max: 0.99
   OMOP:4152194:
     body_position: SITTING_POSITION
     body_site: Right arm
     method_type: auscultatory method
     qualifier: AVERAGE
+    together:
+    - OMOP:4152194
+    - OMOP:4154790
     value_quantity__unit: mm[Hg]
+    participant_fraction: 0.3618
+    records_per_participant: 26.57
+    visits:
+      FHS ORIGINAL EXAM 12: 0.1052
+      FHS ORIGINAL EXAM 13: 0.1009
+      FHS ORIGINAL EXAM 11: 0.09477
+      FHS ORIGINAL EXAM 14: 0.09218
+      FHS ORIGINAL EXAM 15: 0.084
+      FHS ORIGINAL EXAM 16: 0.07488
+      FHS ORIGINAL EXAM 17: 0.06777
+      FHS ORIGINAL EXAM 18: 0.05778
+      FHS ORIGINAL EXAM 19: 0.04825
+      FHS ORIGINAL EXAM 20: 0.04363
+      FHS ORIGINAL EXAM 21: 0.04058
+      FHS ORIGINAL EXAM 22: 0.03551
+      FHS ORIGINAL EXAM 23: 0.03058
+      FHS ORIGINAL EXAM 25: 0.0223
+      FHS ORIGINAL EXAM 28: 0.01992
+      FHS ORIGINAL EXAM 24: 0.01807
+      FHS ORIGINAL EXAM 26: 0.01804
+      FHS ORIGINAL EXAM 29: 0.01429
+      FHS ORIGINAL EXAM 27: 0.01365
+      FHS ORIGINAL EXAM 30: 0.009054
+      FHS ORIGINAL EXAM 31: 0.005902
+      FHS ORIGINAL EXAM 32: 0.002683
+    age_at_observation:
+      mean: 18830
+      sd: 5021
+      min: 1825
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 130.7
+      sd: 21.24
+      min: 52
+      max: 295
   OMOP:4154790:
     body_position: SITTING_POSITION
     body_site: Right arm
     method_type: auscultatory method
     qualifier: AVERAGE
+    together:
+    - OMOP:4152194
+    - OMOP:4154790
     value_quantity__unit: mm[Hg]
+    participant_fraction: 0.3618
+    records_per_participant: 26.55
+    visits:
+      FHS ORIGINAL EXAM 12: 0.1053
+      FHS ORIGINAL EXAM 13: 0.101
+      FHS ORIGINAL EXAM 11: 0.09482
+      FHS ORIGINAL EXAM 14: 0.09224
+      FHS ORIGINAL EXAM 15: 0.08402
+      FHS ORIGINAL EXAM 16: 0.07493
+      FHS ORIGINAL EXAM 17: 0.06781
+      FHS ORIGINAL EXAM 18: 0.05778
+      FHS ORIGINAL EXAM 19: 0.04822
+      FHS ORIGINAL EXAM 20: 0.04362
+      FHS ORIGINAL EXAM 21: 0.0406
+      FHS ORIGINAL EXAM 22: 0.0355
+      FHS ORIGINAL EXAM 23: 0.03053
+      FHS ORIGINAL EXAM 25: 0.02221
+      FHS ORIGINAL EXAM 28: 0.01993
+      FHS ORIGINAL EXAM 24: 0.01809
+      FHS ORIGINAL EXAM 26: 0.01788
+      FHS ORIGINAL EXAM 29: 0.01429
+      FHS ORIGINAL EXAM 27: 0.01366
+      FHS ORIGINAL EXAM 30: 0.009059
+      FHS ORIGINAL EXAM 31: 0.005905
+      FHS ORIGINAL EXAM 32: 0.002617
+    age_at_observation:
+      mean: 18830
+      sd: 5021
+      min: 1825
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 77.87
+      sd: 11.56
+      min: 25
+      max: 163
   OMOP:4176265:
     method_type: spirometry
     qualifier: MAXIMUM
+    together:
+    - OMOP:4176265
+    - OMOP:4241837
     value_quantity__unit: L
+    participant_fraction: 0.2505
+    records_per_participant: 9.014
+    visits:
+      FHS ORIGINAL EXAM 19: 0.6038
+      FHS ORIGINAL EXAM 16: 0.2117
+      FHS ORIGINAL EXAM 17: 0.1845
+    age_at_observation:
+      mean: 18450
+      sd: 5287
+      min: 1825
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 3.601
+      sd: 1.158
+      min: 0.04
+      max: 7.991
   OMOP:4241837:
     method_type: spirometry
     qualifier: MAXIMUM
+    together:
+    - OMOP:4176265
+    - OMOP:4241837
     value_quantity__unit: L
+    participant_fraction: 0.2505
+    records_per_participant: 9.037
+    visits:
+      FHS ORIGINAL EXAM 19: 0.6038
+      FHS ORIGINAL EXAM 16: 0.2117
+      FHS ORIGINAL EXAM 17: 0.1844
+    age_at_observation:
+      mean: 19070
+      sd: 5241
+      min: 1825
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 2.69
+      sd: 0.9237
+      min: 0.04
+      max: 6.91
   OMOP:4273023:
     method_type:
     - Electrocardiogram, cycle 1 lead II
@@ -1369,38 +3287,412 @@ MeasurementObservationSet.observations:
     - Electrocardiogram, cycle 1 lead V2
     - Electrocardiogram, cycle 1 lead V5
     - Electrocardiogram
+    together:
+    - OBA:1001086
+    - OMOP:4273023
+    - OMOP:4274406
     value_quantity__unit: ms
+    participant_fraction: 0.735
+    records_per_participant: 6.996
+    visits:
+      FHS ORIGINAL EXAM 12: 0.2074
+      FHS ORIGINAL EXAM 13: 0.1989
+      FHS ORIGINAL EXAM 14: 0.1818
+      FHS ORIGINAL EXAM 15: 0.1657
+      FHS ORIGINAL EXAM 17: 0.1334
+      FHS ORIGINAL EXAM 18: 0.1127
+    value_quantity__value_decimal:
+      mean: 382.4
+      sd: 36.77
+      min: 10
+      max: 800
+    age_at_observation:
+      mean: 18870
+      sd: 5242
+      min: 1825
+      max: 32480
   OMOP:4274406:
     method_type:
     - Electrocardiogram, cycle 1 lead II
     - Electrocardiogram, cycle 2 lead II
     - Electrocardiogram, cycle 1 lead V2
     - Electrocardiogram, cycle 1 lead V5
+    together:
+    - OBA:1001086
+    - OMOP:4273023
+    - OMOP:4274406
     value_quantity__unit: ms
+    participant_fraction: 0.7342
+    records_per_participant: 2.712
+    value_quantity__value_decimal:
+      mean: 149.5
+      sd: 23.35
+      min: 62
+      max: 305
 Observation:
   OMOP:4076114:
     value_quantity__unit: USD
+    participant_fraction: 0.2675
+    records_per_participant: 2.839
+    age_at_observation:
+      mean: 16100
+      sd: 3972
+      min: 1825
+      max: 32480
 Procedure:
   OMOP:4184832:
     procedure_provenance: PATIENT_SELF_REPORT
     procedure_status:
-    - ABSENT
-    - UNKNOWN
-    - PRESENT
+      shares:
+        ABSENT: 0.9817
+        PRESENT: 0.01798
+        UNKNOWN: 0.0003627
+    participant_fraction: 0.2437
+    records_per_participant: 5.249
+    visits:
+      FHS ORIGINAL EXAM 21: 0.2364
+      FHS ORIGINAL EXAM 22: 0.2181
+      FHS ORIGINAL EXAM 24: 0.1475
+      FHS ORIGINAL EXAM 25: 0.1388
+      FHS ORIGINAL EXAM 26: 0.1119
+      FHS ORIGINAL EXAM 27: 0.08494
+      FHS ORIGINAL EXAM 28: 0.06236
   OMOP:4336464:
     procedure_provenance: PATIENT_SELF_REPORT
     procedure_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.988
+        PRESENT: 0.01186
+        UNKNOWN: 0.000113
+    participant_fraction: 0.2673
+    records_per_participant: 2.195
+    visits:
+      FHS ORIGINAL EXAM 21: 1
 SdohObservation:
   EDUCATIONAL_ATTAINMENT:
     category: EDUCATIONAL_ATTAINMENT
     value_enum:
-    - 8TH_GRADE_OR_LESS
-    - HIGH_SCHOOL_NO_DIPLOMA
-    - HIGH_SCHOOL_GRADUATE_GED
-    - SOME_COLLEGE_OR_TECH_NO_DEGREE
-    - COLLEGE_OR_TECH_WITH_DEGREE
-    - MASTERS_OR_DOCTORAL_DEGREE
-    - UNKNOWN
+      shares:
+        HIGH_SCHOOL_GRADUATE_GED: 0.261
+        8TH_GRADE_OR_LESS: 0.253
+        COLLEGE_OR_TECH_WITH_DEGREE: 0.1827
+        HIGH_SCHOOL_NO_DIPLOMA: 0.1347
+        SOME_COLLEGE_OR_TECH_NO_DEGREE: 0.09525
+        MASTERS_OR_DOCTORAL_DEGREE: 0.07333
+        UNKNOWN: 0
+    participant_fraction: 0.3237
+    records_per_participant: 1.681
+    age_at_observation:
+      mean: 14890
+      sd: 3807
+      min: 1825
+      max: 30300
+Visit:
+  FHS ORIGINAL EXAM 11:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 1
+    age_at_visit_start:
+      mean: 22730
+      sd: 2935
+      min: 17880
+      max: 29560
+    age_at_visit_end:
+      mean: 22730
+      sd: 2935
+      min: 17880
+      max: 29560
+  FHS ORIGINAL EXAM 12:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 1
+    age_at_visit_start:
+      mean: 23420
+      sd: 2909
+      min: 18250
+      max: 30300
+    age_at_visit_end:
+      mean: 23420
+      sd: 2909
+      min: 18250
+      max: 30300
+  FHS ORIGINAL EXAM 13:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 1
+    age_at_visit_start:
+      mean: 24060
+      sd: 2865
+      min: 18980
+      max: 31020
+    age_at_visit_end:
+      mean: 24060
+      sd: 2865
+      min: 18980
+      max: 31020
+  FHS ORIGINAL EXAM 14:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 1
+    age_at_visit_start:
+      mean: 24650
+      sd: 2819
+      min: 19710
+      max: 32120
+    age_at_visit_end:
+      mean: 24650
+      sd: 2819
+      min: 19710
+      max: 32120
+  FHS ORIGINAL EXAM 15:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 1
+    age_at_visit_start:
+      mean: 25220
+      sd: 2782
+      min: 20440
+      max: 32480
+    age_at_visit_end:
+      mean: 25220
+      sd: 2782
+      min: 20440
+      max: 32480
+  FHS ORIGINAL EXAM 16:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 1
+    age_at_visit_start:
+      mean: 25700
+      sd: 2621
+      min: 21170
+      max: 32480
+    age_at_visit_end:
+      mean: 25700
+      sd: 2621
+      min: 21170
+      max: 32480
+  FHS ORIGINAL EXAM 17:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 1
+    age_at_visit_start:
+      mean: 26340
+      sd: 2628
+      min: 21900
+      max: 32480
+    age_at_visit_end:
+      mean: 26340
+      sd: 2628
+      min: 21900
+      max: 32480
+  FHS ORIGINAL EXAM 18:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 1
+    age_at_visit_start:
+      mean: 26830
+      sd: 2455
+      min: 22630
+      max: 32480
+    age_at_visit_end:
+      mean: 26830
+      sd: 2455
+      min: 22630
+      max: 32480
+  FHS ORIGINAL EXAM 19:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 1
+    age_at_visit_start:
+      mean: 27300
+      sd: 2292
+      min: 23360
+      max: 32480
+    age_at_visit_end:
+      mean: 27300
+      sd: 2292
+      min: 23360
+      max: 32480
+  FHS ORIGINAL EXAM 20:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 1
+    age_at_visit_start:
+      mean: 27920
+      sd: 2217
+      min: 24460
+      max: 32480
+    age_at_visit_end:
+      mean: 27920
+      sd: 2217
+      min: 24460
+      max: 32480
+  FHS ORIGINAL EXAM 21:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 1
+    age_at_visit_start:
+      mean: 28580
+      sd: 2159
+      min: 24820
+      max: 32480
+    age_at_visit_end:
+      mean: 28580
+      sd: 2159
+      min: 24820
+      max: 32480
+  FHS ORIGINAL EXAM 22:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 1
+    age_at_visit_start:
+      mean: 29090
+      sd: 2070
+      min: 25550
+      max: 32480
+    age_at_visit_end:
+      mean: 29090
+      sd: 2070
+      min: 25550
+      max: 32480
+  FHS ORIGINAL EXAM 23:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 1
+    age_at_visit_start:
+      mean: 29470
+      sd: 1792
+      min: 26280
+      max: 32480
+    age_at_visit_end:
+      mean: 29470
+      sd: 1792
+      min: 26280
+      max: 32480
+  FHS ORIGINAL EXAM 24:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 1
+    age_at_visit_start:
+      mean: 30080
+      sd: 1646
+      min: 27010
+      max: 32480
+    age_at_visit_end:
+      mean: 30080
+      sd: 1646
+      min: 27010
+      max: 32480
+  FHS ORIGINAL EXAM 25:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 1
+    age_at_visit_start:
+      mean: 30740
+      sd: 1639
+      min: 27740
+      max: 32480
+    age_at_visit_end:
+      mean: 30740
+      sd: 1639
+      min: 27740
+      max: 32480
+  FHS ORIGINAL EXAM 26:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 1
+    age_at_visit_start:
+      mean: 31300
+      sd: 1504
+      min: 28470
+      max: 32480
+    age_at_visit_end:
+      mean: 31300
+      sd: 1504
+      min: 28470
+      max: 32480
+  FHS ORIGINAL EXAM 27:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 1
+    age_at_visit_start:
+      mean: 31850
+      sd: 1406
+      min: 29930
+      max: 32480
+    age_at_visit_end:
+      mean: 31850
+      sd: 1406
+      min: 29930
+      max: 32480
+  FHS ORIGINAL EXAM 28:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 1
+    age_at_visit_start:
+      mean: 32420
+      sd: 1318
+      min: 30660
+      max: 32480
+    age_at_visit_end:
+      mean: 32420
+      sd: 1318
+      min: 30660
+      max: 32480
+  FHS ORIGINAL EXAM 29:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 1
+    age_at_visit_start:
+      mean: 33110
+      sd: 1211
+      min: 31020
+      max: 32480
+    age_at_visit_end:
+      mean: 33110
+      sd: 1211
+      min: 31020
+      max: 32480
+  FHS ORIGINAL EXAM 30:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 1
+    age_at_visit_start:
+      mean: 33650
+      sd: 1084
+      min: 32120
+      max: 32480
+    age_at_visit_end:
+      mean: 33650
+      sd: 1084
+      min: 32120
+      max: 32480
+  FHS ORIGINAL EXAM 31:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 1
+    age_at_visit_start:
+      mean: 34140
+      sd: 779.6
+      min: 32850
+      max: 32480
+    age_at_visit_end:
+      mean: 34140
+      sd: 779.6
+      min: 32850
+      max: 32480
+  FHS ORIGINAL EXAM 32:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 1
+    age_at_visit_start:
+      mean: 34910
+      sd: 929.7
+      min: 33940
+      max: 32480
+    age_at_visit_end:
+      mean: 34910
+      sd: 929.7
+      min: 33940
+      max: 32480

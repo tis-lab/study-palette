@@ -45,6 +45,8 @@ import yaml
 # The slot that says what a record is about, in the classes that have one.
 CONCEPT_SLOTS = ("observation_type", "condition_concept", "procedure_concept", "drug_concept")
 SEP = "__"
+# Classes with no concept that are still described, as one entry under the class's name.
+UNKEYED = ("Demography",)
 CURIE = re.compile(r"""["']([A-Za-z][\w.]*:[\w.\-]+)["']""")
 # A slot read from one variable, as it is or scaled: {phv} * 0.001, {phv} / 100.
 SCALED = re.compile(r"^\{(?:pht\d+\.)?(phv\d+)\}(?:\s*([*/])\s*([\d.]+))?$")
@@ -138,14 +140,19 @@ def expression(slots, name):
     return str(derivation.get("expr") or "") if isinstance(derivation, dict) else ""
 
 
-def observe(slots, summaries, seen, prefix="", visit_slot="associated_visit"):
-    """Gather, for one class derivation, what the summaries say about each slot it reads from a variable."""
+def observe(slots, summaries, seen, prefix="", visit_slot="associated_visit", outer=None):
+    """
+    Gather, for one class derivation, what the summaries say about each slot it reads from a variable.
+
+    A nested object belongs to the visit and the participant of the record
+    that holds it, whose slots are given as `outer`.
+    """
     if not prefix:
         # Which visit the records belong to, and how many rows the table they come from has.
-        visit = VISIT_KEY.search(expression(slots, visit_slot))
+        visit = VISIT_KEY.search(expression(outer or slots, visit_slot))
         if visit:
             seen["visit"] = visit.group(1)
-        subject = VARIABLE.search(expression(slots, "associated_participant"))
+        subject = VARIABLE.search(expression(outer or slots, "associated_participant"))
         if subject and summaries.get(subject.group(0)):
             seen["rows"] = summaries[subject.group(0)]["n"]
     for name, derivation in (slots or {}).items():
@@ -279,32 +286,46 @@ def fixed_values(slots, prefix=""):
     return found
 
 
-def walk(class_name, derivation, universe, uncounted, summaries=None, observed=None):
-    """Record the concepts one class derivation maps, and descend into the classes nested in it."""
+def walk(class_name, derivation, universe, uncounted, summaries=None, observed=None, outer=None, together=None):
+    """
+    Record the concepts one class derivation maps, and descend into the classes nested in it.
+
+    For a nested derivation, `outer` is the slots of the record that holds it
+    and `together` the concepts nested alongside it.
+    """
     slots = (derivation or {}).get("slot_derivations") or {}
     # A visit is told apart by its name, as the specs give it.
     is_visit = class_name == "Visit" and "name" in slots
     concept_slot = "name" if is_visit else next((slot for slot in CONCEPT_SLOTS if slot in slots), None)
-    if concept_slot:
-        concepts = concepts_of(slots[concept_slot])
+    if concept_slot or class_name in UNKEYED:
+        # A class with no concept is described once, under its own name.
+        concepts = concepts_of(slots[concept_slot]) if concept_slot else [class_name]
         if not concepts:
             uncounted.add(class_name)
         fixed = fixed_values(slots)
         fixed.pop(concept_slot, None)
         seen_here = {}
         if summaries and len(concepts) == 1:
-            observe(slots, summaries, seen_here, visit_slot="id" if is_visit else "associated_visit")
+            observe(slots, summaries, seen_here, visit_slot="id" if is_visit else "associated_visit", outer=outer)
         for concept in concepts:
             known = universe.setdefault(class_name, {}).setdefault(concept, {})
+            if together and len(together) > 1:
+                known.setdefault("together", together)
             for name, values in fixed.items():
                 seen = known.setdefault(name, [])
                 seen.extend(value for value in values if value not in seen)
             if seen_here:
                 observed.setdefault(class_name, {}).setdefault(concept, []).append(seen_here)
     for name, slot in slots.items():
-        for _, inner in nested(slot):
-            if any(s in (inner.get("slot_derivations") or {}) for s in CONCEPT_SLOTS):
-                walk(f"{class_name}.{name}", inner, universe, uncounted, summaries, observed)
+        held = [
+            inner for _, inner in nested(slot) if any(s in (inner.get("slot_derivations") or {}) for s in CONCEPT_SLOTS)
+        ]
+        beside = []
+        for inner in held:
+            inner_slots = inner["slot_derivations"]
+            beside += concepts_of(inner_slots[next(s for s in CONCEPT_SLOTS if s in inner_slots)])
+        for inner in held:
+            walk(f"{class_name}.{name}", inner, universe, uncounted, summaries, observed, slots, sorted(set(beside)))
 
 
 def whole(derivation):
@@ -370,7 +391,10 @@ def tidy(universe, described=None):
     return {
         class_name: {
             concept: {
-                **{name: values[0] if len(values) == 1 else values for name, values in sorted(fixed.items())},
+                **{
+                    name: values[0] if len(values) == 1 and name != "together" else values
+                    for name, values in sorted(fixed.items())
+                },
                 **described.get(class_name, {}).get(concept, {}),
             }
             for concept, fixed in sorted(concepts.items())

@@ -51,6 +51,10 @@ SPEC = """
                   value: OMOP:9
                 body_position:
                   value: SITTING_POSITION
+          - MeasurementObservation:
+              slot_derivations:
+                observation_type:
+                  value: OMOP:8
 - class_derivations:
     Demography:
       slot_derivations:
@@ -77,7 +81,13 @@ def test_concepts_and_their_fixed_values_are_read(tmp_path):
             },
         },
         "MeasurementObservation": {"OBA:1": {"method_type": "blood assay", "value_quantity__unit": "g/dL"}},
-        "MeasurementObservationSet.observations": {"OMOP:9": {"body_position": "SITTING_POSITION"}},
+        # Objects nested in one record name each other, so they can be emitted together.
+        "MeasurementObservationSet.observations": {
+            "OMOP:8": {"together": ["OMOP:8", "OMOP:9"]},
+            "OMOP:9": {"body_position": "SITTING_POSITION", "together": ["OMOP:8", "OMOP:9"]},
+        },
+        # A class with no concept is described once, under its own name.
+        "Demography": {"Demography": {}},
     }
 
 
@@ -187,7 +197,7 @@ def test_dbgap_summaries_describe_each_concept(tmp_path):
 def test_file_that_is_not_a_spec_is_skipped(tmp_path):
     (tmp_path / "_ids.yaml").write_text("mint_ids: true\nclass_defaults:\n  Person: {mint_ids: false}\n")
     universe, _, _, _ = read_specs(specs(tmp_path))
-    assert set(universe) == {"Condition", "MeasurementObservation", "MeasurementObservationSet.observations"}
+    assert "Person" not in universe and "Condition" in universe
 
 
 def test_record_stated_outright_is_read_whole(tmp_path):

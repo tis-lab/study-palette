@@ -6,30 +6,51 @@ Condition:
     - PATIENT_SELF_REPORT_DR_CONFIRMED
     - STUDY_RECORD
     condition_status:
-    - HISTORICAL
-    - ABSENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.964
+        HISTORICAL: 0.03167
+        UNKNOWN: 0.004344
     relationship_to_participant: ONESELF
+    participant_fraction: 1
+    records_per_participant: 1.068
+    visits:
+      JHS AFU: 0.9365
+      JHS Exam 2: 0.0329
+      JHS Exam 3: 0.03061
   HP:0001712:
     associated_evidence: Electrocardiogram
     condition_provenance: STUDY_RECORD
     condition_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.9239
+        PRESENT: 0.07608
     relationship_to_participant: ONESELF
+    participant_fraction: 0.6364
+    records_per_participant: 1
+    visits:
+      JHS Exam 1: 1
   HP:0002170:
     condition_provenance: PHYSICIAN_ADJUDICATION
     condition_status:
     - PRESENT
     - ABSENT
     relationship_to_participant: ONESELF
+    participant_fraction: 0.06953
+    records_per_participant: 1
+    visits:
+      JHS STROKE: 1
   HP:0002625:
     condition_provenance: PATIENT_SELF_REPORT_DR_CONFIRMED
     condition_status:
-    - ABSENT
-    - UNKNOWN
-    - HISTORICAL
+      shares:
+        ABSENT: 0.9812
+        HISTORICAL: 0.01754
+        UNKNOWN: 0.001266
     relationship_to_participant: ONESELF
+    participant_fraction: 1
+    records_per_participant: 1.563
+    visits:
+      JHS AFU: 1
   MONDO:0004979:
     associated_evidence:
     - Analysis derived
@@ -39,49 +60,88 @@ Condition:
     - PATIENT_SELF_REPORT
     - STUDY_RECORD
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
-    - HISTORICAL
+      shares:
+        ABSENT: 0.9395
+        PRESENT: 0.0378
+        HISTORICAL: 0.02228
+        UNKNOWN: 0.0004312
     relationship_to_participant: ONESELF
+    participant_fraction: 1
+    records_per_participant: 1.215
+    visits:
+      JHS AFU: 0.8232
+      JHS Exam 1: 0.1172
+      JHS Exam 2: 0.03132
+      JHS Exam 3: 0.02834
   MONDO:0004981:
     associated_evidence: Analysis derived
     condition_provenance:
     - PATIENT_SELF_REPORT_DR_CONFIRMED
     - STUDY_RECORD
     condition_status:
-    - PRESENT
-    - ABSENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.8936
+        PRESENT: 0.1016
+        UNKNOWN: 0.004869
     relationship_to_participant: ONESELF
+    participant_fraction: 1
+    records_per_participant: 1.326
+    visits:
+      JHS AFU: 0.754
+      JHS Exam 1: 0.1426
+      JHS Exam 3: 0.1034
   MONDO:0004995:
     condition_provenance: PATIENT_SELF_REPORT
     condition_status:
     - ABSENT
     - PRESENT
     relationship_to_participant: ONESELF
+    participant_fraction: 1
+    records_per_participant: 2.525
+    visits:
+      JHS Exam 1: 0.396
+      JHS Exam 2: 0.3167
+      JHS Exam 3: 0.2873
   MONDO:0005002:
     condition_provenance: PATIENT_SELF_REPORT
     condition_status:
-    - PRESENT
-    - ABSENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9839
+        PRESENT: 0.01516
+        UNKNOWN: 0.0009677
     relationship_to_participant: ONESELF
+    participant_fraction: 0.7984
+    records_per_participant: 1
+    visits:
+      JHS Exam 2: 1
   MONDO:0005010:
     condition_provenance: PATIENT_SELF_REPORT
     condition_status:
     - ABSENT
     - PRESENT
     relationship_to_participant: ONESELF
+    participant_fraction: 1
+    records_per_participant: 1.725
+    visits:
+      JHS Exam 1: 0.5796
+      JHS Exam 3: 0.4204
   MONDO:0005015:
     condition_provenance:
     - PATIENT_SELF_REPORT_DR_CONFIRMED
     - PATIENT_SELF_REPORT
     condition_status:
-    - PRESENT
-    - ABSENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.7901
+        PRESENT: 0.2077
+        UNKNOWN: 0.002246
     relationship_to_participant: ONESELF
+    participant_fraction: 1
+    records_per_participant: 2.014
+    visits:
+      JHS AFU: 0.4965
+      JHS Exam 2: 0.1818
+      JHS Exam 3: 0.1661
+      JHS Exam 1: 0.1556
   MONDO:0005044:
     condition_provenance:
     - PATIENT_SELF_REPORT_DR_CONFIRMED
@@ -91,15 +151,28 @@ Condition:
     - ABSENT
     - UNKNOWN
     relationship_to_participant: ONESELF
+    participant_fraction: 1
+    records_per_participant: 3.524
+    visits:
+      JHS Exam 1: 0.5672
+      JHS Exam 2: 0.227
+      JHS Exam 3: 0.2059
   MONDO:0005068:
     condition_provenance:
     - PATIENT_SELF_REPORT
     - PATIENT_SELF_REPORT_DR_CONFIRMED
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9771
+        PRESENT: 0.02161
+        UNKNOWN: 0.00129
     relationship_to_participant: ONESELF
+    participant_fraction: 1
+    records_per_participant: 6.115
+    visits:
+      JHS Exam 1: 0.4894
+      JHS Exam 2: 0.3919
+      JHS Exam 3: 0.1186
   MONDO:0005098:
     associated_evidence: Analysis derived
     condition_provenance:
@@ -108,134 +181,344 @@ Condition:
     - PHYSICIAN_ADJUDICATION
     - STUDY_RECORD
     condition_status:
-    - ABSENT
-    - PRESENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.986
+        PRESENT: 0.01351
+        UNKNOWN: 0.0005284
     relationship_to_participant:
     - OMOP:4277283
     - OMOP:4321888
     - OMOP:4218412
     - OMOP:4326600
     - ONESELF
+    participant_fraction: 1
+    records_per_participant: 2.7
+    visits:
+      JHS AFU: 0.3703
+      JHS Exam 1: 0.2598
+      JHS Exam 3: 0.2136
+      JHS Exam 2: 0.1165
+      JHS ISTROKE: 0.03717
+      JHS STROKE: 0.002585
   MONDO:0005099:
     condition_provenance: PHYSICIAN_ADJUDICATION
     condition_status:
     - PRESENT
     - ABSENT
     relationship_to_participant: ONESELF
+    participant_fraction: 0.06953
+    records_per_participant: 1
+    visits:
+      JHS STROKE: 1
   MONDO:0005252:
     condition_provenance:
     - PATIENT_SELF_REPORT_DR_CONFIRMED
     - PATIENT_SELF_REPORT
     condition_status:
-    - PRESENT
-    - ABSENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9629
+        PRESENT: 0.03455
+        UNKNOWN: 0.002509
     relationship_to_participant: ONESELF
+    participant_fraction: 1
+    records_per_participant: 2.02
+    visits:
+      JHS AFU: 0.7823
+      JHS HEART FAILURE EVENTS: 0.08182
+      JHS Exam 2: 0.07039
+      JHS Exam 3: 0.06552
   MONDO:0005279:
     condition_provenance: PATIENT_SELF_REPORT_DR_CONFIRMED
     condition_status:
-    - ABSENT
-    - UNKNOWN
-    - HISTORICAL
+      shares:
+        ABSENT: 0.9938
+        HISTORICAL: 0.005688
+        UNKNOWN: 0.0005429
     relationship_to_participant: ONESELF
+    participant_fraction: 1
+    records_per_participant: 1.562
+    visits:
+      JHS AFU: 1
   MONDO:0005294:
     condition_provenance: PATIENT_SELF_REPORT_DR_CONFIRMED
     condition_status:
-    - ABSENT
-    - HISTORICAL
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9808
+        HISTORICAL: 0.0153
+        UNKNOWN: 0.003874
     relationship_to_participant: ONESELF
+    participant_fraction: 1
+    records_per_participant: 1
+    visits:
+      JHS AFU: 1
   MONDO:0005394:
     condition_provenance: PHYSICIAN_ADJUDICATION
     condition_status:
     - PRESENT
     - ABSENT
     relationship_to_participant: ONESELF
+    participant_fraction: 0.06953
+    records_per_participant: 2
+    visits:
+      JHS STROKE: 1
   MONDO:0006920:
     condition_provenance: PATIENT_SELF_REPORT
     relationship_to_participant: ONESELF
   MONDO:0011122:
     condition_provenance: CASE_REPORT_FORM
     condition_status:
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 1
+        PRESENT: 0
     relationship_to_participant: ONESELF
+    participant_fraction: 0.4558
+    records_per_participant: 2.425
+    visits:
+      JHS Exam 1: 0.4123
+      JHS Exam 2: 0.3098
+      JHS Exam 3: 0.2779
+    age_at_condition_start:
+      mean: 21630
+      sd: 4683
+      min: 7519
+      max: 32480
+Demography:
+  Demography:
+    race: OMOP:8516
+    sex:
+    - OMOP:8532
+    - OMOP:8507
+    participant_fraction: 1
+    records_per_participant: 2.7
+    visits:
+      JHS Exam 1: 0.3703
+      JHS Exam 3: 0.3334
+      JHS Exam 2: 0.2962
 DrugExposure:
   ATC:A10:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - UNKNOWN
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.7436
+        PRESENT: 0.2551
+        UNKNOWN: 0.001297
+    participant_fraction: 1
+    records_per_participant: 1
+    visits:
+      JHS AFU: 1
   ATC:C02:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - UNKNOWN
-    - ABSENT
-    - PRESENT
+      shares:
+        PRESENT: 0.6808
+        ABSENT: 0.3181
+        UNKNOWN: 0.001134
+    participant_fraction: 1
+    records_per_participant: 1.254
+    visits:
+      JHS AFU: 0.7978
+      JHS Exam 1: 0.07728
+      JHS Exam 2: 0.06547
+      JHS Exam 3: 0.0595
   ATC:C03:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
     - ABSENT
     - PRESENT
+    participant_fraction: 1
+    records_per_participant: 2.525
+    visits:
+      JHS Exam 1: 0.396
+      JHS Exam 2: 0.3167
+      JHS Exam 3: 0.2873
   ATC:C07A:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
     - ABSENT
     - PRESENT
+    participant_fraction: 1
+    records_per_participant: 2.525
+    visits:
+      JHS Exam 1: 0.396
+      JHS Exam 2: 0.3167
+      JHS Exam 3: 0.2873
   ATC:C08:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
     - ABSENT
     - PRESENT
+    participant_fraction: 1
+    records_per_participant: 2.525
+    visits:
+      JHS Exam 1: 0.396
+      JHS Exam 2: 0.3167
+      JHS Exam 3: 0.2873
   ATC:C10AA:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
     - ABSENT
     - PRESENT
+    participant_fraction: 1
+    records_per_participant: 2.525
+    visits:
+      JHS Exam 1: 0.396
+      JHS Exam 2: 0.3167
+      JHS Exam 3: 0.2873
   MeSH:D007328:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
     - ABSENT
     - PRESENT
+    participant_fraction: 1
+    records_per_participant: 2.7
+    visits:
+      JHS Exam 1: 0.3703
+      JHS Exam 3: 0.3334
+      JHS Exam 2: 0.2962
   RxCUI:1191:
     exposure_provenance: PATIENT_SELF_REPORTED_MEDICATION
     exposure_status:
-    - UNKNOWN
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.5743
+        PRESENT: 0.424
+        UNKNOWN: 0.001774
+    participant_fraction: 1
+    records_per_participant: 1.123
+    visits:
+      JHS AFU: 0.8905
+      JHS Exam 1: 0.04289
+      JHS Exam 2: 0.03635
+      JHS Exam 3: 0.03022
 MeasurementObservation:
   OBA:0003277:
     method_type: blood assay
     value_quantity__unit: fL
+    participant_fraction: 0.8694
+    records_per_participant: 1
+    visits:
+      JHS Exam 1: 1
+    value_quantity__value_decimal:
+      mean: 9.212
+      sd: 0.9376
+      min: 6.3
+      max: 14.2
   OBA:0003460:
     method_type: blood assay
     value_quantity__unit: fL
+    participant_fraction: 0.8697
+    records_per_participant: 1
+    visits:
+      JHS Exam 1: 1
+    value_quantity__value_decimal:
+      mean: 87.07
+      sd: 6.414
+      min: 53.2
+      max: 117.9
   OBA:1000032:
     body_position: ORTHOSTATIC_BODY_POSITION
     body_site: Hip
     method_type: anthropometry
     value_quantity__unit: cm
+    participant_fraction: 0.7963
+    records_per_participant: 3.799
+    visits:
+      JHS Exam 2: 0.5264
+      JHS Exam 3: 0.4736
+    value_quantity__value_decimal:
+      mean: 95.72
+      sd: 33
+      min: 27
+      max: 203.5
+    age_at_observation:
+      mean: 22480
+      sd: 4484
+      min: 9417
+      max: 32480
   OBA:1001085:
     body_position: ORTHOSTATIC_BODY_POSITION
     body_site: Abdomen
     method_type: anthropometry
     value_quantity__unit: cm
+    participant_fraction: 0.9974
+    records_per_participant: 4.029
+    visits:
+      JHS Exam 2: 0.3963
+      JHS Exam 3: 0.3554
+      JHS Exam 1: 0.2482
+    value_quantity__value_decimal:
+      mean: 90.34
+      sd: 28.85
+      min: 23
+      max: 244
+    age_at_observation:
+      mean: 21630
+      sd: 4683
+      min: 7519
+      max: 32480
   OBA:1001086:
     body_position: SUPINE_BODY_POSITION
     method_type: Electrocardiogram
     value_quantity__unit: ms
+    participant_fraction: 0.9799
+    records_per_participant: 1.722
+    visits:
+      JHS Exam 1: 0.5808
+      JHS Exam 3: 0.4192
+    age_at_observation:
+      mean: 21410
+      sd: 4741
+      min: 7519
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 92.46
+      sd: 15.72
+      min: 62
+      max: 208
   OBA:1001087:
     body_position: SUPINE_BODY_POSITION
     method_type: Electrocardiogram
     value_quantity__unit: '{beats}/min'
+    participant_fraction: 0.9972
+    records_per_participant: 7.37
+    visits:
+      JHS Exam 1: 0.4993
+      JHS Exam 3: 0.3921
+      JHS Exam 2: 0.1086
+    age_at_observation:
+      mean: 21410
+      sd: 4741
+      min: 7519
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 54.72
+      sd: 18
+      min: 1
+      max: 148
   OBA:2040171:
     method_type: questionnaire
     value_quantity__unit: h
+    participant_fraction: 0.9928
+    records_per_participant: 1.804
+    visits:
+      JHS Exam 1: 0.5543
+      JHS Exam 2: 0.4457
+    value_quantity__value_decimal:
+      mean: 6.409
+      sd: 1.453
+      min: 1
+      max: 18
   OBA:2045301:
     method_type: blood assay
     value_quantity__unit: pg/{cell}
+    participant_fraction: 0.8694
+    records_per_participant: 1
+    visits:
+      JHS Exam 1: 1
+    value_quantity__value_decimal:
+      mean: 28.93
+      sd: 2.521
+      min: 15.3
+      max: 41.2
   OBA:2045303:
     method_type: blood assay
     range_high__unit: pg/mL
@@ -243,36 +526,175 @@ MeasurementObservation:
     range_low__unit: pg/mL
     range_low__value_decimal: '2'
     value_quantity__unit: pg/mL
+    participant_fraction: 0.9127
+    records_per_participant: 1
+    visits:
+      JHS Exam 1: 1
+    value_quantity__value_decimal:
+      mean: 19.24
+      sd: 63.36
+      min: 2
+      max: 2571
   OBA:2045381:
     method_type: blood assay
     value_quantity__unit: '%'
+    participant_fraction: 0.9647
+    records_per_participant: 1
+    visits:
+      JHS Exam 1: 1
+    value_quantity__value_decimal:
+      mean: 39.29
+      sd: 4.291
+      min: 0
+      max: 57.2
   OBA:2045455:
     method_type: Analysis derived
     value_quantity__unit: kg/m2
+    participant_fraction: 0.9974
+    records_per_participant: 2.487
+    visits:
+      JHS Exam 1: 0.402
+      JHS Exam 2: 0.312
+      JHS Exam 3: 0.286
+    age_at_observation:
+      mean: 21630
+      sd: 4683
+      min: 7519
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 32.02
+      sd: 7.224
+      min: 15.52
+      max: 93.48
   OBA:2050096:
     method_type: blood assay
     value_quantity__unit: mg/dL
+    participant_fraction: 0.9887
+    records_per_participant: 4.445
+    visits:
+      JHS Exam 1: 0.675
+      JHS Exam 3: 0.325
+    value_quantity__value_decimal:
+      mean: 1.013
+      sd: 0.5883
+      min: 0.3
+      max: 12.3
+    age_at_observation:
+      mean: 21010
+      sd: 4747
+      min: 7519
+      max: 32480
   OBA:2052375:
     method_type: blood assay
     value_quantity__unit: mg/L
+    participant_fraction: 0.9742
+    records_per_participant: 1
+    visits:
+      JHS Exam 1: 1
+    value_quantity__value_decimal:
+      mean: 0.7717
+      sd: 0.4243
+      min: 0.26
+      max: 10.8
   OBA:2052701:
     method_type: blood assay
     value_quantity__unit: ng/mL
+    participant_fraction: 0.7059
+    records_per_participant: 2
+    visits:
+      JHS Exam 3: 1
+    age_at_observation:
+      mean: 22900
+      sd: 4409
+      min: 10480
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 33.77
+      sd: 11.25
+      min: 5.047
+      max: 101
   OBA:2052778:
     method_type: blood assay
     value_quantity__unit: ng/mL
+    participant_fraction: 0.7118
+    records_per_participant: 1
+    visits:
+      JHS Exam 3: 1
+    age_at_observation:
+      mean: 22900
+      sd: 4409
+      min: 10480
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 43.94
+      sd: 20.25
+      min: 5.36
+      max: 232
   OBA:2060174:
     method_type: blood assay
     value_quantity__unit: pmol/L
+    participant_fraction: 0.9838
+    records_per_participant: 1.724
+    visits:
+      JHS Exam 1: 0.5801
+      JHS Exam 3: 0.4199
+    value_quantity__value_decimal:
+      mean: 111.6
+      sd: 162.4
+      min: 0.09
+      max: 5886
   OBA:2060175:
     method_type: blood assay
     value_quantity__unit: g/dL
+    participant_fraction: 0.9647
+    records_per_participant: 1
+    visits:
+      JHS Exam 1: 1
+    value_quantity__value_decimal:
+      mean: 13.05
+      sd: 1.505
+      min: 0
+      max: 19.2
   OBA:VT0000180:
     method_type: blood assay
     value_quantity__unit: mg/dL
+    participant_fraction: 0.982
+    records_per_participant: 5.501
+    visits:
+      JHS Exam 1: 0.3506
+      JHS Exam 3: 0.2859
+      JHS Exam 2: 0.1989
+      JHS LAB DATA: 0.1647
+    age_at_observation:
+      mean: 21800
+      sd: 4666
+      min: 7519
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 197.4
+      sd: 41.06
+      min: 62
+      max: 470
   OBA:VT0000181:
     method_type: blood assay
     value_quantity__unit: mg/dL
+    participant_fraction: 0.9024
+    records_per_participant: 9.532
+    visits:
+      JHS LAB DATA: 0.6206
+      JHS Exam 3: 0.1786
+      JHS Exam 1: 0.1049
+      JHS Exam 2: 0.09587
+    value_quantity__value_decimal:
+      mean: 78.87
+      sd: 55.15
+      min: 0
+      max: 363
+    age_at_observation:
+      mean: 21800
+      sd: 4666
+      min: 7519
+      max: 32480
   OBA:VT0000184:
     method_type:
     - Fasting lab assay
@@ -280,12 +702,49 @@ MeasurementObservation:
     - Analysis derived
     - VAP lipoprotein analysis
     value_quantity__unit: mg/dL
+    participant_fraction: 0.9817
+    records_per_participant: 5.853
+    visits:
+      JHS Exam 1: 0.3295
+      JHS Exam 3: 0.2686
+      JHS Exam 2: 0.247
+      JHS LAB DATA: 0.1548
+    value_quantity__value_decimal:
+      mean: 53.95
+      sd: 15.36
+      min: 16
+      max: 154
+    age_at_observation:
+      mean: 21800
+      sd: 4666
+      min: 7519
+      max: 32480
   OBA:VT0000188:
     method_type: blood assay
     value_quantity__unit: mg/dL
+    participant_fraction: 0.9884
+    records_per_participant: 2.654
+    visits:
+      JHS Exam 1: 0.3768
+      JHS Exam 2: 0.351
+      JHS Exam 3: 0.2722
+    value_quantity__value_decimal:
+      mean: 106.3
+      sd: 39.34
+      min: 36
+      max: 512
   OBA:VT0000217:
     method_type: blood assay
     value_quantity__unit: 10*3/uL
+    participant_fraction: 0.8697
+    records_per_participant: 1
+    visits:
+      JHS Exam 1: 1
+    value_quantity__value_decimal:
+      mean: 5.624
+      sd: 2.232
+      min: 2
+      max: 79.1
   OBA:VT0001253:
     method_type:
     - Tanita
@@ -293,78 +752,366 @@ MeasurementObservation:
     - Analysis derived
     - Anthropometry
     value_quantity__unit: cm
+    participant_fraction: 0.9979
+    records_per_participant: 6.51
+    visits:
+      JHS Exam 2: 0.3656
+      JHS Exam 3: 0.3272
+      JHS Exam 1: 0.3072
+    age_at_observation:
+      mean: 21630
+      sd: 4683
+      min: 7519
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 168.9
+      sd: 9.346
+      min: 141.7
+      max: 200.7
   OBA:VT0001259:
     method_type: anthropometry
     value_quantity__unit: kg
+    participant_fraction: 0.9979
+    records_per_participant: 3.487
+    visits:
+      JHS Exam 1: 0.5736
+      JHS Exam 2: 0.2225
+      JHS Exam 3: 0.2039
+    age_at_observation:
+      mean: 21630
+      sd: 4683
+      min: 7519
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 91.24
+      sd: 21.56
+      min: 40
+      max: 232.4
   OBA:VT0001586:
     method_type: blood assay
     value_quantity__unit: 10*6/uL
+    participant_fraction: 0.8697
+    records_per_participant: 1
+    visits:
+      JHS Exam 1: 1
+    value_quantity__value_decimal:
+      mean: 4.533
+      sd: 0.5155
+      min: 2.44
+      max: 7.09
   OBA:VT0001776:
     method_type: blood assay
     value_quantity__unit: mmol/L
+    participant_fraction: 0.9887
+    records_per_participant: 1
+    visits:
+      JHS Exam 1: 1
+    value_quantity__value_decimal:
+      mean: 140.5
+      sd: 2.299
+      min: 128
+      max: 153
   OBA:VT0002644:
     method_type: blood assay
     value_quantity__unit: mg/dL
+    participant_fraction: 0.982
+    records_per_participant: 5.846
+    visits:
+      JHS Exam 1: 0.3298
+      JHS Exam 3: 0.269
+      JHS Exam 2: 0.2462
+      JHS LAB DATA: 0.155
+    value_quantity__value_decimal:
+      mean: 107.7
+      sd: 85.88
+      min: 13
+      max: 3628
+    age_at_observation:
+      mean: 21800
+      sd: 4666
+      min: 7519
+      max: 32480
   OBA:VT0002668:
     method_type: blood assay
     value_quantity__unit: mmol/L
+    participant_fraction: 0.9887
+    records_per_participant: 1
+    visits:
+      JHS Exam 1: 1
+    value_quantity__value_decimal:
+      mean: 4.276
+      sd: 0.4508
+      min: 2.5
+      max: 13.7
   OBA:VT0002871:
     method_type: urine assay
     range_low__unit: mg/L
     range_low__value_decimal: '2'
     value_quantity__unit: mg/L
+    participant_fraction: 0.7116
+    records_per_participant: 5.155
+    visits:
+      JHS Exam 3: 0.388
+      JHS Exam 2: 0.2973
+      JHS URINE: 0.1861
+      JHS Exam 1: 0.1287
+    value_quantity__value_decimal:
+      mean: 26.81
+      sd: 194.7
+      min: 0.1
+      max: 7200
   OBA:VT0003018:
     method_type: blood assay
     value_quantity__unit: mmol/L
+    participant_fraction: 0.9887
+    records_per_participant: 1
+    visits:
+      JHS Exam 1: 1
+    value_quantity__value_decimal:
+      mean: 104.2
+      sd: 2.979
+      min: 89
+      max: 151.7
   OBA:VT0005265:
     method_type: blood assay
     value_quantity__unit: mg/dL
+    participant_fraction: 0.7141
+    records_per_participant: 1
+    visits:
+      JHS Exam 3: 1
+    value_quantity__value_decimal:
+      mean: 16.22
+      sd: 6.684
+      min: 4
+      max: 75
   OBA:VT0010513:
     method_type: blood assay
     value_quantity__unit: ng/mL
+    participant_fraction: 0.9815
+    records_per_participant: 1
+    visits:
+      JHS Exam 1: 1
+    value_quantity__value_decimal:
+      mean: 172
+      sd: 179.2
+      min: 14
+      max: 3588
   OBA:VT0010540:
     method_type: urine assay
     value_quantity__unit: mg/dL
+    participant_fraction: 0.7121
+    records_per_participant: 4.565
+    visits:
+      JHS Exam 3: 0.4381
+      JHS Exam 2: 0.3519
+      JHS Exam 1: 0.1452
+      JHS URINE: 0.06473
+    value_quantity__value_decimal:
+      mean: 152.8
+      sd: 83.16
+      min: 7
+      max: 714
+    age_at_observation:
+      mean: 21630
+      sd: 4683
+      min: 7519
+      max: 32480
   OMOP:35609491:
     method_type: questionnaire
     value_quantity__unit: '{#}/wk'
+    participant_fraction: 0.9688
+    records_per_participant: 1.742
+    visits:
+      JHS Exam 1: 0.5739
+      JHS Exam 3: 0.4261
+    age_at_observation:
+      mean: 21410
+      sd: 4741
+      min: 7519
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 1.51
+      sd: 5.316
+      min: 0
+      max: 84
   OMOP:36303297:
     method_type: questionnaire
     value_quantity__unit: '{score}'
+    participant_fraction: 0.6541
+    records_per_participant: 1
+    visits:
+      JHS Exam 1: 1
+    age_at_observation:
+      mean: 20330
+      sd: 4679
+      min: 7519
+      max: 32480
+    value_quantity__value_integer:
+      mean: 11.16
+      sd: 8.203
+      min: 0
+      max: 48
   OMOP:37208635:
     method_type: calculated
     value_quantity__unit: mL/min/{1.73_m2}
+    participant_fraction: 0.9887
+    records_per_participant: 2
+    visits:
+      JHS Exam 1: 1
+    age_at_observation:
+      mean: 20330
+      sd: 4679
+      min: 7519
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 89.65
+      sd: 21.12
+      min: 4.14
+      max: 192
   OMOP:37208690:
     method_type: blood assay
     value_quantity__unit: '%{WBCs}'
+    participant_fraction: 0.8658
+    records_per_participant: 1
+    visits:
+      JHS Exam 1: 1
+    value_quantity__value_decimal:
+      mean: 35.57
+      sd: 9.7
+      min: 1
+      max: 88
   OMOP:37311566:
     method_type: questionnaire
     value_quantity__unit: '{#}/wk'
+    participant_fraction: 0.9557
+    records_per_participant: 1
+    visits:
+      JHS Exam 1: 1
+    age_at_observation:
+      mean: 20330
+      sd: 4679
+      min: 7519
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 2.488
+      sd: 2.423
+      min: 0
+      max: 37.45
   OMOP:37393850:
     method_type: blood assay
     value_quantity__unit: g/dL
+    participant_fraction: 0.8697
+    records_per_participant: 1
+    visits:
+      JHS Exam 1: 1
+    value_quantity__value_decimal:
+      mean: 33.18
+      sd: 0.9098
+      min: 27.7
+      max: 36
   OMOP:4087501:
     method_type: calculated
     value_quantity__unit: '{ratio}'
+    participant_fraction: 0.7999
+    records_per_participant: 3.812
+    visits:
+      JHS Exam 2: 0.5242
+      JHS Exam 3: 0.4758
   OMOP:4138462:
     method_type: carotid ultrasound
     qualifier: AVERAGE
     value_quantity__unit: mm
+    participant_fraction: 0.879
+    records_per_participant: 5.82
+    visits:
+      JHS LAB DATA: 1
+    value_quantity__value_decimal:
+      mean: 0.7415
+      sd: 0.2419
+      min: 0.2495
+      max: 5.089
   OMOP:4154347:
     method_type: calculated
     value_quantity__unit: mg/g
+    participant_fraction: 0.6935
+    records_per_participant: 1.786
+    visits:
+      JHS Exam 3: 0.5599
+      JHS Exam 2: 0.4401
+    value_quantity__value_decimal:
+      mean: 58.02
+      sd: 327.4
+      min: 1.42
+      max: 8303
   OMOP:4156660:
     method_type: blood assay
     value_quantity__unit: mg/dL
+    participant_fraction: 0.9176
+    records_per_participant: 2.263
+    visits:
+      JHS Exam 1: 0.4419
+      JHS Exam 3: 0.3168
+      JHS Exam 2: 0.2413
+    age_at_observation:
+      mean: 21630
+      sd: 4683
+      min: 7519
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 103.2
+      sd: 33.66
+      min: 36
+      max: 503
   OMOP:4184637:
     method_type: blood assay
     value_quantity__unit: '%'
+    participant_fraction: 0.9632
+    records_per_participant: 4.829
+    visits:
+      JHS Exam 1: 0.4141
+      JHS Exam 3: 0.3427
+      JHS Exam 2: 0.2432
+    age_at_observation:
+      mean: 21800
+      sd: 4666
+      min: 7519
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 6.128
+      sd: 1.283
+      min: 3.6
+      max: 17.4
   OMOP:4208414:
     method_type: blood assay
     value_quantity__unit: mg/L
+    participant_fraction: 0.9838
+    records_per_participant: 4.617
+    visits:
+      JHS Exam 1: 0.4332
+      JHS Exam 3: 0.3144
+      JHS Exam 2: 0.2524
+    value_quantity__value_decimal:
+      mean: 1.997
+      sd: 5.259
+      min: 0
+      max: 238.7
+    age_at_observation:
+      mean: 21630
+      sd: 4683
+      min: 7519
+      max: 32480
   OMOP:4267147:
     method_type: blood assay
     value_quantity__unit: 10*3/uL
+    participant_fraction: 0.9655
+    records_per_participant: 1
+    visits:
+      JHS Exam 1: 1
+    value_quantity__value_decimal:
+      mean: 249.4
+      sd: 65.6
+      min: 0
+      max: 696
   OMOP:4273023:
     body_position: SUPINE_BODY_POSITION
     method_type:
@@ -374,10 +1121,38 @@ MeasurementObservation:
     - Electrocardiogram, corrected QT (Hodge)
     - Electrocardiogram
     value_quantity__unit: ms
-  OMOP:4282779: {}
+    participant_fraction: 0.9959
+    records_per_participant: 8.551
+    visits:
+      JHS Exam 1: 0.5848
+      JHS Exam 3: 0.4152
+    age_at_observation:
+      mean: 21410
+      sd: 4741
+      min: 7519
+      max: 32480
+    value_quantity__value_decimal:
+      mean: 422.3
+      sd: 26.7
+      min: 290
+      max: 594
+  OMOP:4282779:
+    participant_fraction: 1
+    records_per_participant: 1.998
+    visits:
+      JHS Exam 1: 1
   OMOP:42872742:
     method_type: CT scan
     value_quantity__unit: '{score}'
+    participant_fraction: 0.5522
+    records_per_participant: 1
+    visits:
+      JHS Exam 2: 1
+    value_quantity__value_decimal:
+      mean: 175.7
+      sd: 532.9
+      min: 0
+      max: 10800
 MeasurementObservationSet.observations:
   OBA:1001086:
     body_position: SUPINE_BODY_POSITION
@@ -394,14 +1169,39 @@ MeasurementObservationSet.observations:
     - Electrocardiogram, lead AVL
     - Electrocardiogram, lead V5
     - Electrocardiogram, lead III
+    together:
+    - OBA:1001086
+    - OMOP:4274406
     value_quantity__unit: ms
+    participant_fraction: 0.9959
+    records_per_participant: 11.82
+    visits:
+      JHS Exam 1: 1
+    value_quantity__value_decimal:
+      mean: 79.11
+      sd: 16.65
+      min: 22
+      max: 208
   OMOP:3011505:
     method_type:
     - calculated
     - calculated, Second best curve
     - calculated, Third best curve
     qualifier: MAXIMUM
+    together:
+    - OMOP:3011505
+    - OMOP:4176265
+    - OMOP:4241837
     value_quantity__unit: '{ratio}'
+    participant_fraction: 0.9482
+    records_per_participant: 2.999
+    visits:
+      JHS PULMONARY: 1
+    value_quantity__value_decimal:
+      mean: 0.7907
+      sd: 0.1374
+      min: -0.3965
+      max: 1
   OMOP:4152194:
     body_position: SITTING_POSITION
     body_site: Right arm
@@ -417,7 +1217,26 @@ MeasurementObservationSet.observations:
     - Random zero reading 2
     - Random zero reading 1
     qualifier: AVERAGE
+    together:
+    - OMOP:4152194
+    - OMOP:4154790
     value_quantity__unit: mm[Hg]
+    participant_fraction: 0.9972
+    records_per_participant: 11.28
+    visits:
+      JHS Exam 2: 0.3876
+      JHS Exam 1: 0.3547
+      JHS Exam 3: 0.2577
+    value_quantity__value_decimal:
+      mean: 133.1
+      sd: 20.75
+      min: 68
+      max: 250
+    age_at_observation:
+      mean: 21630
+      sd: 4683
+      min: 7519
+      max: 32480
   OMOP:4154790:
     body_position: SITTING_POSITION
     body_site: Right arm
@@ -433,21 +1252,78 @@ MeasurementObservationSet.observations:
     - Random zero reading 2
     - Random zero reading 1
     qualifier: AVERAGE
+    together:
+    - OMOP:4152194
+    - OMOP:4154790
     value_quantity__unit: mm[Hg]
+    participant_fraction: 0.9972
+    records_per_participant: 11.28
+    visits:
+      JHS Exam 2: 0.3876
+      JHS Exam 1: 0.3547
+      JHS Exam 3: 0.2577
+    value_quantity__value_decimal:
+      mean: 82.03
+      sd: 14.93
+      min: 39
+      max: 152
+    age_at_observation:
+      mean: 21630
+      sd: 4683
+      min: 7519
+      max: 32480
   OMOP:4176265:
     method_type:
     - spirometry
     - spirometry, Second best curve
     - spirometry, Third best curve
     qualifier: MAXIMUM
+    together:
+    - OMOP:3011505
+    - OMOP:4176265
+    - OMOP:4241837
     value_quantity__unit: L
+    participant_fraction: 0.9482
+    records_per_participant: 3.993
+    visits:
+      JHS PULMONARY: 0.7512
+      JHS Exam 1: 0.2488
+    value_quantity__value_decimal:
+      mean: 2.85
+      sd: 0.9275
+      min: -1
+      max: 9.38
+    age_at_observation:
+      mean: 20330
+      sd: 4679
+      min: 7519
+      max: 32480
   OMOP:4241837:
     method_type:
     - spirometry
     - spirometry, Second best curve
     - spirometry, Third best curve
     qualifier: MAXIMUM
+    together:
+    - OMOP:3011505
+    - OMOP:4176265
+    - OMOP:4241837
     value_quantity__unit: L
+    participant_fraction: 0.948
+    records_per_participant: 3.993
+    visits:
+      JHS PULMONARY: 0.7512
+      JHS Exam 1: 0.2488
+    value_quantity__value_decimal:
+      mean: 2.276
+      sd: 0.7784
+      min: -1
+      max: 5.4
+    age_at_observation:
+      mean: 20330
+      sd: 4679
+      min: 7519
+      max: 32480
   OMOP:4274406:
     body_position: SUPINE_BODY_POSITION
     method_type:
@@ -463,42 +1339,88 @@ MeasurementObservationSet.observations:
     - Electrocardiogram, lead V2
     - Electrocardiogram, lead III
     - Electrocardiogram, lead AVF
+    together:
+    - OBA:1001086
+    - OMOP:4274406
     value_quantity__unit: ms
+    participant_fraction: 0.9959
+    records_per_participant: 20.34
+    visits:
+      JHS Exam 1: 0.5812
+      JHS Exam 3: 0.4188
+    value_quantity__value_decimal:
+      mean: 166.8
+      sd: 34.69
+      min: 0
+      max: 438
 Procedure:
   OMOP:1242799:
     procedure_provenance: PATIENT_SELF_REPORT
     procedure_status:
     - ABSENT
     - PRESENT
+    participant_fraction: 1
+    records_per_participant: 3.519
+    visits:
+      JHS Exam 1: 0.5666
+      JHS Exam 2: 0.2273
+      JHS Exam 3: 0.2061
   OMOP:4178405:
     procedure_provenance: PATIENT_SELF_REPORT
     procedure_status:
     - ABSENT
     - PRESENT
+    participant_fraction: 0.9941
+    records_per_participant: 1
+    visits:
+      JHS Exam 1: 1
   OMOP:4184832:
     procedure_provenance: PATIENT_SELF_REPORT
     procedure_status:
-    - UNKNOWN
-    - ABSENT
-    - PRESENT
+      shares:
+        ABSENT: 0.5092
+        PRESENT: 0.4908
+        UNKNOWN: 0
+    participant_fraction: 0.9941
+    records_per_participant: 2.601
+    visits:
+      JHS Exam 1: 0.3845
+      JHS Exam 2: 0.3088
+      JHS Exam 3: 0.2797
+      JHS AFU: 0.02699
   OMOP:4223020:
     procedure_provenance: PATIENT_SELF_REPORT
     procedure_status:
     - ABSENT
     - PRESENT
+    participant_fraction: 0.9941
+    records_per_participant: 1
+    visits:
+      JHS Exam 1: 1
   OMOP:4336464:
     procedure_provenance: PATIENT_SELF_REPORT
     procedure_status:
-    - PRESENT
-    - ABSENT
-    - UNKNOWN
+      shares:
+        ABSENT: 0.9707
+        PRESENT: 0.02926
+    participant_fraction: 0.7984
+    records_per_participant: 2.677
+    visits:
+      JHS Exam 2: 0.6318
+      JHS Exam 3: 0.3383
+      JHS AFU: 0.02988
 SdohObservation:
   EDUCATIONAL_ATTAINMENT:
     category: EDUCATIONAL_ATTAINMENT
     value_enum:
-    - OMOP:37079292
-    - OMOP:45882538
-    - OMOP:1990362
+      shares:
+        OMOP:45882538: 0.6063
+        OMOP:1990362: 0.2049
+        OMOP:37079292: 0.1888
+    participant_fraction: 0.9969
+    records_per_participant: 1
+    visits:
+      JHS Exam 1: 1
   OMOP:4076114:
     category: FINANCIAL_INSECURITY
     value_quantity__unit: USD
@@ -519,3 +1441,79 @@ SdohObservation:
     - '> $75,000'
     - '> $10,000'
     - '> $25,000'
+    participant_fraction: 1
+    records_per_participant: 6.018
+    visits:
+      JHS Exam 3: 0.8338
+      JHS Exam 1: 0.1662
+Visit:
+  JHS AFU:
+    visit_category: TELEHEALTH
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 1
+  JHS Exam 1:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 1
+    age_at_visit_start:
+      mean: 20330
+      sd: 4679
+      min: 7519
+      max: 32480
+    age_at_visit_end:
+      mean: 20330
+      sd: 4679
+      min: 7519
+      max: 32480
+  JHS Exam 2:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 0.7999
+    age_at_visit_start:
+      mean: 22110
+      sd: 4519
+      min: 9417
+      max: 32480
+    age_at_visit_end:
+      mean: 22110
+      sd: 4519
+      min: 9417
+      max: 32480
+  JHS Exam 3:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 0.7255
+    age_at_visit_start:
+      mean: 22900
+      sd: 4409
+      min: 10480
+      max: 32480
+    age_at_visit_end:
+      mean: 22900
+      sd: 4409
+      min: 10480
+      max: 32480
+  JHS HEART FAILURE EVENTS:
+    visit_category: UNKNOWN
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 1
+  JHS ISTROKE:
+    visit_category: UNKNOWN
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 1
+  JHS LAB DATA:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 0.9534
+  JHS PULMONARY:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 0.949
+  JHS STROKE:
+    visit_category: UNKNOWN
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 0.06953
+  JHS URINE:
+    visit_category: STUDY_SITE_VISIT
+    visit_provenance: STUDY_RECORD
+    participant_fraction: 0.4721

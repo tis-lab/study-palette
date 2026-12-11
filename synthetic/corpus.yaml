@@ -24,6 +24,8 @@ rho: 0.7
 coordinate:
   - slots: ["*.age_at_*"]
     follows: age_at_visit_start
+  # A participant has one sex, race and ethnicity in every record that states them.
+  - slots: ["Demography.sex", "Demography.race", "Demography.ethnicity"]
 
 # A profile leaves out every concept too few participants have. Each study's
 # `universe` file lists what it can carry, read from its transformation specs
