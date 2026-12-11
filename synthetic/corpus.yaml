@@ -18,6 +18,13 @@ schema: bdchm-harmonized.yaml
 # (0 = unrelated, 1 = identical standing every time).
 rho: 0.7
 
+# Ages agree for one participant: they keep one standing for every age, so
+# they are older at a later visit, and what is recorded at a visit takes the
+# age that stands where the visit's does.
+coordinate:
+  - slots: ["*.age_at_*"]
+    follows: age_at_visit_start
+
 # A profile leaves out every concept too few participants have. Each study's
 # `universe` file lists what it can carry, read from its transformation specs
 # by universe.py, and every concept there that the profile does not describe is
