@@ -22,10 +22,11 @@ SELECTORS = {
     # cause_of_death is multivalued, and is emitted even for the living — with
     # a null cause — so presence of the entry does not mean deceased.
     "Person": [
-        ("deceased, with cause of death",
-         lambda d: any(c.get("cause") for c in d.get("cause_of_death") or [])),
-        ("living, note the empty cause_of_death entry",
-         lambda d: not any(c.get("cause") for c in d.get("cause_of_death") or [])),
+        ("deceased, with cause of death", lambda d: any(c.get("cause") for c in d.get("cause_of_death") or [])),
+        (
+            "living, note the empty cause_of_death entry",
+            lambda d: not any(c.get("cause") for c in d.get("cause_of_death") or []),
+        ),
     ],
     "Participant": [
         ("enrolment, linked to a Person", lambda d: d.get("associated_person")),
@@ -39,58 +40,81 @@ SELECTORS = {
         ("study site visit", lambda d: d.get("visit_category") == "STUDY_SITE_VISIT"),
     ],
     "MeasurementObservationSet": [
-        ("blood pressure, systolic and diastolic in one set",
-         lambda d: len(d.get("observations", [])) == 2),
+        ("blood pressure, systolic and diastolic in one set", lambda d: len(d.get("observations", [])) == 2),
     ],
     "MeasurementObservation": [
-        ("HDL below the assay's lower limit, carrying the operator",
-         lambda d: d.get("value_quantity", {}).get("operator")),
-        ("HDL with assay detection limits",
-         lambda d: d.get("associated_assay", {}).get("lower_limit_of_detection")),
-        ("WBC referencing the CBC assay",
-         lambda d: d.get("associated_assay", {}).get("method") == "MMO:0000533"),
+        (
+            "HDL below the assay's lower limit, carrying the operator",
+            lambda d: d.get("value_quantity", {}).get("operator"),
+        ),
+        ("HDL with assay detection limits", lambda d: d.get("associated_assay", {}).get("lower_limit_of_detection")),
+        ("WBC referencing the CBC assay", lambda d: d.get("associated_assay", {}).get("method") == "MMO:0000533"),
         ("BUN qualified as an average", lambda d: d.get("qualifier")),
-        ("BMI as a continuous value",
-         lambda d: d.get("observation_type") == "OMOP:3038553"
-         and d.get("value_quantity", {}).get("value_decimal") is not None),
-        ("BMI as a category",
-         lambda d: d.get("observation_type") == "OMOP:3038553"
-         and d.get("value_quantity", {}).get("value_concept") is not None),
-        ("fasting glucose, anchored to an age and a visit",
-         lambda d: d.get("observation_type") == "OMOP:4156660"
-         and d.get("age_at_observation") is not None),
-        ("HbA1c, reported as a percentage",
-         lambda d: d.get("observation_type") == "OMOP:4184637"
-         and d.get("value_quantity", {}).get("unit") == "%"),
+        (
+            "BMI as a continuous value",
+            lambda d: (
+                d.get("observation_type") == "OMOP:3038553"
+                and d.get("value_quantity", {}).get("value_decimal") is not None
+            ),
+        ),
+        (
+            "BMI as a category",
+            lambda d: (
+                d.get("observation_type") == "OMOP:3038553"
+                and d.get("value_quantity", {}).get("value_concept") is not None
+            ),
+        ),
+        (
+            "fasting glucose, anchored to an age and a visit",
+            lambda d: d.get("observation_type") == "OMOP:4156660" and d.get("age_at_observation") is not None,
+        ),
+        (
+            "HbA1c, reported as a percentage",
+            lambda d: d.get("observation_type") == "OMOP:4184637" and d.get("value_quantity", {}).get("unit") == "%",
+        ),
     ],
     "Condition": [
-        ("family history, with the relative recorded",
-         lambda d: d.get("relationship_to_participant", "").startswith("OMOP:")),
+        (
+            "family history, with the relative recorded",
+            lambda d: d.get("relationship_to_participant", "").startswith("OMOP:"),
+        ),
         ("about oneself", lambda d: d.get("relationship_to_participant") == "ONESELF"),
         # The temporal slots, which are what make a condition queryable against
         # the measurements taken around it.
-        ("ongoing, dated to the age at diagnosis",
-         lambda d: d.get("age_at_condition_start") and not d.get("age_at_condition_end")),
-        ("resolved, with both a start and an end age",
-         lambda d: d.get("age_at_condition_start") and d.get("age_at_condition_end")),
+        (
+            "ongoing, dated to the age at diagnosis",
+            lambda d: d.get("age_at_condition_start") and not d.get("age_at_condition_end"),
+        ),
+        (
+            "resolved, with both a start and an end age",
+            lambda d: d.get("age_at_condition_start") and d.get("age_at_condition_end"),
+        ),
         # Scoped to diabetes rather than any absent condition, so the record
         # shown is the screening answer the neighbouring T2D entry is the
         # diagnosed counterpart to.
-        ("undiagnosed: screened for, so no dates and no source code",
-         lambda d: d.get("condition_concept") == "MONDO:0005148"
-         and d.get("condition_status") == "ABSENT"),
+        (
+            "undiagnosed: screened for, so no dates and no source code",
+            lambda d: d.get("condition_concept") == "MONDO:0005148" and d.get("condition_status") == "ABSENT",
+        ),
         # Concept breadth: T2D and a hypertension subtype more specific than the
         # hierarchy root everyone else is coded to. Both must be diagnosed —
         # MONDO:0005148 is also what a negative diabetes screen is coded to, so
         # matching on the concept alone would label a participant who does not
         # have diabetes 'Type 2 diabetes'.
-        ("Type 2 diabetes",
-         lambda d: d.get("condition_concept") == "MONDO:0005148"
-         and d.get("condition_status") in ("PRESENT", "HISTORICAL")),
-        ("hypertensive heart disease, not just 'hypertension'",
-         lambda d: d.get("condition_concept") == "MONDO:0001302"),
-        ("an infarction with an ECG in evidence rather than self-report",
-         lambda d: d.get("associated_evidence") == "electrocardiogram"),
+        (
+            "Type 2 diabetes",
+            lambda d: (
+                d.get("condition_concept") == "MONDO:0005148" and d.get("condition_status") in ("PRESENT", "HISTORICAL")
+            ),
+        ),
+        (
+            "hypertensive heart disease, not just 'hypertension'",
+            lambda d: d.get("condition_concept") == "MONDO:0001302",
+        ),
+        (
+            "an infarction with an ECG in evidence rather than self-report",
+            lambda d: d.get("associated_evidence") == "electrocardiogram",
+        ),
     ],
     "DrugExposure": [
         ("taking a calcium channel blocker", lambda d: d.get("drug_concept")),

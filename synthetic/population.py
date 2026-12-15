@@ -510,12 +510,7 @@ def _apply_hdl_limits(rng, participants):
     These carry a '<' operator on the Quantity rather than a plain value, which
     is how BDCHM represents a censored result.
     """
-    candidates = [
-        (p, visit)
-        for p in participants
-        for visit in p.visits
-        if visit.hdl is not None
-    ]
+    candidates = [(p, visit) for p in participants for visit in p.visits if visit.hdl is not None]
     for _, visit in rng.sample(candidates, k=HDL_BELOW_LLOD):
         visit.hdl = HDL_LLOD
         visit.hdl_operator = "<"

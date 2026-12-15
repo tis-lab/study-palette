@@ -1,12 +1,114 @@
 # Synthetic corpus
 
-Two fictional cohorts, structurally faithful to harmonized BDC data, for teams
-building against the portal without touching participant data.
+Six synthetic studies, standing in for ARIC, MESA, FHS, JHS, CHS and WHI, for
+teams building against the portal without touching participant data. Each has
+300 participants and is valid BDCHM, with the concepts, visits and volumes of
+the study it stands for.
 
-Nothing here derives from real participants. Every coded value — CURIEs, enum
-members, units — is taken from RTI's `priority_variables_transform` specs or
-from BDCHM itself, so the corpus resolves against the same vocabulary as real
-harmonized data.
+The corpus is built from public sources alone: each study's transformation
+specs, the summary statistics dbGaP publishes for every variable, and BDCHM.
+No participant-level data and nothing from the enclave goes into it. Every
+coded value — CURIEs, enum members, units — is taken from RTI's
+`priority_variables_transform` specs or from BDCHM itself, so the corpus
+resolves against the same vocabulary as real harmonized data.
+
+## Building the corpus
+
+[linkml-data-synth](https://github.com/tis-lab/linkml-data-synth) draws the
+records. `corpus-public.yaml` names the six studies and what describes each:
+
+```bash
+./fetch-bdchm.sh
+uv run linkml-data-synth emit --config corpus-public.yaml --out output/
+```
+
+Each study is written as `output/SYNTHETIC.<study>/harmonized/`, one
+`SYNTHETIC.<Class>.jsonl` and `.tsv` per BDCHM class, the layout a release
+gives harmonized data. `provenance.json` beside them says what each class was
+drawn from.
+
+`universe/<study>.yaml` lists what a study can carry, with the units, methods
+and statuses its transformation specs give each concept. dbGaP publishes
+summary statistics for every variable of every study. Given those,
+`universe.py` also writes how common each concept is, at which visits, the
+range of its numbers and the share of each mapped value, and describes each
+study's demographics and which measurements are recorded together:
+
+```bash
+./fetch-dbgap.sh phs000280 v8 path/to/trans_specs/ARIC/ARIC-v8 dbgap/phs000280
+python universe.py path/to/trans_specs/ARIC/ARIC-v8 --summaries dbgap/phs000280 \
+    --out universe/aric.yaml --records records/aric.yaml
+```
+
+`records/<study>.yaml` holds the records the specs state outright about no
+participant: the study's own ResearchStudy record. They are written as they
+are, so a synthetic study names the real study it stands for; the `SYNTHETIC.`
+prefix on every file and the `SYNTH-` prefix on every identifier mark the data
+as synthetic. Build both files from the specs dm-bip mapped the study with, and
+regenerate them when those change.
+
+Only what a spec reads straight from one variable is described this way.
+Anything else is drawn from BDCHM itself, and slots are drawn independently
+within a record, so a diagnosis does not shift the measurements it explains.
+
+To check a study, validate it against BDCHM:
+
+```bash
+uv run linkml-data-synth validate --schema bdchm-harmonized.yaml \
+    --mapped-dir output/SYNTHETIC.ARIC/harmonized --prefix SYNTHETIC.
+```
+
+## A closer likeness, from profiles
+
+For the project team only. Inside the enclave, `linkml-data-synth profile`
+reads a study's harmonized output and writes an aggregate-only description of
+it: which concepts each class carries, how many participants have them, how
+often each slot is filled and how its values are distributed, with small cells
+suppressed. `corpus.yaml` draws the same six studies to match one profile each,
+so a synthetic study has the gaps and granularity of its real counterpart:
+
+```bash
+uv run linkml-data-synth emit --config corpus.yaml --out output/
+```
+
+Profiles are read from `profiles/`, which is not committed: a profile is
+reviewed and released from the enclave first, and neither a profile nor a
+corpus drawn from one is published.
+
+A profile leaves out every concept that 20 or fewer participants have, so
+nothing in it speaks about a handful of people. Those concepts are still
+emitted: every concept in the study's universe file that the profile does not
+describe is given to `rare_floor` participants, using the pooled description of
+all such concepts in the class. Because the list comes from the public specs
+and not from the data, a concept appearing this way may be held by a few real
+participants or by none, and the corpus is the same either way. Each study's
+`provenance.json` names the concepts emitted this way.
+
+A class named in `corpus.yaml` that neither a profile nor a universe file
+covers is drawn from BDCHM itself.
+
+To check a study, profile the synthetic output and compare that with the
+profile it was drawn from:
+
+```bash
+uv run linkml-data-synth profile --mapped-dir output/SYNTHETIC.ARIC/harmonized \
+    --study ARIC --prefix SYNTHETIC. --output synth_aric_profile.json
+uv run linkml-data-synth compare profiles/aric_profile.json synth_aric_profile.json \
+    --config corpus.yaml --study ARIC
+```
+
+What a profile does not record cannot be reproduced. Slots are drawn
+independently within a record, and a participant's status for a condition can
+differ between visits.
+
+## The designed cohorts (deprecated)
+
+`generate.py` built the first corpus, and the rest of this document describes
+it: two hand-built fictional cohorts written as raw dbGaP-style tables and
+transformed by dm-bip. It is deprecated in favour of the six studies above,
+which carry far more of BDCHM. It still runs, and it has relationships they
+lack: incident diagnoses that change later measurements, and individuals shared
+between studies.
 
 ## Why it goes through dm-bip
 
@@ -71,8 +173,12 @@ is a deliberate bump here rather than a silent change in what the pipeline
 produces:
 
 ```bash
-./fetch-bdchm.sh          # currently v1.3.0
+./fetch-bdchm.sh
 ```
+
+It fetches two versions: v1.3.0, which this pipeline transforms to, and v1.6.0,
+which real harmonized output uses and the profile-driven corpus is checked
+against.
 
 ## What is and isn't committed
 

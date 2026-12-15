@@ -124,9 +124,7 @@ CAUSE_OF_DEATH_NS = "https://w3id.org/bdchm/CauseOfDeath"
 #
 # Source: the BDC cohort-readiness code-set reference, which lists MONDO, HPO,
 # SNOMED CT and ICD-10-CM for each subtype.
-CODE_SET_REFERENCE = (
-    "https://docs.google.com/spreadsheets/d/1AciqkeEaQfA9IptDpUI9yQYYzN7PWnt7"
-)
+CODE_SET_REFERENCE = "https://docs.google.com/spreadsheets/d/1AciqkeEaQfA9IptDpUI9yQYYzN7PWnt7"
 
 
 @dataclass(frozen=True)
@@ -163,35 +161,28 @@ class Subtype:
 # out here: both cohorts enrol at 45-78, so no participant is plausibly
 # pregnancy-hypertensive during follow-up.
 HYPERTENSION_SUBTYPES = (
-    Subtype("essential (primary) hypertension",
-            "MONDO:0001134", "HP:0000822", "59621000", ("I10",), 0.56),
-    Subtype("systemic hypertensive disorder, unspecified",
-            "MONDO:0005044", "HP:0000822", "38341003", ("I10",), 0.15),
-    Subtype("hypertensive heart disease",
-            "MONDO:0001302", "HP:0000822", "64715009", ("I11.0", "I11.9"), 0.07),
-    Subtype("secondary hypertension",
-            "MONDO:0001200", "HP:0000822", "31992008",
-            ("I15.0", "I15.1", "I15.2", "I15.8", "I15.9"), 0.05),
-    Subtype("resistant hypertension",
-            "MONDO:0100078", None, "461301000124109", ("I1A.0",), 0.04),
-    Subtype("renovascular hypertension",
-            "MONDO:0006947", "HP:0100817", "123799005", ("I15.0",), 0.03),
-    Subtype("renal hypertension",
-            "MONDO:0001105", "HP:0000822", "28119000", ("I15.0", "I15.1"), 0.03),
-    Subtype("pulmonary arterial hypertension",
-            "MONDO:0015924", "HP:0002092", "11399002", (), 0.02),
-    Subtype("hypertensive urgency",
-            "MONDO:1030007", "HP:0100735", "443482000", ("I16.0",), 0.015),
-    Subtype("malignant hypertension",
-            "MONDO:0006846", "HP:0100735", "70272006", (), 0.01),
+    Subtype("essential (primary) hypertension", "MONDO:0001134", "HP:0000822", "59621000", ("I10",), 0.56),
+    Subtype("systemic hypertensive disorder, unspecified", "MONDO:0005044", "HP:0000822", "38341003", ("I10",), 0.15),
+    Subtype("hypertensive heart disease", "MONDO:0001302", "HP:0000822", "64715009", ("I11.0", "I11.9"), 0.07),
+    Subtype(
+        "secondary hypertension",
+        "MONDO:0001200",
+        "HP:0000822",
+        "31992008",
+        ("I15.0", "I15.1", "I15.2", "I15.8", "I15.9"),
+        0.05,
+    ),
+    Subtype("resistant hypertension", "MONDO:0100078", None, "461301000124109", ("I1A.0",), 0.04),
+    Subtype("renovascular hypertension", "MONDO:0006947", "HP:0100817", "123799005", ("I15.0",), 0.03),
+    Subtype("renal hypertension", "MONDO:0001105", "HP:0000822", "28119000", ("I15.0", "I15.1"), 0.03),
+    Subtype("pulmonary arterial hypertension", "MONDO:0015924", "HP:0002092", "11399002", (), 0.02),
+    Subtype("hypertensive urgency", "MONDO:1030007", "HP:0100735", "443482000", ("I16.0",), 0.015),
+    Subtype("malignant hypertension", "MONDO:0006846", "HP:0100735", "70272006", (), 0.01),
     # The reference gives no single MONDO term for hypertensive crisis, only a
     # pointer into the hierarchy — so this one is HPO-coded, which BDCHM allows.
-    Subtype("hypertensive crisis",
-            "HP:0100735", "HP:0100735", "706882009", ("I16.0", "I16.1", "I16.9"), 0.01),
-    Subtype("portal hypertension",
-            "MONDO:0005080", "HP:0001409", "34742003", ("K76.6",), 0.01),
-    Subtype("hypertensive encephalopathy",
-            "MONDO:0006796", None, "50490005", (), 0.005),
+    Subtype("hypertensive crisis", "HP:0100735", "HP:0100735", "706882009", ("I16.0", "I16.1", "I16.9"), 0.01),
+    Subtype("portal hypertension", "MONDO:0005080", "HP:0001409", "34742003", ("K76.6",), 0.01),
+    Subtype("hypertensive encephalopathy", "MONDO:0006796", None, "50490005", (), 0.005),
 )
 
 # The screening concept for participants who answered no: a questionnaire asks
@@ -206,37 +197,62 @@ HYPERTENSION_ROOT = HYPERTENSION_SUBTYPES[1]
 # ICD-10-CM cell is the bare wildcard "E11.3*" and its MONDO is the shared
 # root, so it would be indistinguishable from every other T2D record.
 DIABETES_SUBTYPES = (
-    Subtype("Type 2 diabetes without complications",
-            "MONDO:0005148", "HP:0005978", "44054006", ("E11.9",), 0.37),
-    Subtype("Type 2 diabetes with kidney complications",
-            "MONDO:0005148", "HP:0005978", None,
-            ("E11.21", "E11.22", "E11.29"), 0.11),
-    Subtype("Type 2 diabetes with neurologic complications",
-            "MONDO:0005148", "HP:0005978", "421326000",
-            ("E11.40", "E11.41", "E11.42", "E11.43", "E11.44", "E11.49"), 0.11),
-    Subtype("Type 2 diabetes with other specified complications",
-            "MONDO:0005148", "HP:0005978", None,
-            ("E11.610", "E11.618", "E11.620", "E11.621", "E11.622", "E11.628",
-             "E11.630", "E11.638", "E11.641", "E11.649", "E11.65", "E11.69"), 0.09),
+    Subtype("Type 2 diabetes without complications", "MONDO:0005148", "HP:0005978", "44054006", ("E11.9",), 0.37),
+    Subtype(
+        "Type 2 diabetes with kidney complications",
+        "MONDO:0005148",
+        "HP:0005978",
+        None,
+        ("E11.21", "E11.22", "E11.29"),
+        0.11,
+    ),
+    Subtype(
+        "Type 2 diabetes with neurologic complications",
+        "MONDO:0005148",
+        "HP:0005978",
+        "421326000",
+        ("E11.40", "E11.41", "E11.42", "E11.43", "E11.44", "E11.49"),
+        0.11,
+    ),
+    Subtype(
+        "Type 2 diabetes with other specified complications",
+        "MONDO:0005148",
+        "HP:0005978",
+        None,
+        (
+            "E11.610",
+            "E11.618",
+            "E11.620",
+            "E11.621",
+            "E11.622",
+            "E11.628",
+            "E11.630",
+            "E11.638",
+            "E11.641",
+            "E11.649",
+            "E11.65",
+            "E11.69",
+        ),
+        0.09,
+    ),
     # In remission is the one subtype that resolves, and is what gives the
     # corpus its Conditions with an age_at_condition_end.
-    Subtype("Type 2 diabetes in remission",
-            "MONDO:0005148", "HP:0005978", None, ("E11.A",), 0.08),
-    Subtype("Type 2 diabetes with unspecified complications",
-            "MONDO:0005148", "HP:0005978", None, ("E11.8",), 0.07),
-    Subtype("Type 2 diabetes with circulatory complications",
-            "MONDO:0005148", "HP:0005978", None,
-            ("E11.51", "E11.52", "E11.59"), 0.07),
+    Subtype("Type 2 diabetes in remission", "MONDO:0005148", "HP:0005978", None, ("E11.A",), 0.08),
+    Subtype("Type 2 diabetes with unspecified complications", "MONDO:0005148", "HP:0005978", None, ("E11.8",), 0.07),
+    Subtype(
+        "Type 2 diabetes with circulatory complications",
+        "MONDO:0005148",
+        "HP:0005978",
+        None,
+        ("E11.51", "E11.52", "E11.59"),
+        0.07,
+    ),
     # MONDO:0005015 is what MESA-ingest/diabetes.yaml actually emits, so a
     # portal built on this corpus meets the same broad code real data carries.
-    Subtype("diabetes mellitus, type unspecified",
-            "MONDO:0005015", "HP:0000819", "73211009", (), 0.05),
-    Subtype("Type 2 diabetes with hyperosmolarity",
-            "MONDO:0005148", "HP:0005978", None, ("E11.00", "E11.01"), 0.02),
-    Subtype("Type 2 diabetes with ketoacidosis",
-            "MONDO:0005148", "HP:0005978", None, ("E11.10", "E11.11"), 0.02),
-    Subtype("lipoatrophic diabetes",
-            "MONDO:0005827", "HP:0005978", "127012008", (), 0.01),
+    Subtype("diabetes mellitus, type unspecified", "MONDO:0005015", "HP:0000819", "73211009", (), 0.05),
+    Subtype("Type 2 diabetes with hyperosmolarity", "MONDO:0005148", "HP:0005978", None, ("E11.00", "E11.01"), 0.02),
+    Subtype("Type 2 diabetes with ketoacidosis", "MONDO:0005148", "HP:0005978", None, ("E11.10", "E11.11"), 0.02),
+    Subtype("lipoatrophic diabetes", "MONDO:0005827", "HP:0005978", "127012008", (), 0.01),
 )
 
 DIABETES_ROOT = DIABETES_SUBTYPES[0]

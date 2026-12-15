@@ -123,10 +123,18 @@ def check_before_and_after(participants):
     if before and after:
         # Both samples are small — a few dozen values each — so these carry a
         # wider tolerance than the corpus-wide distribution checks.
-        near("glucose pathological before diagnosis",
-             fraction(before, lambda x: x >= 126), pop.PATHOLOGY_RATE, tolerance=0.10)
-        near("glucose pathological after diagnosis",
-             fraction(after, lambda x: x >= 126), pop.COMORBID_PATHOLOGY_RATE, tolerance=0.18)
+        near(
+            "glucose pathological before diagnosis",
+            fraction(before, lambda x: x >= 126),
+            pop.PATHOLOGY_RATE,
+            tolerance=0.10,
+        )
+        near(
+            "glucose pathological after diagnosis",
+            fraction(after, lambda x: x >= 126),
+            pop.COMORBID_PATHOLOGY_RATE,
+            tolerance=0.18,
+        )
 
 
 def check_code_coverage(participants):
@@ -140,14 +148,10 @@ def check_code_coverage(participants):
     htn = [p.conditions["hypertension"] for p in participants]
     dm = [p.conditions["diabetes"] for p in participants]
 
-    at_least("distinct hypertension concepts",
-             len({e["concept"] for e in htn if diagnosed(e)}), 10)
-    at_least("distinct hypertension ICD-10-CM codes",
-             len({e["icd10"] for e in htn if e["icd10"]}), 8)
-    at_least("distinct diabetes subtypes",
-             len({e["subtype"] for e in dm if diagnosed(e)}), 8)
-    at_least("distinct diabetes ICD-10-CM codes",
-             len({e["icd10"] for e in dm if e["icd10"]}), 18)
+    at_least("distinct hypertension concepts", len({e["concept"] for e in htn if diagnosed(e)}), 10)
+    at_least("distinct hypertension ICD-10-CM codes", len({e["icd10"] for e in htn if e["icd10"]}), 8)
+    at_least("distinct diabetes subtypes", len({e["subtype"] for e in dm if diagnosed(e)}), 8)
+    at_least("distinct diabetes ICD-10-CM codes", len({e["icd10"] for e in dm if e["icd10"]}), 18)
 
     # Source codes belong to diagnoses. A screening answer of 'no' records the
     # concept that was screened for and nothing else.
@@ -180,56 +184,80 @@ def main():
         # Visit structure
         max_visits = max(len(p.visits) for p in group)
         exact(f"{label}: max visits", max_visits, study.visits)
-        bad_telehealth = [
-            p for p in group
-            if sum(1 for x in p.visits if x.category == v.TELEHEALTH) > 1
-        ]
+        bad_telehealth = [p for p in group if sum(1 for x in p.visits if x.category == v.TELEHEALTH) > 1]
         exact(f"{label}: participants with >1 telehealth visit", len(bad_telehealth), 0)
 
         # Nobody is measured after they die: visit ages must increase and the
         # deceased attend fewer visits than the living.
-        non_monotonic = [
-            p for p in group
-            if [x.age_days for x in p.visits] != sorted(x.age_days for x in p.visits)
-        ]
+        non_monotonic = [p for p in group if [x.age_days for x in p.visits] != sorted(x.age_days for x in p.visits)]
         exact(f"{label}: non-monotonic visit ages", len(non_monotonic), 0)
 
         near(f"{label}: on a calcium channel blocker", fraction(group, lambda p: p.ccb), 0.20)
 
         # Condition proportions
-        near(f"{label}: heart failure PRESENT",
-             fraction(group, lambda p: p.conditions["heart_failure"]["status"] == v.PRESENT), 0.15)
-        near(f"{label}: family stroke PRESENT",
-             fraction(group, lambda p: p.conditions["family_stroke"]["status"] == v.PRESENT), 0.35)
-        near(f"{label}: family stroke UNKNOWN",
-             fraction(group, lambda p: p.conditions["family_stroke"]["status"] == v.UNKNOWN), 0.05)
-        near(f"{label}: hypertension PRESENT",
-             fraction(group, lambda p: p.conditions["hypertension"]["status"] == v.PRESENT), 0.10)
-        near(f"{label}: hypertension HISTORICAL",
-             fraction(group, lambda p: p.conditions["hypertension"]["status"] == v.HISTORICAL), 0.10)
-        near(f"{label}: heart attack PRESENT",
-             fraction(group, lambda p: p.conditions["heart_attack"]["status"] == v.PRESENT), 0.10)
+        near(
+            f"{label}: heart failure PRESENT",
+            fraction(group, lambda p: p.conditions["heart_failure"]["status"] == v.PRESENT),
+            0.15,
+        )
+        near(
+            f"{label}: family stroke PRESENT",
+            fraction(group, lambda p: p.conditions["family_stroke"]["status"] == v.PRESENT),
+            0.35,
+        )
+        near(
+            f"{label}: family stroke UNKNOWN",
+            fraction(group, lambda p: p.conditions["family_stroke"]["status"] == v.UNKNOWN),
+            0.05,
+        )
+        near(
+            f"{label}: hypertension PRESENT",
+            fraction(group, lambda p: p.conditions["hypertension"]["status"] == v.PRESENT),
+            0.10,
+        )
+        near(
+            f"{label}: hypertension HISTORICAL",
+            fraction(group, lambda p: p.conditions["hypertension"]["status"] == v.HISTORICAL),
+            0.10,
+        )
+        near(
+            f"{label}: heart attack PRESENT",
+            fraction(group, lambda p: p.conditions["heart_attack"]["status"] == v.PRESENT),
+            0.10,
+        )
 
         # Diabetes is drawn as 20% diagnosed and 2% unknown; the diagnosed split
         # into PRESENT and the HISTORICAL 'in remission' subtype, so check the
         # two together rather than pinning a share to one subtype's weight.
-        near(f"{label}: diabetes diagnosed",
-             fraction(group, lambda p: diagnosed(p.conditions["diabetes"])), 0.20)
-        near(f"{label}: diabetes UNKNOWN",
-             fraction(group, lambda p: p.conditions["diabetes"]["status"] == v.UNKNOWN), 0.02)
+        near(f"{label}: diabetes diagnosed", fraction(group, lambda p: diagnosed(p.conditions["diabetes"])), 0.20)
+        near(
+            f"{label}: diabetes UNKNOWN",
+            fraction(group, lambda p: p.conditions["diabetes"]["status"] == v.UNKNOWN),
+            0.02,
+        )
 
         # Incident diagnoses are what make a before-and-after query meaningful.
         dx = [e for p in group for e in p.conditions.values() if e["age_start"] is not None]
         incident = [
-            e for p in group for e in p.conditions.values()
+            e
+            for p in group
+            for e in p.conditions.values()
             if e["age_start"] is not None and p.visits and e["age_start"] > p.visits[0].age_days
         ]
-        near(f"{label}: diagnoses made during follow-up",
-             len(incident) / len(dx) if dx else 0.0, pop.INCIDENT_FRACTION, tolerance=0.07)
+        near(
+            f"{label}: diagnoses made during follow-up",
+            len(incident) / len(dx) if dx else 0.0,
+            pop.INCIDENT_FRACTION,
+            tolerance=0.07,
+        )
 
         mi = [p for p in group if p.conditions["heart_attack"]["status"] == v.PRESENT]
-        near(f"{label}: MI from study record",
-             fraction(mi, lambda p: p.conditions["heart_attack"]["from_study_record"]), 0.50, tolerance=0.15)
+        near(
+            f"{label}: MI from study record",
+            fraction(mi, lambda p: p.conditions["heart_attack"]["from_study_record"]),
+            0.50,
+            tolerance=0.15,
+        )
 
     # Cross-study: 5% of Study Two shares an identity with Study One.
     one_ids = {p.person.dbgap_id for p in participants if p.study is pop.STUDY_ONE}
@@ -252,8 +280,7 @@ def main():
         getattr(x, field)
         for p in participants
         for x in p.visits
-        for field in ("height_cm", "weight_kg", "systolic", "diastolic", "hdl",
-                      "bun", "wbc", "glucose", "hba1c")
+        for field in ("height_cm", "weight_kg", "systolic", "diastolic", "hdl", "bun", "wbc", "glucose", "hba1c")
     ]
     near("null rate", sum(1 for c in cells if c is None) / len(cells), pop.NULL_RATE, tolerance=0.002)
 
