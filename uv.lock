@@ -813,15 +813,15 @@ wheels = [
 
 [[package]]
 name = "linkml-data-synth"
-version = "0.1.0rc5"
+version = "0.1.0rc6"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pandas" },
     { name = "pyyaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/7c/80/faa61108234db24181581a82d181c7b1cd3741fcc606c8aa2b1d73fd7661/linkml_data_synth-0.1.0rc5.tar.gz", hash = "sha256:504fb1e3ae1fbb159cdc40b5a0588f9f70f71d5619c8af53b7b399023b106f17", size = 210188, upload-time = "2026-12-11T19:41:36.962Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b2/44/bab1e9b59363e22de61515e499e1015ca86b1c49860047753e3127db79d4/linkml_data_synth-0.1.0rc6.tar.gz", hash = "sha256:b880273824785b8490c433425dacf55500c9c56415e02ee69f57afd2194141ea", size = 214043, upload-time = "2026-12-15T20:46:29.111Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/b2/ac/76624e3a51e140c8d2bf8d62fe5d64d15f1d9bd686270d770ca87b974d73/linkml_data_synth-0.1.0rc5-py3-none-any.whl", hash = "sha256:ffcb69ea2069c81f3471785c8703d06dfb1b90ade7e6c3b177841c21e9338b5d", size = 43083, upload-time = "2026-12-11T19:41:35.593Z" },
+    { url = "https://files.pythonhosted.org/packages/2b/af/2c3fb26c78f3a5fdb75eaf51630723d1f28987fdf19bc07fe05392d17bd5/linkml_data_synth-0.1.0rc6-py3-none-any.whl", hash = "sha256:24808a1e707e85495c138e49871303545cea25c9d25438d304c60b0fe861272c", size = 45593, upload-time = "2026-12-15T20:46:28.012Z" },
 ]
 
 [package.optional-dependencies]
@@ -1903,7 +1903,7 @@ dev = [
     { name = "coverage", specifier = ">=7.3.0" },
     { name = "httpx", specifier = ">=0.28" },
     { name = "linkml", specifier = ">=1.9" },
-    { name = "linkml-data-synth", extras = ["schema"], specifier = ">=0.1.0rc5,<0.2" },
+    { name = "linkml-data-synth", extras = ["schema"], specifier = ">=0.1.0rc6,<0.2" },
     { name = "pre-commit", specifier = ">=3.3.3" },
     { name = "pytest", specifier = ">=8.3.2" },
     { name = "pytest-cov", specifier = ">=6.0" },
