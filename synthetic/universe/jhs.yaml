@@ -12,11 +12,11 @@ Condition:
         UNKNOWN: 0.004344
     relationship_to_participant: ONESELF
     participant_fraction: 1
-    records_per_participant: 1.068
+    records_per_participant: 1.508
     visits:
-      JHS AFU: 0.9365
-      JHS Exam 2: 0.0329
-      JHS Exam 3: 0.03061
+      JHS AFU: 0.663
+      JHS Exam 2: 0.1746
+      JHS Exam 3: 0.1624
   HP:0001712:
     associated_evidence: Electrocardiogram
     condition_provenance: STUDY_RECORD
@@ -67,12 +67,12 @@ Condition:
         UNKNOWN: 0.0004312
     relationship_to_participant: ONESELF
     participant_fraction: 1
-    records_per_participant: 1.215
+    records_per_participant: 1.794
     visits:
-      JHS AFU: 0.8232
-      JHS Exam 1: 0.1172
-      JHS Exam 2: 0.03132
-      JHS Exam 3: 0.02834
+      JHS AFU: 0.5573
+      JHS Exam 1: 0.2934
+      JHS Exam 2: 0.0784
+      JHS Exam 3: 0.07094
   MONDO:0004981:
     associated_evidence: Analysis derived
     condition_provenance:

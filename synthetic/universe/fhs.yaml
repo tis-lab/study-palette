@@ -228,7 +228,7 @@ Condition:
         UNKNOWN: 0.003285
     relationship_to_participant: ONESELF
     participant_fraction: 0.3326
-    records_per_participant: 28.71
+    records_per_participant: 28.65
     visits:
       FHS ORIGINAL EXAM 20: 0.1805
       FHS ORIGINAL EXAM 19: 0.133
@@ -1878,7 +1878,6 @@ MeasurementObservation:
       mean: 19280
       sd: 5324
       min: 1825
-      max: 32480
     value_quantity__value_decimal:
       mean: 85.72
       sd: 18.28
@@ -1938,7 +1937,6 @@ MeasurementObservation:
       mean: 17230
       sd: 4463
       min: 1825
-      max: 32480
     value_quantity__value_decimal:
       mean: 82.75
       sd: 32.29
@@ -2096,7 +2094,6 @@ MeasurementObservation:
       mean: 19480
       sd: 5266
       min: 1825
-      max: 32480
     value_quantity__value_decimal:
       mean: 26.81
       sd: 4.896
@@ -2403,7 +2400,6 @@ MeasurementObservation:
       mean: 19260
       sd: 5394
       min: 1825
-      max: 32480
     value_quantity__value_decimal:
       mean: 165.7
       sd: 9.958
@@ -2443,7 +2439,6 @@ MeasurementObservation:
       mean: 19400
       sd: 5051
       min: 1825
-      max: 32480
     value_quantity__value_decimal:
       mean: 73.12
       sd: 15.85
@@ -3008,7 +3003,6 @@ MeasurementObservation:
       mean: 19650
       sd: 5154
       min: 1825
-      max: 32480
   OMOP:42872742:
     method_type: Computed Tomography-Thoracic
     qualifier: AVERAGE
@@ -3184,7 +3178,6 @@ MeasurementObservationSet.observations:
       mean: 18830
       sd: 5021
       min: 1825
-      max: 32480
     value_quantity__value_decimal:
       mean: 130.7
       sd: 21.24
@@ -3228,7 +3221,6 @@ MeasurementObservationSet.observations:
       mean: 18830
       sd: 5021
       min: 1825
-      max: 32480
     value_quantity__value_decimal:
       mean: 77.87
       sd: 11.56
@@ -3391,7 +3383,7 @@ Visit:
   FHS ORIGINAL EXAM 11:
     visit_category: STUDY_SITE_VISIT
     visit_provenance: STUDY_RECORD
-    participant_fraction: 1
+    participant_fraction: 0.3366
     age_at_visit_start:
       mean: 22730
       sd: 2935
@@ -3405,7 +3397,7 @@ Visit:
   FHS ORIGINAL EXAM 12:
     visit_category: STUDY_SITE_VISIT
     visit_provenance: STUDY_RECORD
-    participant_fraction: 1
+    participant_fraction: 0.3366
     age_at_visit_start:
       mean: 23420
       sd: 2909
@@ -3419,7 +3411,7 @@ Visit:
   FHS ORIGINAL EXAM 13:
     visit_category: STUDY_SITE_VISIT
     visit_provenance: STUDY_RECORD
-    participant_fraction: 1
+    participant_fraction: 0.3366
     age_at_visit_start:
       mean: 24060
       sd: 2865
@@ -3433,7 +3425,7 @@ Visit:
   FHS ORIGINAL EXAM 14:
     visit_category: STUDY_SITE_VISIT
     visit_provenance: STUDY_RECORD
-    participant_fraction: 1
+    participant_fraction: 0.3366
     age_at_visit_start:
       mean: 24650
       sd: 2819
@@ -3447,7 +3439,7 @@ Visit:
   FHS ORIGINAL EXAM 15:
     visit_category: STUDY_SITE_VISIT
     visit_provenance: STUDY_RECORD
-    participant_fraction: 1
+    participant_fraction: 0.3366
     age_at_visit_start:
       mean: 25220
       sd: 2782
@@ -3461,7 +3453,7 @@ Visit:
   FHS ORIGINAL EXAM 16:
     visit_category: STUDY_SITE_VISIT
     visit_provenance: STUDY_RECORD
-    participant_fraction: 1
+    participant_fraction: 0.3366
     age_at_visit_start:
       mean: 25700
       sd: 2621
@@ -3475,7 +3467,7 @@ Visit:
   FHS ORIGINAL EXAM 17:
     visit_category: STUDY_SITE_VISIT
     visit_provenance: STUDY_RECORD
-    participant_fraction: 1
+    participant_fraction: 0.3366
     age_at_visit_start:
       mean: 26340
       sd: 2628
@@ -3489,7 +3481,7 @@ Visit:
   FHS ORIGINAL EXAM 18:
     visit_category: STUDY_SITE_VISIT
     visit_provenance: STUDY_RECORD
-    participant_fraction: 1
+    participant_fraction: 0.3366
     age_at_visit_start:
       mean: 26830
       sd: 2455
@@ -3503,7 +3495,7 @@ Visit:
   FHS ORIGINAL EXAM 19:
     visit_category: STUDY_SITE_VISIT
     visit_provenance: STUDY_RECORD
-    participant_fraction: 1
+    participant_fraction: 0.3366
     age_at_visit_start:
       mean: 27300
       sd: 2292
@@ -3517,7 +3509,7 @@ Visit:
   FHS ORIGINAL EXAM 20:
     visit_category: STUDY_SITE_VISIT
     visit_provenance: STUDY_RECORD
-    participant_fraction: 1
+    participant_fraction: 0.3366
     age_at_visit_start:
       mean: 27920
       sd: 2217
@@ -3531,7 +3523,7 @@ Visit:
   FHS ORIGINAL EXAM 21:
     visit_category: STUDY_SITE_VISIT
     visit_provenance: STUDY_RECORD
-    participant_fraction: 1
+    participant_fraction: 0.3366
     age_at_visit_start:
       mean: 28580
       sd: 2159
@@ -3545,7 +3537,7 @@ Visit:
   FHS ORIGINAL EXAM 22:
     visit_category: STUDY_SITE_VISIT
     visit_provenance: STUDY_RECORD
-    participant_fraction: 1
+    participant_fraction: 0.3366
     age_at_visit_start:
       mean: 29090
       sd: 2070
@@ -3559,7 +3551,7 @@ Visit:
   FHS ORIGINAL EXAM 23:
     visit_category: STUDY_SITE_VISIT
     visit_provenance: STUDY_RECORD
-    participant_fraction: 1
+    participant_fraction: 0.3366
     age_at_visit_start:
       mean: 29470
       sd: 1792
@@ -3573,7 +3565,7 @@ Visit:
   FHS ORIGINAL EXAM 24:
     visit_category: STUDY_SITE_VISIT
     visit_provenance: STUDY_RECORD
-    participant_fraction: 1
+    participant_fraction: 0.3366
     age_at_visit_start:
       mean: 30080
       sd: 1646
@@ -3587,7 +3579,7 @@ Visit:
   FHS ORIGINAL EXAM 25:
     visit_category: STUDY_SITE_VISIT
     visit_provenance: STUDY_RECORD
-    participant_fraction: 1
+    participant_fraction: 0.3366
     age_at_visit_start:
       mean: 30740
       sd: 1639
@@ -3601,7 +3593,7 @@ Visit:
   FHS ORIGINAL EXAM 26:
     visit_category: STUDY_SITE_VISIT
     visit_provenance: STUDY_RECORD
-    participant_fraction: 1
+    participant_fraction: 0.3366
     age_at_visit_start:
       mean: 31300
       sd: 1504
@@ -3615,7 +3607,7 @@ Visit:
   FHS ORIGINAL EXAM 27:
     visit_category: STUDY_SITE_VISIT
     visit_provenance: STUDY_RECORD
-    participant_fraction: 1
+    participant_fraction: 0.3366
     age_at_visit_start:
       mean: 31850
       sd: 1406
@@ -3629,7 +3621,7 @@ Visit:
   FHS ORIGINAL EXAM 28:
     visit_category: STUDY_SITE_VISIT
     visit_provenance: STUDY_RECORD
-    participant_fraction: 1
+    participant_fraction: 0.3366
     age_at_visit_start:
       mean: 32420
       sd: 1318
@@ -3643,56 +3635,48 @@ Visit:
   FHS ORIGINAL EXAM 29:
     visit_category: STUDY_SITE_VISIT
     visit_provenance: STUDY_RECORD
-    participant_fraction: 1
+    participant_fraction: 0.3366
     age_at_visit_start:
       mean: 33110
       sd: 1211
       min: 31020
-      max: 32480
     age_at_visit_end:
       mean: 33110
       sd: 1211
       min: 31020
-      max: 32480
   FHS ORIGINAL EXAM 30:
     visit_category: STUDY_SITE_VISIT
     visit_provenance: STUDY_RECORD
-    participant_fraction: 1
+    participant_fraction: 0.3366
     age_at_visit_start:
       mean: 33650
       sd: 1084
       min: 32120
-      max: 32480
     age_at_visit_end:
       mean: 33650
       sd: 1084
       min: 32120
-      max: 32480
   FHS ORIGINAL EXAM 31:
     visit_category: STUDY_SITE_VISIT
     visit_provenance: STUDY_RECORD
-    participant_fraction: 1
+    participant_fraction: 0.3366
     age_at_visit_start:
       mean: 34140
       sd: 779.6
       min: 32850
-      max: 32480
     age_at_visit_end:
       mean: 34140
       sd: 779.6
       min: 32850
-      max: 32480
   FHS ORIGINAL EXAM 32:
     visit_category: STUDY_SITE_VISIT
     visit_provenance: STUDY_RECORD
-    participant_fraction: 1
+    participant_fraction: 0.3366
     age_at_visit_start:
       mean: 34910
       sd: 929.7
       min: 33940
-      max: 32480
     age_at_visit_end:
       mean: 34910
       sd: 929.7
       min: 33940
-      max: 32480

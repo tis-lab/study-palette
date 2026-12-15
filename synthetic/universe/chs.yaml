@@ -91,24 +91,24 @@ Condition:
         PRESENT: 0.06764
         UNKNOWN: 0.0003325
     relationship_to_participant: ONESELF
-    participant_fraction: 0.987
-    records_per_participant: 10.85
+    participant_fraction: 0.98
+    records_per_participant: 10.69
     visits:
-      CHS YEAR 12: 0.1038
-      CHS YEAR 13: 0.09301
-      CHS YEAR 6: 0.09215
-      CHS BASELINE BOTH: 0.0915
-      CHS YEAR 14: 0.08953
-      CHS BASELINE 2: 0.08168
-      CHS YEAR 15: 0.07765
-      CHS YEAR 16: 0.07295
-      CHS YEAR 9: 0.06386
-      CHS YEAR 17: 0.06361
-      CHS YEAR 10: 0.06033
-      CHS YEAR 11: 0.05529
-      CHS YEAR 5 NEW: 0.02064
-      CHS PSG 1: 0.02001
-      CHS PSG 2: 0.01401
+      CHS YEAR 12: 0.1061
+      CHS YEAR 13: 0.09512
+      CHS BASELINE BOTH: 0.09357
+      CHS YEAR 14: 0.09156
+      CHS BASELINE 2: 0.08316
+      CHS YEAR 15: 0.07941
+      CHS YEAR 16: 0.07461
+      CHS YEAR 6: 0.07221
+      CHS YEAR 9: 0.06531
+      CHS YEAR 17: 0.06505
+      CHS YEAR 10: 0.06169
+      CHS YEAR 11: 0.05655
+      CHS YEAR 5 NEW: 0.02082
+      CHS PSG 1: 0.02046
+      CHS PSG 2: 0.01433
   MONDO:0004981:
     associated_evidence:
     - Electrocardiogram

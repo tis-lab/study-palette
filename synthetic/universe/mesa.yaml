@@ -328,7 +328,7 @@ Condition:
   MONDO:0005310:
     condition_provenance: PHYSICIAN_ADJUDICATION
     relationship_to_participant: ONESELF
-    participant_fraction: 1
+    participant_fraction: 0.002644
     records_per_participant: 1
   MONDO:0005311:
     condition_provenance: PHYSICIAN_ADJUDICATION

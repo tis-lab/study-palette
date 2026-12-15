@@ -74,10 +74,10 @@ Condition:
         PRESENT: 0.02406
     relationship_to_participant: ONESELF
     participant_fraction: 1
-    records_per_participant: 3.996
+    records_per_participant: 3.995
     visits:
       WHI SCREENING: 0.9989
-      WHI UNC HEART FAILURE DETAILS: 0.001095
+      WHI UNC HEART FAILURE DETAILS: 0.001096
   HP:0004417:
     condition_provenance: PHYSICIAN_ADJUDICATION
     condition_status: PRESENT
@@ -201,11 +201,11 @@ Condition:
         ABSENT: 0.8578
         PRESENT: 0.1422
     relationship_to_participant: ONESELF
-    participant_fraction: 1
-    records_per_participant: 1.79
+    participant_fraction: 0.9993
+    records_per_participant: 1.791
     visits:
-      WHI SCREENING: 0.5587
-      WHI MH 134: 0.431
+      WHI SCREENING: 0.5585
+      WHI MH 134: 0.4312
       WHI UNC HEART FAILURE DETAILS: 0.01031
   MONDO:0005044:
     condition_provenance:
@@ -323,11 +323,11 @@ Condition:
         ABSENT: 0.98
         PRESENT: 0.01996
     relationship_to_participant: ONESELF
-    participant_fraction: 1
-    records_per_participant: 3.233
+    participant_fraction: 0.9996
+    records_per_participant: 3.234
     visits:
       WHI SCREENING: 0.9961
-      WHI UNC HEART FAILURE DETAILS: 0.003874
+      WHI UNC HEART FAILURE DETAILS: 0.003876
   MONDO:0005294:
     condition_provenance: HEALTH_RECORD
     condition_status:
@@ -1180,7 +1180,7 @@ Visit:
   WHI NON-ROUTINE:
     visit_category: STUDY_SITE_VISIT
     visit_provenance: STUDY_RECORD
-    participant_fraction: 0.1103
+    participant_fraction: 0.005328
   WHI SCREENING:
     visit_category: STUDY_SITE_VISIT
     visit_provenance: STUDY_RECORD

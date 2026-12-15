@@ -53,6 +53,12 @@ SCALED = re.compile(r"^\{(?:pht\d+\.)?(phv\d+)\}(?:\s*([*/])\s*([\d.]+))?$")
 # What a spec appends to a subject's id to name a visit: str({phv}) + ":ARIC EXAM 1").
 VISIT_KEY = re.compile(r"""\+\s*["'](:[^"']+)["']\s*\)""")
 VARIABLE = re.compile(r"phv\d+")
+# The rows a derivation keeps: {phv} == 0 or {phv} == 1, or str({phv}) in ['0', '1'].
+FILTER_TERM = r"""\{(?:pht\d+\.)?(phv\d+)\}\s*==\s*["']?([\w.]+)["']?"""
+FILTER_EQUALS = re.compile(FILTER_TERM)
+FILTER_EQUALS_ALL = re.compile(rf"{FILTER_TERM}(?:\s+or\s+{FILTER_TERM})*")
+FILTER_IN = re.compile(r"str\(\{(?:pht\d+\.)?(phv\d+)\}\)\s+in\s+\[(.*)\]")
+FILTER_CODE = re.compile(r"""["']([^"']*)["']""")
 POOLED_ID = re.compile(r"^(phv\d+)\.v\d+\.p\d+$")
 
 
@@ -89,6 +95,12 @@ def read_summaries(directory):
             if number(stat.get("mean")) is not None:
                 # A bound may be censored for privacy (">89"); the number in it still bounds the draw.
                 read = {k: number(stat.get(k)) for k in ("mean", "sd", "min", "max")}
+                # dbGaP top-codes values (ages at 89) but takes the mean from the real ones. A bound
+                # the mean lies beyond is such a code and not where the values end, so it is left out.
+                if read["max"] is not None and read["mean"] > read["max"]:
+                    read["max"] = None
+                if read["min"] is not None and read["mean"] < read["min"]:
+                    read["min"] = None
                 entry.update({k: v for k, v in read.items() if v is not None})
             found[match.group(1)] = entry
     return found
@@ -115,9 +127,24 @@ def source_numbers(derivation, summaries):
         stats["n"],
         stats["mean"] * factor,
         stats.get("sd", 0.0) * factor,
-        stats.get("min", stats["mean"]) * factor,
-        stats.get("max", stats["mean"]) * factor,
+        stats["min"] * factor if "min" in stats else None,
+        stats["max"] * factor if "max" in stats else None,
     )
+
+
+def filtered_rows(derivation, summaries):
+    """Count the rows a derivation keeps, when its filter picks codes of one variable: a cohort, say."""
+    text = str((derivation or {}).get("filter_rows") or "").strip()
+    terms = FILTER_EQUALS.findall(text) if FILTER_EQUALS_ALL.fullmatch(text) else []
+    listed = FILTER_IN.fullmatch(text)
+    if listed:
+        terms = [(listed.group(1), code) for code in FILTER_CODE.findall(listed.group(2))]
+    if not terms or len({variable for variable, _ in terms}) != 1:
+        return None
+    codes = (summaries.get(terms[0][0]) or {}).get("codes")
+    if not codes:
+        return None
+    return sum(codes.get(code, 0) for code in {code for _, code in terms})
 
 
 def source_shares(derivation, summaries):
@@ -212,12 +239,13 @@ def priors(blocks, participants, visit_names=None):
         total = sum(n for n, *_ in rows)
         mean = sum(n * m for n, m, *_ in rows) / total
         spread = sum(n * (sd**2 + m**2) for n, m, sd, *_ in rows) / total - mean**2
-        described[name] = {
-            "mean": significant(mean),
-            "sd": significant(max(spread, 0) ** 0.5),
-            "min": significant(min(low for *_, low, _ in rows)),
-            "max": significant(max(high for *_, high in rows)),
-        }
+        described[name] = {"mean": significant(mean), "sd": significant(max(spread, 0) ** 0.5)}
+        # A bound any of the variables does not give is not known for the concept.
+        lows, highs = [low for *_, low, _ in rows], [high for *_, high in rows]
+        if None not in lows:
+            described[name]["min"] = significant(min(lows))
+        if None not in highs:
+            described[name]["max"] = significant(max(highs))
     for name, counted in shares.items():
         total = sum(counted.values())
         described[name] = {"shares": {value: significant(count / total) for value, count in counted.most_common()}}
@@ -307,6 +335,9 @@ def walk(class_name, derivation, universe, uncounted, summaries=None, observed=N
         seen_here = {}
         if summaries and len(concepts) == 1:
             observe(slots, summaries, seen_here, visit_slot="id" if is_visit else "associated_visit", outer=outer)
+            kept = filtered_rows(derivation, summaries) if outer is None else None
+            if kept is not None and "rows" in seen_here:
+                seen_here["rows"] = min(seen_here["rows"], kept)
         for concept in concepts:
             known = universe.setdefault(class_name, {}).setdefault(concept, {})
             if together and len(together) > 1:

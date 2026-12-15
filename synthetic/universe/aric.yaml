@@ -75,17 +75,17 @@ Condition:
         PRESENT: 0.1178
     relationship_to_participant: ONESELF
     participant_fraction: 0.9935
-    records_per_participant: 8.435
+    records_per_participant: 8.422
     visits:
-      ARIC EXAM 1: 0.237
-      ARIC EXAM 5: 0.163
-      ARIC EXAM 6: 0.1186
-      ARIC EXAM 2: 0.1072
-      ARIC EXAM 3: 0.09592
-      ARIC EXAM 4: 0.08579
-      ARIC Hospital Form: 0.0684
-      ARIC EXAM 7: 0.06716
-      ARIC Medical Conditions Update Form: 0.05706
+      ARIC EXAM 1: 0.2371
+      ARIC EXAM 5: 0.1619
+      ARIC EXAM 6: 0.1187
+      ARIC EXAM 2: 0.1073
+      ARIC EXAM 3: 0.09607
+      ARIC EXAM 4: 0.08592
+      ARIC Hospital Form: 0.0685
+      ARIC EXAM 7: 0.06727
+      ARIC Medical Conditions Update Form: 0.05715
   MONDO:0004981:
     associated_evidence: Electrocardiogram
     condition_provenance:
@@ -121,11 +121,11 @@ Condition:
         PRESENT: 0.3419
     relationship_to_participant: ONESELF
     participant_fraction: 0.5731
-    records_per_participant: 2.329
+    records_per_participant: 2.309
     visits:
-      ARIC Hospital Form: 0.4294
-      ARIC Cohort: 0.2916
-      ARIC EXAM 5: 0.279
+      ARIC Hospital Form: 0.433
+      ARIC Cohort: 0.2941
+      ARIC EXAM 5: 0.2729
   MONDO:0005009:
     condition_provenance: HEALTH_RECORD
     condition_status:

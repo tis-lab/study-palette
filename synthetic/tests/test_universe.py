@@ -210,3 +210,40 @@ def test_record_stated_outright_is_read_whole(tmp_path):
     _, _, records, _ = read_specs(specs(tmp_path))
     assert records["ResearchStudy"] == [{"id": "phs1", "year_range": {"period_start": "1987"}}]
     assert "Condition" not in records
+
+
+COHORTS = """<data_table>
+<variable id="phv00000010.v1.p1" var_name="ID"><total>
+  <subject_profile><sex><male>50</male><female>50</female></sex></subject_profile>
+  <stats><stat n="100" nulls="0"/></stats></total></variable>
+<variable id="phv00000011.v1.p1" var_name="COHORT"><total>
+  <stats><stat n="100" nulls="0"/><enum code="0" count="25">Original</enum><enum code="1" count="75">Offspring</enum>
+  </stats></total></variable>
+<variable id="phv00000012.v1.p1" var_name="AGE9"><total>
+  <stats><stat n="4" nulls="96" mean="91" sd="1" min="85" max="89"/></stats></total></variable>
+</data_table>"""
+
+COHORT_VISIT = """
+- class_derivations:
+    Visit:
+      filter_rows: '{phv00000011} == 0'
+      slot_derivations:
+        id: {expr: 'uuid5("ns/Visit", str({phv00000010}) + ":EX ORIGINAL EXAM 9")'}
+        name: {value: EX ORIGINAL EXAM 9}
+        associated_participant: {expr: 'uuid5("ns/Participant", str({phv00000010}) + ":EX")'}
+        age_at_visit_start: {expr: "{phv00000012} * 365"}
+"""
+
+
+def test_visit_of_one_cohort_and_a_top_coded_age(tmp_path):
+    (tmp_path / "specs").mkdir()
+    (tmp_path / "specs" / "visit.yaml").write_text(COHORT_VISIT)
+    (tmp_path / "reports").mkdir()
+    (tmp_path / "reports" / "pht2.xml").write_text(COHORTS)
+
+    universe, _, _, described = read_specs(tmp_path / "specs", read_summaries(tmp_path / "reports"))
+    # Only the cohort the filter keeps has the visit, and a maximum the mean lies beyond is not a bound.
+    assert tidy(universe, described)["Visit"]["EX ORIGINAL EXAM 9"] == {
+        "participant_fraction": 0.25,
+        "age_at_visit_start": {"mean": 33220, "sd": 365, "min": 31020},
+    }
