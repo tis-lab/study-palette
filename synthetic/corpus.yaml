@@ -2,6 +2,11 @@
 # aggregate-only description of a real study's harmonized output, written by
 # `linkml-data-synth profile` inside the enclave.
 
+# Written as SYNTHETIC.<study>/harmonized/SYNTHETIC.<Class>.jsonl, the layout a
+# release gives harmonized data.
+directory: harmonized
+prefix: SYNTHETIC.
+
 seed: 20261203
 participants: 300
 

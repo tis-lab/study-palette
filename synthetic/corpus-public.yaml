@@ -7,6 +7,11 @@
 #
 #     uv run linkml-data-synth emit --config corpus-public.yaml --out output/
 
+# Written as SYNTHETIC.<study>/harmonized/SYNTHETIC.<Class>.jsonl, the layout a
+# release gives harmonized data.
+directory: harmonized
+prefix: SYNTHETIC.
+
 seed: 20261203
 participants: 300
 

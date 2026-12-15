@@ -8,6 +8,9 @@ identical to real harmonized data, rather than a second implementation of the
 transformation that can quietly drift.
 
     python synthetic/generate.py [--out DIR]
+
+Deprecated: the corpus is now the six studies linkml-data-synth draws from
+corpus-public.yaml. See README.md.
 """
 
 import argparse
