@@ -24,14 +24,15 @@ All generated data must be unmistakably labelled as synthetic. Files carry `SYNT
 the filename and a header stating they are not derived from participant data — a stray
 `.txt.gz` should be identifiable without opening it or knowing where it came from.
 
-**Synthetic data generated against real transformation specs is never published.** Such data
-carries real dbGaP accessions — `phs`, `pht`, and `phv` identifiers belonging to actual
-studies — so a file that escapes looks exactly like an export of controlled-access data.
-It stays a transient local artifact: gitignored, not committed, not attached to releases,
-not shared outside the team.
+**What decides whether synthetic data can be published is what went into it.** Data built
+only from public information is publishable, and is how reference corpora are distributed.
+Transformation specs, dbGaP accessions, study names and the summary statistics dbGaP
+publishes for each variable are all public, so a corpus built from those and BDCHM may name
+the study it stands for and carry its accession.
 
-Synthetic data built on **fictional** accessions is publishable, and is how reference
-corpora are distributed. The distinction is the accessions, not the data.
+**Nothing derived from participant data is published.** That covers a profile of real
+harmonized data, however aggregated, and any corpus drawn from one. Those stay local
+artifacts: gitignored, not committed, not attached to releases, not shared outside the team.
 
 ## Commit Conventions
 - Short or one-line commit messages that summarize the work
