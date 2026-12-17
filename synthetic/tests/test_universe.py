@@ -192,6 +192,13 @@ def test_dbgap_summaries_describe_each_concept(tmp_path):
             "age_at_visit_start": {"mean": 4745, "sd": 730, "min": 1825, "max": 7300},
         }
     }
+    # No spec maps the age a participant enrolled at; it is the age at their earliest visit.
+    assert result["Participant"] == {
+        "Participant": {
+            "index_timepoint": "EX EXAM 1",
+            "age_at_index": {"mean": 4745, "sd": 730, "min": 1825, "max": 7300},
+        }
+    }
 
 
 def test_file_that_is_not_a_spec_is_skipped(tmp_path):

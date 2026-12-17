@@ -1353,6 +1353,14 @@ MeasurementObservationSet.observations:
       sd: 34.69
       min: 0
       max: 438
+Participant:
+  Participant:
+    index_timepoint: JHS Exam 1
+    age_at_index:
+      mean: 20330
+      sd: 4679
+      min: 7519
+      max: 32480
 Procedure:
   OMOP:1242799:
     procedure_provenance: PATIENT_SELF_REPORT

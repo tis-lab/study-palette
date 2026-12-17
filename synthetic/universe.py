@@ -408,6 +408,16 @@ def read_specs(spec_dir, summaries=None):
     # A visit read from several tables is still one visit: its id is the subject and the name.
     for visit in described.get("Visit", {}).values():
         visit.pop("records_per_participant", None)
+    # No spec maps the age a participant enrolled at, so it is taken from the earliest
+    # visit most of them attended; where no visit has most of them, from the earliest.
+    aged = {name: visit for name, visit in described.get("Visit", {}).items() if "age_at_visit_start" in visit}
+    aged = {name: v for name, v in aged.items() if v.get("participant_fraction", 0) >= 0.5} or aged
+    if aged:
+        first = min(aged, key=lambda name: aged[name]["age_at_visit_start"].get("mean", float("inf")))
+        universe["Participant"] = {"Participant": {}}
+        described["Participant"] = {
+            "Participant": {"index_timepoint": first, "age_at_index": dict(aged[first]["age_at_visit_start"])}
+        }
     records = {name: rows for name, rows in records.items() if rows}
     return universe, uncounted, records, described
 

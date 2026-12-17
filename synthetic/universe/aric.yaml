@@ -2078,6 +2078,14 @@ Observation:
     visits:
       ARIC EXAM 1: 0.5379
       ARIC EXAM 3: 0.4621
+Participant:
+  Participant:
+    index_timepoint: ARIC EXAM 1
+    age_at_index:
+      mean: 19910
+      sd: 2107
+      min: 15510
+      max: 24380
 Procedure:
   OMOP:4044550:
     procedure_provenance: PATIENT_SELF_REPORT

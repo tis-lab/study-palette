@@ -2461,6 +2461,14 @@ MeasurementObservationSet.observations:
       sd: 28.24
       min: 0
       max: 464
+Participant:
+  Participant:
+    index_timepoint: MESA CLASSIC EXAM 1
+    age_at_index:
+      mean: 22710
+      sd: 3738
+      min: 16060
+      max: 30660
 Procedure:
   OMOP:4336464:
     procedure_provenance:

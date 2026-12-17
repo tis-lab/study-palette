@@ -1046,6 +1046,14 @@ MeasurementObservationSet.observations:
       sd: 29.82
       min: 0
       max: 448
+Participant:
+  Participant:
+    index_timepoint: WHI SCREENING
+    age_at_index:
+      mean: 23060
+      sd: 2638
+      min: 17880
+      max: 29560
 Procedure:
   OMOP:4184832:
     procedure_provenance:

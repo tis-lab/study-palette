@@ -2427,6 +2427,14 @@ Observation:
       CHS YEAR 7: 0.3686
       CHS YEAR 8: 0.334
       CHS YEAR 9: 0.2974
+Participant:
+  Participant:
+    index_timepoint: CHS BASELINE
+    age_at_index:
+      mean: 26570
+      sd: 2058
+      min: 23360
+      max: 32480
 Procedure:
   OMOP:4184832:
     procedure_provenance: PATIENT_SELF_REPORT

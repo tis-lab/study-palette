@@ -28,6 +28,11 @@ coordinate:
   # A participant has one sex, race and ethnicity in every record that states them.
   - slots: ["Demography.sex", "Demography.race", "Demography.ethnicity"]
 
+# An observation states its value one way. Where a study's universe file gives a
+# concept one of these, the others are left out and not drawn from the schema.
+alternatives:
+  - [value_quantity, value_enum, value_boolean, value_string]
+
 # `records` gives each study its ResearchStudy record, as its specs state it.
 studies:
   - slug: ARIC
