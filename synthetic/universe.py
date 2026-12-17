@@ -50,6 +50,11 @@ UNKEYED = ("Demography",)
 CURIE = re.compile(r"""["']([A-Za-z][\w.]*:[\w.\-]+)["']""")
 # A slot read from one variable, as it is or scaled: {phv} * 0.001, {phv} / 100.
 SCALED = re.compile(r"^\{(?:pht\d+\.)?(phv\d+)\}(?:\s*([*/])\s*([\d.]+))?$")
+# The same behind a guard against a missing or coded value: None if ... else float({phv}) * 0.4536.
+READ = r"float\(\{(?:pht\d+\.)?(phv\d+)\}\)(?:\s*([*/])\s*([\d.]+))?"
+GUARDED = (re.compile(rf"^None if .* else {READ}$"), re.compile(rf"^{READ} if .* else None$"))
+# What a spec's `unit_conversion` multiplies a value by, as (source unit, target unit).
+CONVERSIONS = {("[lb_av]", "kg"): 0.45359237, ("[in_us]", "cm"): 2.54, ("mg/dL", "mg/L"): 10.0}
 # What a spec appends to a subject's id to name a visit: str({phv}) + ":ARIC EXAM 1").
 VISIT_KEY = re.compile(r"""\+\s*["'](:[^"']+)["']\s*\)""")
 VARIABLE = re.compile(r"phv\d+")
@@ -114,12 +119,22 @@ def source_numbers(derivation, summaries):
     if derivation.get("value_mappings"):
         return None
     if derivation.get("expr") is not None:
-        match = SCALED.match(str(derivation["expr"]).strip())
-        if not match:
+        text = str(derivation["expr"]).strip()
+        match = SCALED.match(text) or next((m for m in (g.match(text) for g in GUARDED) if m), None)
+        # A guard that looks at another variable makes the slot more than one variable scaled.
+        if not match or set(VARIABLE.findall(text)) != {match.group(1)}:
             return None
         variable = match.group(1)
         if match.group(2):
             factor = float(match.group(3)) if match.group(2) == "*" else 1 / float(match.group(3))
+    converted = derivation.get("unit_conversion")
+    if converted:
+        # The summaries are in the source unit. A conversion not known here leaves the
+        # slot undescribed, which is better than describing it in the wrong unit.
+        units = (str(converted.get("source_unit")), str(converted.get("target_unit")))
+        if units not in CONVERSIONS:
+            return None
+        factor *= CONVERSIONS[units]
     stats = summaries.get(str(variable))
     if not stats or "mean" not in stats or not stats["n"]:
         return None

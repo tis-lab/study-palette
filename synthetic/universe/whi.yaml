@@ -604,10 +604,10 @@ MeasurementObservation:
       WHI SCREENING: 0.9798
       WHI LONG LIFE STUDY: 0.02015
     value_quantity__value_decimal:
-      mean: 86.13
-      sd: 15.18
-      min: 20
-      max: 125
+      mean: 87.24
+      sd: 13.47
+      min: 50.8
+      max: 188
   OBA:1001087:
     body_position: SUPINE_BODY_POSITION
     method_type: Electrocardiogram
@@ -795,9 +795,9 @@ MeasurementObservation:
       WHI LONG LIFE STUDY: 0.01253
       WHI UNC HEART FAILURE DETAILS: 0.004149
     value_quantity__value_decimal:
-      mean: 160.3
-      sd: 12.65
-      min: 46
+      mean: 161.5
+      sd: 6.341
+      min: 57
       max: 487.7
   OBA:VT0001259:
     body_position: ORTHOSTATIC_BODY_POSITION
@@ -815,10 +815,10 @@ MeasurementObservation:
       WHI YEAR 7: 0.05627
       WHI YEAR 8: 0.04005
     value_quantity__value_decimal:
-      mean: 108.2
-      sd: 46.25
-      min: 45.8
-      max: 425
+      mean: 72.5
+      sd: 15.69
+      min: 22.68
+      max: 192.8
   OBA:VT0001776:
     method_type: blood assay
     qualifier: MINIMUM

@@ -1476,10 +1476,10 @@ MeasurementObservation:
       MESA AIR EXAM: 0.02596
       MESA AIR EXAM 5: 0.006067
     value_quantity__value_decimal:
-      mean: 144.4
-      sd: 44.89
-      min: 34.2
-      max: 350
+      mean: 71.81
+      sd: 17.37
+      min: 31.75
+      max: 158.8
   OBA:VT0001586:
     method_type: blood assay
     value_quantity__unit: 10*6/uL
