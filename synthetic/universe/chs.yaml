@@ -1461,10 +1461,10 @@ MeasurementObservation:
       CHS YEAR 11: 0.0954
       CHS YEAR 5 NEW: 0.02057
     value_quantity__value_decimal:
-      mean: 156.9
-      sd: 30.88
-      min: 71
-      max: 320
+      mean: 71.15
+      sd: 14.01
+      min: 32.21
+      max: 145.1
   OBA:VT0002644:
     value_quantity__unit: mg/dL
     participant_fraction: 0.9777
@@ -2427,6 +2427,14 @@ Observation:
       CHS YEAR 7: 0.3686
       CHS YEAR 8: 0.334
       CHS YEAR 9: 0.2974
+Participant:
+  Participant:
+    index_timepoint: CHS BASELINE
+    age_at_index:
+      mean: 26570
+      sd: 2058
+      min: 23360
+      max: 32480
 Procedure:
   OMOP:4184832:
     procedure_provenance: PATIENT_SELF_REPORT

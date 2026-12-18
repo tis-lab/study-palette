@@ -671,11 +671,16 @@ MeasurementObservation:
   OBA:0000061:
     method_type: blood assay
     value_quantity__unit: mg/dL
-    participant_fraction: 0.9819
-    records_per_participant: 1.077
+    participant_fraction: 0.9767
+    records_per_participant: 1.066
     visits:
-      ARIC EXAM 1: 0.9289
-      ARIC EXAM 3: 0.07113
+      ARIC EXAM 1: 0.9385
+      ARIC EXAM 3: 0.06148
+    value_quantity__value_decimal:
+      mean: 305.5
+      sd: 67.29
+      min: 97
+      max: 858
   OBA:0003277:
     method_type: blood assay
     value_quantity__unit: fL
@@ -800,18 +805,28 @@ MeasurementObservation:
   OBA:2041535:
     method_type: blood assay
     value_quantity__unit: '%{normal}'
-    participant_fraction: 0.9819
-    records_per_participant: 1.077
+    participant_fraction: 0.9572
+    records_per_participant: 1.067
     visits:
-      ARIC EXAM 1: 0.9289
-      ARIC EXAM 3: 0.07113
+      ARIC EXAM 1: 0.9374
+      ARIC EXAM 3: 0.06265
+    value_quantity__value_decimal:
+      mean: 118.1
+      sd: 29.7
+      min: 17
+      max: 616
   OBA:2041536:
     method_type: blood assay
     value_quantity__unit: '[IU]/mL'
-    participant_fraction: 0.9819
+    participant_fraction: 0.9763
     records_per_participant: 1
     visits:
       ARIC EXAM 1: 1
+    value_quantity__value_decimal:
+      mean: 1.317
+      sd: 0.3967
+      min: 0.18
+      max: 5.4
   OBA:2045301:
     method_type: blood assay
     value_quantity__unit: pg/{cell}
@@ -937,10 +952,15 @@ MeasurementObservation:
   OBA:2052741:
     method_type: blood assay, antigen
     value_quantity__unit: '%{normal}'
-    participant_fraction: 0.9819
+    participant_fraction: 0.9769
     records_per_participant: 1
     visits:
       ARIC EXAM 1: 1
+    value_quantity__value_decimal:
+      mean: 118.7
+      sd: 48.62
+      min: 22
+      max: 764
   OBA:2060174:
     method_type: blood assay
     value_quantity__unit: pmol/L
@@ -1137,24 +1157,24 @@ MeasurementObservation:
     body_position: ORTHOSTATIC_BODY_POSITION
     method_type: anthropometry
     value_quantity__unit: kg
-    participant_fraction: 0.9935
-    records_per_participant: 3.742
+    participant_fraction: 0.9919
+    records_per_participant: 3.743
     visits:
       ARIC EXAM 1: 0.2672
       ARIC EXAM 2: 0.2421
-      ARIC EXAM 3: 0.2166
-      ARIC EXAM 4: 0.1952
-      ARIC EXAM 5: 0.07893
+      ARIC EXAM 3: 0.2168
+      ARIC EXAM 4: 0.1949
+      ARIC EXAM 5: 0.07905
+    value_quantity__value_decimal:
+      mean: 87.19
+      sd: 32.02
+      min: 32.66
+      max: 415
     age_at_observation:
       mean: 27460
       sd: 1837
       min: 24090
       max: 32480
-    value_quantity__value_decimal:
-      mean: 173.5
-      sd: 38.51
-      min: 55
-      max: 415
   OBA:VT0001586:
     method_type: blood assay
     value_quantity__unit: 10*6/uL
@@ -2078,6 +2098,14 @@ Observation:
     visits:
       ARIC EXAM 1: 0.5379
       ARIC EXAM 3: 0.4621
+Participant:
+  Participant:
+    index_timepoint: ARIC EXAM 1
+    age_at_index:
+      mean: 19910
+      sd: 2107
+      min: 15510
+      max: 24380
 Procedure:
   OMOP:4044550:
     procedure_provenance: PATIENT_SELF_REPORT

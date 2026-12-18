@@ -1,6 +1,6 @@
 """Tests for reading what a study can carry from its transformation specs."""
 
-from synthetic.universe import main, read_specs, read_summaries, tidy
+from synthetic.universe import main, read_specs, read_summaries, source_numbers, tidy
 
 SPEC = """
 - class_derivations:
@@ -192,6 +192,13 @@ def test_dbgap_summaries_describe_each_concept(tmp_path):
             "age_at_visit_start": {"mean": 4745, "sd": 730, "min": 1825, "max": 7300},
         }
     }
+    # No spec maps the age a participant enrolled at; it is the age at their earliest visit.
+    assert result["Participant"] == {
+        "Participant": {
+            "index_timepoint": "EX EXAM 1",
+            "age_at_index": {"mean": 4745, "sd": 730, "min": 1825, "max": 7300},
+        }
+    }
 
 
 def test_file_that_is_not_a_spec_is_skipped(tmp_path):
@@ -247,3 +254,21 @@ def test_visit_of_one_cohort_and_a_top_coded_age(tmp_path):
         "participant_fraction": 0.25,
         "age_at_visit_start": {"mean": 33220, "sd": 365, "min": 31020},
     }
+
+
+def test_number_is_described_in_the_unit_the_spec_leaves_it_in():
+    """A conversion or a scale in the spec applies to the summary too, behind a guard or not."""
+    pounds = {"phv00000020": {"n": 100, "mean": 170.0, "sd": 30.0, "min": 90.0, "max": 300.0}}
+    converted = {"populated_from": "phv00000020", "unit_conversion": {"source_unit": "[lb_av]", "target_unit": "kg"}}
+    n, mean, sd, low, high = source_numbers(converted, pounds)
+    assert (n, round(mean, 1), round(sd, 1), round(low, 1), round(high, 1)) == (100, 77.1, 13.6, 40.8, 136.1)
+
+    guarded = 'None if {phv00000020} is None or str({phv00000020}) in ("A", "") else float({phv00000020}) * 0.453592'
+    assert round(source_numbers({"expr": guarded}, pounds)[1], 1) == 77.1
+    trailing = "float({phv00000020}) * 0.01 if is_numeric({phv00000020}) else None"
+    assert round(source_numbers({"expr": trailing}, pounds)[1], 2) == 1.7
+
+    # A conversion this does not know, or a guard on another variable, leaves the slot undescribed.
+    unknown = {"populated_from": "phv00000020", "unit_conversion": {"source_unit": "m[IU]/L", "target_unit": "pmol/L"}}
+    assert source_numbers(unknown, pounds) is None
+    assert source_numbers({"expr": "None if {phv00000021} is None else float({phv00000020})"}, pounds) is None

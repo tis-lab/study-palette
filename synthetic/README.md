@@ -32,7 +32,9 @@ and statuses its transformation specs give each concept. dbGaP publishes
 summary statistics for every variable of every study. Given those,
 `universe.py` also writes how common each concept is, at which visits, the
 range of its numbers and the share of each mapped value, and describes each
-study's demographics and which measurements are recorded together:
+study's demographics and which measurements are recorded together. It gives each
+participant an `age_at_index`, the age at the earliest visit most of them
+attended, which no spec maps and real harmonized data does not yet carry:
 
 ```bash
 ./fetch-dbgap.sh phs000280 v8 path/to/trans_specs/ARIC/ARIC-v8 dbgap/phs000280

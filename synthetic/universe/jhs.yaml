@@ -425,9 +425,9 @@ MeasurementObservation:
       JHS Exam 2: 0.5264
       JHS Exam 3: 0.4736
     value_quantity__value_decimal:
-      mean: 95.72
-      sd: 33
-      min: 27
+      mean: 114
+      sd: 14.82
+      min: 68.58
       max: 203.5
     age_at_observation:
       mean: 22480
@@ -446,9 +446,9 @@ MeasurementObservation:
       JHS Exam 3: 0.3554
       JHS Exam 1: 0.2482
     value_quantity__value_decimal:
-      mean: 90.34
-      sd: 28.85
-      min: 23
+      mean: 102.7
+      sd: 16.1
+      min: 32
       max: 244
     age_at_observation:
       mean: 21630
@@ -856,9 +856,9 @@ MeasurementObservation:
       JHS URINE: 0.1861
       JHS Exam 1: 0.1287
     value_quantity__value_decimal:
-      mean: 26.81
-      sd: 194.7
-      min: 0.1
+      mean: 61.77
+      sd: 317.8
+      min: 1
       max: 7200
   OBA:VT0003018:
     method_type: blood assay
@@ -1091,10 +1091,10 @@ MeasurementObservation:
       JHS Exam 3: 0.3144
       JHS Exam 2: 0.2524
     value_quantity__value_decimal:
-      mean: 1.997
-      sd: 5.259
+      mean: 5.491
+      sd: 9.141
       min: 0
-      max: 238.7
+      max: 338
     age_at_observation:
       mean: 21630
       sd: 4683
@@ -1353,6 +1353,14 @@ MeasurementObservationSet.observations:
       sd: 34.69
       min: 0
       max: 438
+Participant:
+  Participant:
+    index_timepoint: JHS Exam 1
+    age_at_index:
+      mean: 20330
+      sd: 4679
+      min: 7519
+      max: 32480
 Procedure:
   OMOP:1242799:
     procedure_provenance: PATIENT_SELF_REPORT
